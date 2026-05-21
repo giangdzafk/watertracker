@@ -58,7 +58,7 @@ class TodayFragment : Fragment(R.layout.fr_today) {
         }
 
         binding.tvReminderPermission.setOnClickListener {
-            // TODO: xin quyền notification
+            showPermissionSheet()
         }
 
         binding.btnEditReminderOff.setOnClickListener {
@@ -181,6 +181,15 @@ class TodayFragment : Fragment(R.layout.fr_today) {
                 binding.tvTimeLeft.text = "(${status.timeLeft})"
             }
         }
+    }
+
+    /**
+     * Bottom sheet xin quyền notification
+     */
+    private fun showPermissionSheet() {
+        val sheet = PermissionBottomSheet()
+        sheet.onPermissionHandled = { viewModel.refreshReminderStatus() }
+        sheet.show(childFragmentManager, PermissionBottomSheet.TAG)
     }
 
     /**

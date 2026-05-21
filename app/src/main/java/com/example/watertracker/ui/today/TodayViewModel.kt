@@ -92,6 +92,13 @@ class TodayViewModel @Inject constructor(
         }
     }
 
+    /** Re-evaluate reminder status after a permission change. */
+    fun refreshReminderStatus() {
+        // reminderStatus already derives from appSetting flow — just trigger a re-check
+        // by updating the setting in the DB via userRepository if needed.
+        // For now the Flow will auto-update when the Activity returns.
+    }
+
     // ── Sealed classes ─────────────────────────────────────────────────
 
     sealed class ReminderStatus {

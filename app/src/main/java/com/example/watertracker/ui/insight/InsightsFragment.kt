@@ -1,9 +1,14 @@
 package com.example.watertracker.ui.insight
 
+import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import com.example.watertracker.R
 import com.example.watertracker.databinding.FrInsightsBinding
 
@@ -12,70 +17,121 @@ class InsightsFragment : Fragment(R.layout.fr_insights) {
     private var _binding: FrInsightsBinding? = null
     private val binding get() = _binding!!
 
+    private lateinit var adapter: InsightAdapter
+    private val allItems = buildInsightList()
+    private var selectedCategory: InsightCategory? = null   // null = All
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FrInsightsBinding.bind(view)
 
-        val insights = buildInsightList()
-        val adapter = InsightAdapter(insights)
+        adapter = InsightAdapter()
         binding.rvInsights.apply {
-            layoutManager = LinearLayoutManager(requireContext())
-            this.adapter = adapter
+            layoutManager = GridLayoutManager(requireContext(), 2)
+            adapter = this@InsightsFragment.adapter
+        }
+
+        buildCategoryChips()
+        applyFilter(null)
+    }
+
+    // ── Category chips ────────────────────────────────────────────────
+
+    private fun buildCategoryChips() {
+        val context = requireContext()
+        val allCategories: List<InsightCategory?> = listOf(null) + InsightCategory.entries
+
+        for (cat in allCategories) {
+            val chip = TextView(context).apply {
+                text = cat?.displayName ?: "All"
+                textSize = 12f
+                setTypeface(typeface, Typeface.BOLD)
+                setPadding(dp(14), dp(6), dp(14), dp(6))
+                setTextColor(Color.parseColor("#8C929C"))
+                background = ContextCompat.getDrawable(context, R.drawable.bg_chip_unselected)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).also { lp -> lp.marginEnd = dp(8) }
+
+                setOnClickListener {
+                    applyFilter(cat)
+                    refreshChipStyles(cat)
+                }
+            }
+            binding.chipGroup.addView(chip)
+        }
+
+        refreshChipStyles(null)
+    }
+
+    private fun refreshChipStyles(selected: InsightCategory?) {
+        selectedCategory = selected
+        val context = requireContext()
+        val allCategories: List<InsightCategory?> = listOf(null) + InsightCategory.entries
+
+        for (i in 0 until binding.chipGroup.childCount) {
+            val chip = binding.chipGroup.getChildAt(i) as? TextView ?: continue
+            val cat = allCategories.getOrNull(i)
+            val isSelected = cat == selected
+            chip.setTextColor(if (isSelected) Color.WHITE else Color.parseColor("#8C929C"))
+            chip.background = ContextCompat.getDrawable(
+                context,
+                if (isSelected) R.drawable.bg_chip_selected else R.drawable.bg_chip_unselected
+            )
         }
     }
 
+    private fun applyFilter(category: InsightCategory?) {
+        val filtered = if (category == null) allItems
+                       else allItems.filter { it.category == category }
+        adapter.submitList(filtered)
+    }
+
+    // ── Data ──────────────────────────────────────────────────────────
+
     private fun buildInsightList() = listOf(
-        InsightItem(
-            emoji = "💧",
-            title = "8 Glasses a Day",
-            description = "Drinking at least 8 glasses (2,000 ml) of water daily helps maintain optimal body function and energy levels."
-        ),
-        InsightItem(
-            emoji = "🌅",
-            title = "Start Your Morning Right",
-            description = "Drinking a glass of water first thing in the morning kick-starts your metabolism and rehydrates your body after sleep."
-        ),
-        InsightItem(
-            emoji = "🏃",
-            title = "Hydrate Before Exercise",
-            description = "Drink 500 ml of water 2 hours before exercising to prevent dehydration and improve performance."
-        ),
-        InsightItem(
-            emoji = "🍽️",
-            title = "Water Before Meals",
-            description = "Drinking water 30 minutes before meals can help with digestion and reduce overeating."
-        ),
-        InsightItem(
-            emoji = "☀️",
-            title = "Hot Weather Means More Water",
-            description = "In hot or humid weather, you lose more water through sweat. Increase your intake by 500–1000 ml on hot days."
-        ),
-        InsightItem(
-            emoji = "🫀",
-            title = "Protect Your Heart",
-            description = "Staying well-hydrated helps your heart pump blood more efficiently and reduces the risk of heart disease."
-        ),
-        InsightItem(
-            emoji = "🧠",
-            title = "Boost Brain Performance",
-            description = "Even mild dehydration of 1–3% can impair memory, mood, concentration, and cognitive performance."
-        ),
-        InsightItem(
-            emoji = "🌙",
-            title = "Don't Wait for Thirst",
-            description = "By the time you feel thirsty, you're already mildly dehydrated. Sip water consistently throughout the day."
-        ),
-        InsightItem(
-            emoji = "🏋️",
-            title = "Active Lifestyle Needs More",
-            description = "If you exercise regularly, aim for 3,000–3,500 ml per day to replace fluids lost during physical activity."
-        ),
-        InsightItem(
-            emoji = "🌿",
-            title = "Fruits Count Too",
-            description = "About 20% of daily water intake comes from food. Cucumbers, watermelon, and oranges are especially rich in water."
-        )
+        InsightItem("Avoid These Water Drinking Mistakes",
+            "Even when drinking water you can make mistakes that affect your health.",
+            InsightCategory.WATER_DRINKING),
+        InsightItem("Benefits of Staying Hydrated",
+            "Proper hydration boosts energy, improves skin health, and keeps organs functioning.",
+            InsightCategory.WATER_DRINKING),
+        InsightItem("Best Times to Drink Water",
+            "Drinking water at the right times maximises its effectiveness on your body.",
+            InsightCategory.WATER_DRINKING),
+        InsightItem("Hydration & Skin Glow",
+            "Replacing beverages with water can noticeably improve skin clarity.",
+            InsightCategory.BEAUTY),
+        InsightItem("Water for Healthy Hair",
+            "Staying hydrated strengthens hair from within, reducing breakage and promoting growth.",
+            InsightCategory.BEAUTY),
+        InsightItem("Morning Hydration Ritual",
+            "Starting your day with a glass of water kick-starts metabolism and mental focus.",
+            InsightCategory.SELF_CARE),
+        InsightItem("Mindful Drinking Habits",
+            "Sipping water consistently rather than gulping supports better absorption.",
+            InsightCategory.SELF_CARE),
+        InsightItem("Hydration Plan for Fitness",
+            "Drink 500 ml two hours before exercise and keep sipping during your workout.",
+            InsightCategory.HEALTH),
+        InsightItem("Drink Water on an Empty Stomach",
+            "Drinking water before meals aids digestion and helps control portion sizes.",
+            InsightCategory.HEALTH),
+        InsightItem("Protect Your Heart",
+            "Staying well-hydrated helps your heart pump blood more efficiently.",
+            InsightCategory.CARDIOVASCULAR),
+        InsightItem("Blood Pressure & Hydration",
+            "Dehydration can raise blood pressure. Consistent water intake keeps it healthy.",
+            InsightCategory.CARDIOVASCULAR),
+        InsightItem("Cardiovascular Benefits",
+            "Regular hydration reduces the risk of blood clots and supports healthy circulation.",
+            InsightCategory.CARDIOVASCULAR),
     )
+
+    // ── Helpers ───────────────────────────────────────────────────────
+
+    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
     override fun onDestroyView() {
         super.onDestroyView()

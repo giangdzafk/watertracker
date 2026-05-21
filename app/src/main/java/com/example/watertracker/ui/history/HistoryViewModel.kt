@@ -14,6 +14,8 @@ import java.text.SimpleDateFormat
 import java.util.*
 import javax.inject.Inject
 
+enum class ViewMode { DAY, WEEK, MONTH }
+
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class HistoryViewModel @Inject constructor(
@@ -21,77 +23,164 @@ class HistoryViewModel @Inject constructor(
     private val userRepository: UserRepository
 ) : ViewModel() {
 
-    private val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+    private val sdf        = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+    private val displaySdf = SimpleDateFormat("EEE, MMM d", Locale.getDefault())
+    private val monthSdf   = SimpleDateFormat("MMM yyyy",   Locale.getDefault())
+    private val weekShort  = SimpleDateFormat("MMM d",      Locale.getDefault())
+    private val weekLong   = SimpleDateFormat("MMM d, yyyy",Locale.getDefault())
+
+    // ── Core state ────────────────────────────────────────────────────
+    private val _viewMode = MutableStateFlow(ViewMode.DAY)
+    val viewMode: StateFlow<ViewMode> = _viewMode.asStateFlow()
 
     private val _selectedDateMs = MutableStateFlow(System.currentTimeMillis())
     val selectedDateMs: StateFlow<Long> = _selectedDateMs.asStateFlow()
 
-    fun prevDay() {
-        _selectedDateMs.value -= DAY_MS
-    }
+    // ── Tab selection ─────────────────────────────────────────────────
+    fun setMode(mode: ViewMode) { _viewMode.value = mode }
 
-    fun nextDay() {
-        val next = _selectedDateMs.value + DAY_MS
-        // Don't allow going past today
-        val todayStart = getTodayStartMs()
-        if (next <= todayStart + DAY_MS - 1) {
-            _selectedDateMs.value = next
+    // ── Navigation ────────────────────────────────────────────────────
+    fun prevPeriod() {
+        _selectedDateMs.value = when (_viewMode.value) {
+            ViewMode.DAY   -> _selectedDateMs.value - DAY_MS
+            ViewMode.WEEK  -> _selectedDateMs.value - 7 * DAY_MS
+            ViewMode.MONTH -> {
+                Calendar.getInstance().apply {
+                    timeInMillis = _selectedDateMs.value
+                    add(Calendar.MONTH, -1)
+                }.timeInMillis
+            }
         }
     }
 
-    fun isToday(): Boolean {
-        val selDay = sdf.format(Date(_selectedDateMs.value))
-        val today = sdf.format(Date())
-        return selDay == today
+    fun nextPeriod() {
+        if (!canGoNext()) return
+        _selectedDateMs.value = when (_viewMode.value) {
+            ViewMode.DAY   -> _selectedDateMs.value + DAY_MS
+            ViewMode.WEEK  -> _selectedDateMs.value + 7 * DAY_MS
+            ViewMode.MONTH -> {
+                Calendar.getInstance().apply {
+                    timeInMillis = _selectedDateMs.value
+                    add(Calendar.MONTH, 1)
+                }.timeInMillis
+            }
+        }
     }
 
-    // Logs for selected day
+    fun canGoNext(): Boolean {
+        val now = System.currentTimeMillis()
+        return when (_viewMode.value) {
+            ViewMode.DAY   -> _selectedDateMs.value + DAY_MS <= now + DAY_MS - 1
+            ViewMode.WEEK  -> _selectedDateMs.value + 7 * DAY_MS <= now + DAY_MS - 1
+            ViewMode.MONTH -> {
+                val selCal = Calendar.getInstance().apply { timeInMillis = _selectedDateMs.value }
+                val nowCal = Calendar.getInstance()
+                selCal.get(Calendar.YEAR) < nowCal.get(Calendar.YEAR) ||
+                    (selCal.get(Calendar.YEAR) == nowCal.get(Calendar.YEAR) &&
+                        selCal.get(Calendar.MONTH) < nowCal.get(Calendar.MONTH))
+            }
+        }
+    }
+
+    // ── Derived: date label ───────────────────────────────────────────
+    val dateLabel: StateFlow<String> = combine(_selectedDateMs, _viewMode) { ms, mode ->
+        when (mode) {
+            ViewMode.DAY -> {
+                if (sdf.format(Date(ms)) == sdf.format(Date())) "Today"
+                else displaySdf.format(Date(ms))
+            }
+            ViewMode.WEEK -> {
+                val cal = Calendar.getInstance().apply { timeInMillis = ms }
+                val dow = cal.get(Calendar.DAY_OF_WEEK)
+                val fromMon = if (dow == Calendar.SUNDAY) 6 else dow - Calendar.MONDAY
+                cal.add(Calendar.DAY_OF_MONTH, -fromMon)
+                val start = weekShort.format(cal.time)
+                cal.add(Calendar.DAY_OF_MONTH, 6)
+                val end = weekLong.format(cal.time)
+                "$start - $end"
+            }
+            ViewMode.MONTH -> monthSdf.format(Date(ms))
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "Today")
+
+    // ── Logs for selected day (Day mode records list) ─────────────────
     val logs: StateFlow<List<WaterLog>> = _selectedDateMs.flatMapLatest { dateMs ->
         waterRepository.getLogsByDate(dateMs)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    // Daily summary for selected day
+    // ── Daily summary (Day mode stats) ───────────────────────────────
     val dailySummary: StateFlow<DailySummary?> = _selectedDateMs.flatMapLatest { dateMs ->
-        val dateStr = sdf.format(Date(dateMs))
-        waterRepository.getDailySummaryFlow(dateStr)
+        waterRepository.getDailySummaryFlow(sdf.format(Date(dateMs)))
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
-    // Goal ml
+    // ── Goal ─────────────────────────────────────────────────────────
     val goalMl: StateFlow<Int> = userRepository.userProfile
         .map { it?.calculatedGoalMl ?: 2000 }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 2000)
 
-    // Weekly summaries for bar chart (Mon–Sun of the week containing selected date)
+    // ── Weekly summaries (Week mode chart) ───────────────────────────
     val weeklySummaries: StateFlow<List<DailySummary>> = _selectedDateMs.flatMapLatest { dateMs ->
-        val (startDate, endDate) = getWeekRange(dateMs)
-        waterRepository.getSummariesBetween(startDate, endDate)
+        val (s, e) = getWeekRange(dateMs)
+        waterRepository.getSummariesBetween(s, e)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    fun deleteLog(log: WaterLog) {
-        viewModelScope.launch {
-            waterRepository.deleteLog(log)
+    // ── Monthly summaries (Month mode chart) ─────────────────────────
+    val monthlySummaries: StateFlow<List<DailySummary>> = _selectedDateMs.flatMapLatest { dateMs ->
+        val (s, e) = getMonthRange(dateMs)
+        waterRepository.getSummariesBetween(s, e)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    // ── Period totals ─────────────────────────────────────────────────
+    val periodTotalMl: StateFlow<Int> = combine(
+        _viewMode, dailySummary, weeklySummaries, monthlySummaries
+    ) { mode, day, week, month ->
+        when (mode) {
+            ViewMode.DAY   -> day?.totalMl ?: 0
+            ViewMode.WEEK  -> week.sumOf { it.totalMl }
+            ViewMode.MONTH -> month.sumOf { it.totalMl }
         }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+
+    val periodAverageMl: StateFlow<Int> = combine(
+        _viewMode, weeklySummaries, monthlySummaries
+    ) { mode, week, month ->
+        when (mode) {
+            ViewMode.DAY   -> 0
+            ViewMode.WEEK  -> week.sumOf { it.totalMl } / 7
+            ViewMode.MONTH -> {
+                val daysWithData = month.count { it.totalMl > 0 }
+                if (daysWithData == 0) 0 else month.sumOf { it.totalMl } / daysWithData
+            }
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+
+    // ── Days in current month (for month bar chart) ───────────────────
+    fun getDaysInSelectedMonth(): Int =
+        Calendar.getInstance().apply { timeInMillis = _selectedDateMs.value }
+            .getActualMaximum(Calendar.DAY_OF_MONTH)
+
+    // ── Actions ───────────────────────────────────────────────────────
+    fun deleteLog(log: WaterLog) {
+        viewModelScope.launch { waterRepository.deleteLog(log) }
     }
 
-    // ── Helpers ────────────────────────────────────────────────────────
-
-    private fun getTodayStartMs(): Long {
-        val cal = Calendar.getInstance()
-        cal.set(Calendar.HOUR_OF_DAY, 0); cal.set(Calendar.MINUTE, 0)
-        cal.set(Calendar.SECOND, 0); cal.set(Calendar.MILLISECOND, 0)
-        return cal.timeInMillis
-    }
-
+    // ── Date helpers ──────────────────────────────────────────────────
     private fun getWeekRange(dateMs: Long): Pair<String, String> {
         val cal = Calendar.getInstance().apply { timeInMillis = dateMs }
-        // Find Monday
         val dow = cal.get(Calendar.DAY_OF_WEEK)
-        val daysFromMon = if (dow == Calendar.SUNDAY) 6 else dow - Calendar.MONDAY
-        cal.add(Calendar.DAY_OF_MONTH, -daysFromMon)
-        val startDate = sdf.format(cal.time)
+        val fromMon = if (dow == Calendar.SUNDAY) 6 else dow - Calendar.MONDAY
+        cal.add(Calendar.DAY_OF_MONTH, -fromMon)
+        val start = sdf.format(cal.time)
         cal.add(Calendar.DAY_OF_MONTH, 6)
-        val endDate = sdf.format(cal.time)
-        return Pair(startDate, endDate)
+        return Pair(start, sdf.format(cal.time))
+    }
+
+    private fun getMonthRange(dateMs: Long): Pair<String, String> {
+        val cal = Calendar.getInstance().apply { timeInMillis = dateMs }
+        cal.set(Calendar.DAY_OF_MONTH, 1)
+        val start = sdf.format(cal.time)
+        cal.set(Calendar.DAY_OF_MONTH, cal.getActualMaximum(Calendar.DAY_OF_MONTH))
+        return Pair(start, sdf.format(cal.time))
     }
 
     companion object {

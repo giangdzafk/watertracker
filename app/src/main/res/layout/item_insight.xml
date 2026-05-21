@@ -3,63 +3,48 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="2dp"
-    app:cardBackgroundColor="#FFFFFF">
+    android:layout_height="140dp"
+    android:layout_margin="5dp"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="0dp">
 
     <LinearLayout
+        android:id="@+id/layoutCard"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="16dp"
-        android:gravity="center_vertical">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="14dp">
 
-        <!-- Emoji icon container -->
-        <LinearLayout
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:background="#E8F8FA"
-            android:gravity="center"
-            android:layout_marginEnd="14dp">
-
-            <TextView
-                android:id="@+id/tvEmoji"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="💧"
-                android:textSize="26sp" />
-
-        </LinearLayout>
-
-        <!-- Text content -->
-        <LinearLayout
-            android:layout_width="0dp"
+        <!-- Category chip -->
+        <TextView
+            android:id="@+id/tvCategory"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:textAllCaps="true"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_category_chip"
+            android:letterSpacing="0.04" />
+
+        <!-- Title fills remaining space, anchored to bottom -->
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
             android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Stay Hydrated"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:textColor="#1A1A2E"
-                android:layout_marginBottom="4dp" />
-
-            <TextView
-                android:id="@+id/tvDescription"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Drink 8 glasses of water per day."
-                android:textSize="13sp"
-                android:textColor="#8C929C"
-                android:lineSpacingExtra="2sp" />
-
-        </LinearLayout>
+            android:layout_marginTop="6dp"
+            android:text="Title"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#1A1A2E"
+            android:maxLines="3"
+            android:ellipsize="end"
+            android:gravity="bottom" />
 
     </LinearLayout>
 
