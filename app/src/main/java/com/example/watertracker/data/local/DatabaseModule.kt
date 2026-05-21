@@ -30,7 +30,7 @@ object DatabaseModule {
             context,
             AppDatabase::class.java,
             "water_tracker.db"
-        ).build()
+        ).fallbackToDestructiveMigration().build()
     }
 
     @Provides fun provideUserProfileDao(db: AppDatabase) = db.userProfileDao()

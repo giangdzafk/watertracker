@@ -62,11 +62,11 @@ class TodayFragment : Fragment(R.layout.fr_today) {
         }
 
         binding.btnEditReminderOff.setOnClickListener {
-            // TODO: navigate to Reminder screen
+            findNavController().navigate(R.id.to_reminder)
         }
 
         binding.btnEditReminderActive.setOnClickListener {
-            // TODO: navigate to Reminder screen
+            findNavController().navigate(R.id.to_reminder)
         }
     }
 
