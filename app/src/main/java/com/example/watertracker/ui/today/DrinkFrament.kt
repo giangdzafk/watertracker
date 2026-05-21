@@ -101,7 +101,7 @@ class DrinkFragment : Fragment(R.layout.fr_drink) {
 
         // History icon → navigate to History
         binding.btnHistory.setOnClickListener {
-            // TODO: navigate to History tab
+            // Pop back to Today first, then the bottom nav will handle switching to History
             findNavController().popBackStack()
         }
 

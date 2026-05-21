@@ -1,0 +1,124 @@
+package com.example.watertracker.ui.settings
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.watertracker.data.local.dao.DailySummaryDao
+import com.example.watertracker.data.local.entity.AppSetting
+import com.example.watertracker.data.local.entity.UserProfile
+import com.example.watertracker.data.repository.UserRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class SettingsViewModel @Inject constructor(
+    private val userRepo: UserRepository,
+    private val summaryDao: DailySummaryDao
+) : ViewModel() {
+
+    // ── Profile / Setting flows ───────────────────────────────────────
+
+    val userProfile: StateFlow<UserProfile> = userRepo.userProfile
+        .filterNotNull()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UserProfile())
+
+    val appSetting: StateFlow<AppSetting> = userRepo.appSetting
+        .filterNotNull()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSetting())
+
+    // ── Stats ─────────────────────────────────────────────────────────
+
+    val totalMlAllTime: StateFlow<Int> = summaryDao.getTotalMlAllTime()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+
+    val totalDaysAchieved: StateFlow<Int> = summaryDao.getTotalAchievedDays()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+
+    // ── Active goal (custom overrides calculated) ─────────────────────
+
+    val activeGoalMl: StateFlow<Int> = userProfile
+        .map { p -> p.customGoalMl ?: p.calculatedGoalMl }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 2000)
+
+    // ── Mutations ─────────────────────────────────────────────────────
+
+    fun setCustomGoal(ml: Int) = viewModelScope.launch {
+        userRepo.updateCustomGoal(ml)
+    }
+
+    fun clearCustomGoal() = viewModelScope.launch {
+        userRepo.updateCustomGoal(null)
+    }
+
+    fun setVolumeUnit(unit: String) = viewModelScope.launch {
+        val current = appSetting.value
+        userRepo.saveAppSetting(current.copy(volumeUnit = unit))
+    }
+
+    fun setWeightUnit(unit: String) = viewModelScope.launch {
+        val current = appSetting.value
+        userRepo.saveAppSetting(current.copy(weightUnit = unit))
+    }
+
+    fun setTimeFormat(format: String) = viewModelScope.launch {
+        val current = appSetting.value
+        userRepo.saveAppSetting(current.copy(timeFormat = format))
+    }
+
+    fun setFirstDayOfWeek(day: Int) = viewModelScope.launch {
+        val current = appSetting.value
+        userRepo.saveAppSetting(current.copy(firstDayOfWeek = day))
+    }
+
+    fun setDayStartsAt(time: String) = viewModelScope.launch {
+        val current = appSetting.value
+        userRepo.saveAppSetting(current.copy(dayStartsAt = time))
+    }
+
+    fun setGenderWeight(gender: String, weight: Float) = viewModelScope.launch {
+        val current = userProfile.value
+        userRepo.saveUserProfile(current.copy(gender = gender, weight = weight))
+    }
+
+    // ── Display helpers ───────────────────────────────────────────────
+
+    fun formatTotalLiters(ml: Int): String {
+        return if (ml >= 1000) "%.1f L".format(ml / 1000f) else "$ml ml"
+    }
+
+    fun genderDisplayName(gender: String): String = when (gender.lowercase()) {
+        "male" -> "Male"
+        "female" -> "Female"
+        "pregnant" -> "Pregnant"
+        "breastfeeding" -> "Breastfeeding"
+        else -> "Not set"
+    }
+
+    fun weightDisplay(profile: UserProfile, weightUnit: String): String {
+        if (profile.weight == 0f) return "Not set"
+        return if (weightUnit == "lbs") {
+            "%.1f lbs".format(profile.weight * 2.20462f)
+        } else {
+            "%.1f kg".format(profile.weight)
+        }
+    }
+
+    fun timeFormatDisplayName(format: String): String = when (format) {
+        "12h" -> "12-hour"
+        "24h" -> "24-hour"
+        else -> "System default"
+    }
+
+    fun firstDayDisplayName(day: Int): String = when (day) {
+        1 -> "Sunday"
+        2 -> "Monday"
+        7 -> "Saturday"
+        else -> "Monday"
+    }
+}

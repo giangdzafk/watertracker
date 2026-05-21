@@ -22,6 +22,13 @@
             app:exitAnim="@anim/fade_out"
             app:popEnterAnim="@anim/fade_in"
             app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/to_settings"
+            app:destination="@id/settingsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_right" />
     </fragment>
 
     <fragment
@@ -43,5 +50,18 @@
         android:id="@+id/reminderFragment"
         android:name="com.example.watertracker.ui.reminder.ReminderFragment"
         android:label="Reminder" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.watertracker.ui.settings.SettingsFragment"
+        android:label="Settings">
+        <action
+            android:id="@+id/to_reminder_from_settings"
+            app:destination="@id/reminderFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
 
 </navigation>

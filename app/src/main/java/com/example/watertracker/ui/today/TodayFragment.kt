@@ -54,7 +54,7 @@ class TodayFragment : Fragment(R.layout.fr_today) {
         }
 
         binding.btnSettings.setOnClickListener {
-            // TODO: navigate to Settings
+            findNavController().navigate(R.id.to_settings)
         }
 
         binding.tvReminderPermission.setOnClickListener {
