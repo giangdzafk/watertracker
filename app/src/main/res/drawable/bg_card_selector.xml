@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:state_selected="true">
+        <layer-list>
+            <item android:drawable="@drawable/select" />
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="#1A1E88E5" /> <!-- primary 10% opacity -->
+                    <stroke android:width="2dp" android:color="#1E88E5" />
+                    <corners android:radius="16dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+
+    <!-- Trạng thái mặc định — dùng drawable select gốc -->
+    <item android:drawable="@drawable/select" />
+
+</selector>

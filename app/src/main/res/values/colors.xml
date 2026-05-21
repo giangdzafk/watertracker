@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Water Tracker brand -->
+    <color name="water_teal">#00B9CA</color>
+    <color name="water_teal_dark">#009AA8</color>
+    <color name="water_teal_light">#4DD8E4</color>
+    <color name="water_bg">#D4EEF7</color>
+    <color name="water_body">#00B9CA</color>
+    <color name="water_wave1">#00C8D8</color>
+    <color name="water_wave2">#4DD8E4</color>
+
+    <!-- Neutral -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="background">#FFFFFF</color>
+    <color name="surface">#F5F5F5</color>
+    <color name="surface_card">#F8FFFE</color>
+
+    <!-- Text -->
+    <color name="text_primary">#1A1A2E</color>
+    <color name="text_secondary">#8C929C</color>
+    <color name="text_hint">#AAAAAA</color>
+
+    <!-- Stroke / border -->
+    <color name="card_selected_stroke">#00B9CA</color>
+    <color name="card_unselected_stroke">#E0E0E0</color>
+    <color name="divider">#F0F0F0</color>
+
+    <!-- Bottom nav -->
+    <color name="bottom_nav_selected">#00B9CA</color>
+    <color name="bottom_nav_unselected">#B0BEC5</color>
+
+    <!-- Legacy aliases (keep for compatibility) -->
+    <color name="primary">#00B9CA</color>
+    <color name="primary_light">#D4EEF7</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="light_blue_600">#00B9CA</color>
+    <color name="light_blue_900">#009AA8</color>
+    <color name="light_blue_A200">#4DD8E4</color>
+    <color name="light_blue_A400">#00C8D8</color>
+    <color name="black_overlay">#66000000</color>
+
+    <!-- Keep purple for anything that might still reference it -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+</resources>

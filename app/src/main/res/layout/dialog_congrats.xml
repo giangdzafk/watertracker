@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog_rounded"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Icon: cốc nước (first drink) hoặc trophy (goal) -->
+    <ImageView
+        android:id="@+id/ivCongratsIcon"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:contentDescription="congrats icon"
+        android:src="@drawable/ic_first_drink" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/congra"
+        android:textColor="#1A1A2E"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvCongratsMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:lineSpacingExtra="4sp"
+        android:text="@string/first_drink"
+        android:textAppearance="@style/drink" />
+
+
+    <ImageButton
+        android:id="@+id/btnGreat"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="24dp"
+        android:contentDescription="@string/congra"
+        android:background="@drawable/great" />
+</LinearLayout>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/onboarding_nav_graph"
+    app:startDestination="@id/languageFragment">
+
+    <fragment android:id="@+id/languageFragment"
+        android:name="com.example.watertracker.ui.onboarding.language.LanguageFragment">
+        <action android:id="@+id/to_welcome"
+            app:destination="@id/welcomeFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/welcomeFragment"
+        android:name="com.example.watertracker.ui.onboarding.WelcomeFragment">
+        <action android:id="@+id/to_gender"
+            app:destination="@id/genderFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/genderFragment"
+        android:name="com.example.watertracker.ui.onboarding.GenderFragment">
+        <action android:id="@+id/to_age"
+            app:destination="@id/ageFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/ageFragment"
+        android:name="com.example.watertracker.ui.onboarding.AgeFragment">
+        <action android:id="@+id/to_weight"
+            app:destination="@id/weightFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/weightFragment"
+        android:name="com.example.watertracker.ui.onboarding.WeightFragment">
+        <action android:id="@+id/to_activity"
+            app:destination="@id/activityFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/activityFragment"
+        android:name="com.example.watertracker.ui.onboarding.ActivityFragment">
+        <action android:id="@+id/to_climate"
+            app:destination="@id/climateFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/climateFragment"
+        android:name="com.example.watertracker.ui.onboarding.ClimateFragment">
+        <action android:id="@+id/to_sleep"
+            app:destination="@id/sleepTimeFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/sleepTimeFragment"
+        android:name="com.example.watertracker.ui.onboarding.WakeUpTimeFragment">
+        <action android:id="@+id/to_meal"
+            app:destination="@id/mealTimeFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/mealTimeFragment"
+        android:name="com.example.watertracker.ui.onboarding.MealTimeFragment">
+        <action android:id="@+id/to_goal_result"
+            app:destination="@id/goalResultFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/goalResultFragment"
+        android:name="com.example.watertracker.ui.onboarding.GoalResultFragment">
+        <action android:id="@+id/to_goal"
+            app:destination="@id/goalFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/goalFragment"
+        android:name="com.example.watertracker.ui.onboarding.GoalFragment">
+        <!-- Navigates to MainActivity via Intent -->
+    </fragment>
+
+</navigation>

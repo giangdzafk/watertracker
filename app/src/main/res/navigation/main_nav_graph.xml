@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/todayFragment">
+
+    <fragment
+        android:id="@+id/todayFragment"
+        android:name="com.example.watertracker.ui.today.TodayFragment"
+        android:label="Today">
+        <action
+            android:id="@+id/to_drink"
+            app:destination="@id/drinkFragment"
+            app:enterAnim="@anim/slide_in_up"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_down" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.example.watertracker.ui.history.HistoryFragment"
+        android:label="History" />
+
+    <fragment
+        android:id="@+id/insightsFragment"
+        android:name="com.example.watertracker.ui.insight.InsightsFragment"
+        android:label="Insights" />
+
+    <fragment
+        android:id="@+id/drinkFragment"
+        android:name="com.example.watertracker.ui.today.DrinkFragment"
+        android:label="Drink" />
+
+</navigation>

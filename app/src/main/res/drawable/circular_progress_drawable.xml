@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Nền track — dùng ellipse_1 của bạn -->
+    <item android:id="@android:id/background"
+        android:drawable="@drawable/circular_progress_bg" />
+
+    <!-- Phần tiến độ — BẮT BUỘC bọc trong clip -->
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape
+                android:shape="ring"
+                android:thicknessRatio="20"
+                android:useLevel="true">
+                <solid android:color="#00B9CA" />
+            </shape>
+        </clip>
+    </item>
+
+</layer-list>

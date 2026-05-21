@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Khi selected: chữ teal -->
+    <item android:state_selected="true" android:color="#00B9CA" />
+    <!-- Mặc định: chữ trắng -->
+    <item android:color="#FFFFFF" />
+</selector>

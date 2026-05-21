@@ -1,0 +1,8 @@
+<!-- res/drawable/circular_progress_fill.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="ring"
+    android:thicknessRatio="20"
+    android:useLevel="true">
+
+    <solid android:color="#00B9CA" />
+</shape>

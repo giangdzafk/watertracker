@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="384dp"
+    android:height="72dp"
+    android:viewportWidth="384"
+    android:viewportHeight="72">
+
+    <!-- Bo góc cho đường viền (stroke) -->
+    <group>
+        <clip-path
+            android:pathData="M 20 2
+                              H 364
+                              A 18 18 0 0 1 382 20
+                              V 52
+                              A 18 18 0 0 1 364 70
+                              H 20
+                              A 18 18 0 0 1 2 52
+                              V 20
+                              A 18 18 0 0 1 20 2 Z" />
+    </group>
+
+    <group>
+        <clip-path
+            android:pathData="M0 0V72H384V0M 20 2
+                              H 364
+                              A 18 18 0 0 1 382 20
+                              V 52
+                              A 18 18 0 0 1 364 70
+                              H 20
+                              A 18 18 0 0 1 2 52
+                              V 20
+                              A 18 18 0 0 1 20 2 Z" />
+        <path
+            android:pathData="M 20 2
+                              H 364
+                              A 18 18 0 0 1 382 20
+                              V 52
+                              A 18 18 0 0 1 364 70
+                              H 20
+                              A 18 18 0 0 1 2 52
+                              V 20
+                              A 18 18 0 0 1 20 2 Z"
+            android:strokeWidth="4"
+            android:strokeColor="#EBECF0"
+            android:fillColor="#00000000" />   <!-- fill trong suốt nếu chỉ cần viền -->
+    </group>
+
+</vector>

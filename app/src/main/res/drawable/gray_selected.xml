@@ -1,0 +1,10 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Trạng thái được chọn: xám đậm -->
+    <item android:state_selected="true"
+        android:drawable="@drawable/gray_selector" />
+
+    <!-- Trạng thái mặc định: xám nhạt -->
+    <item android:drawable="@drawable/gray_up" />
+
+</selector>

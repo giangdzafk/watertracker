@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/top_app"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="52dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/icon__1_"
+            android:contentDescription="@string/bottom_sheet_behavior"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btn_next"
+            android:layout_width="90dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
+            android:contentDescription="@string/bottom_sheet_behavior"
+            android:background="@drawable/button__8_"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progress"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="112dp"
+        android:layout_marginEnd="16dp"
+        android:max="9"
+        app:indicatorColor="#00B9CA"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:progress="3"
+        app:trackColor="#E0E0E0"
+        app:trackCornerRadius="4dp" />
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="20dp"
+        android:gravity="center_vertical"
+        android:lineSpacingExtra="0sp"
+        android:text="@string/q3"
+        android:textAppearance="@style/gender"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/progress" />
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/alert"
+        android:layout_width="380dp"
+        android:layout_height="72dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/weigh"
+        android:contentDescription="describe"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/title" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/rec"
+        android:layout_width="266dp"
+        android:layout_height="366dp"
+        android:layout_marginStart="73dp"
+        android:layout_marginTop="58dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/alert">
+
+        <com.shawnlin.numberpicker.NumberPicker
+            android:id="@+id/np_weigh"
+            android:layout_width="113dp"
+            android:layout_height="366dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.274"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.0"
+            app:np_dividerColor="#F9F9FA"
+            app:np_formatter="%02d"
+            app:np_max="200"
+            app:np_value="50"
+            app:np_min="1"
+            app:np_selectedTextColor="#00B9CA"
+            app:np_textColor="#888888"
+            app:np_textSize="48dp"
+            app:np_typeface="sans-serif-black"
+            app:np_wheelItemCount="5" />
+
+        <com.shawnlin.numberpicker.NumberPicker
+            android:id="@+id/np_kg"
+            android:layout_width="113dp"
+            android:layout_height="366dp"
+            app:layout_constraintStart_toEndOf="@+id/np_weigh"
+            app:layout_constraintTop_toTopOf="parent"
+            app:np_dividerColor="#F9F9FA"
+            app:np_min="0"
+            app:np_max="1"
+            app:np_selectedTextColor="#00B9CA"
+            app:np_textColor="#888888"
+            app:np_textSize="48dp"
+            app:np_typeface="sans-serif-black"
+            app:np_wheelItemCount="1" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

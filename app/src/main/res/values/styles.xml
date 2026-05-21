@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="title">
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">#0A0C11</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="subscriptio">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">#0A0C11</item>
+    </style>
+    <style name="gender">
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">#0A0C11</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="question">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="time">
+        <item name="android:textSize">20sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">#0A0C11</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="goal">
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="number">
+    <item name="android:textSize">88sp</item>
+    <item name="android:textColor">#FFFFFF</item>
+    <item name="android:textStyle">bold</item>
+    </style>
+    <style name="sub">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">#FFFFFF</item>
+    </style>
+    <style name="daily">
+        <item name="android:textSize">20sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">#0A0C11</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="recommend">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">#8C929C</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="num">
+        <item name="android:textSize">20sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="unit">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Theme.WaterTracker.ActionBar.Fullscreen"
+        parent="Widget.AppCompat.ActionBar">
+        <item name="android:background">@color/black_overlay</item>
+    </style>
+
+    <style name="Widget.Theme.WaterTracker.ButtonBar.Fullscreen" parent="">
+        <item name="android:background">@color/black_overlay</item>
+        <item name="android:buttonBarStyle">?android:attr/buttonBarStyle</item>
+    </style>
+    <style name="num1">
+        <item name="android:textSize">88sp</item>
+        <item name="android:textColor">#0A0C11</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="amount">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">#0A0C11</item>
+    </style>
+    <style name="drink">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">#0A0C11</item>
+    </style>
+    <style name="reminder">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">#0A0C11</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="remind">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">#5B616D</item>
+    </style>
+    <style name="great">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">#003D43</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+</resources>

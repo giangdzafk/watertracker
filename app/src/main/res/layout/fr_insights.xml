@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="56dp"
+        android:paddingBottom="4dp"
+        android:paddingStart="20dp"
+        android:text="@string/insight_title"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#1A1A2E" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="16dp"
+        android:paddingStart="20dp"
+        android:text="@string/insight_subtitle"
+        android:textSize="14sp"
+        android:textColor="#8C929C" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvInsights"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp"
+        android:clipToPadding="false" />
+
+</LinearLayout>
