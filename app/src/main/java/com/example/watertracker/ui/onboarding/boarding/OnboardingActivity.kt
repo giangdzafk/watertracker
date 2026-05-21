@@ -7,7 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.watertracker.R
 import com.example.watertracker.data.repository.UserRepository
-import com.example.watertracker.ui.MainActivity
+import com.example.watertracker.MainActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
