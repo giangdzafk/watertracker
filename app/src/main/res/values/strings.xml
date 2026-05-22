@@ -65,7 +65,7 @@
     <string name="tap">Tap the button below to record your first drink!</string>
     <string name="subtitle">(4h 32min left)</string>
     <string name="great">Great job! You\'ve reached your goal today!</string>
-    <string name="bottom_sheet_behavior">bottom sheet behavior</string>
+
     <string name="history_no_records">No records for this day</string>
     <string name="history_title">History</string>
     <string name="insight_title">Insights</string>
