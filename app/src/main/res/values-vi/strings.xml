@@ -25,7 +25,10 @@
     <string name="first_drink">Bạn đã hoàn thành lần uống đầu tiên hôm nay!</string>
     <string name="goal_reached">Bạn đã đạt mục tiêu uống nước hôm nay!</string>
     <string name="congra">Chúc mừng</string>
-    <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+    <string name="gender">Giới tính của bạn giúp chúng tôi đề xuất mục tiêu uống nước hàng ngày chính xác hơn.</string>
+    <string name="cd_hour">Giờ</string>
+    <string name="cd_minute">Phút</string>
+    <string name="cd_am_pm">SA hoặc CH</string>
 
     <!-- History -->
     <string name="history_title">Lịch Sử</string>

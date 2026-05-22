@@ -65,7 +65,10 @@
     <string name="tap">Tap the button below to record your first drink!</string>
     <string name="subtitle">(4h 32min left)</string>
     <string name="great">Great job! You\'ve reached your goal today!</string>
-
+    <string name="gender">Your gender helps us suggest a more accurate daily water intake goal.</string>
+    <string name="cd_hour">Hour</string>
+    <string name="cd_minute">Minute</string>
+    <string name="cd_am_pm">AM or PM</string>
     <string name="history_no_records">No records for this day</string>
     <string name="history_title">History</string>
     <string name="insight_title">Insights</string>
