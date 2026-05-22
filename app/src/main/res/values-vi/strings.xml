@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Theo Dõi Nước</string>
+
+    <!-- Bottom nav -->
+    <string name="today">Hôm Nay</string>
+    <string name="history">Lịch Sử</string>
+    <string name="insight">Kiến Thức</string>
+    <string name="setting">Cài Đặt</string>
+
+    <!-- Today screen -->
+    <string name="tap">Nhấn nút bên dưới để ghi lại lần uống đầu tiên!</string>
+    <string name="great">Tuyệt vời! Bạn đã đạt mục tiêu hôm nay!</string>
+    <string name="btn_drink">+ UỐNG</string>
+    <string name="remind">Cần Cấp Quyền Thông Báo</string>
+    <string name="remind2">Nhắc tiếp theo: 11:00 SA</string>
+    <string name="remind3">Nhắc nhở: Tắt</string>
+    <string name="edit">Chỉnh sửa</string>
+    <string name="ml">ml</string>
+    <string name="percent">0%</string>
+    <string name="percen1">-50%</string>
+    <string name="percen2">-100%</string>
+    <string name="number1">0</string>
+    <string name="subtitle">(còn 4g 32p)</string>
+    <string name="first_drink">Bạn đã hoàn thành lần uống đầu tiên hôm nay!</string>
+    <string name="goal_reached">Bạn đã đạt mục tiêu uống nước hôm nay!</string>
+    <string name="congra">Chúc mừng</string>
+    <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+
+    <!-- History -->
+    <string name="history_title">Lịch Sử</string>
+    <string name="history_no_records">Không có dữ liệu ngày này</string>
+    <string name="drink_records">Nhật Ký Uống</string>
+
+    <!-- Insights -->
+    <string name="insight_title">Kiến Thức</string>
+    <string name="insight_subtitle">Mẹo giữ đủ nước</string>
+
+    <!-- Onboarding -->
+    <string name="title">Chào mừng đến với trình theo dõi nước thông minh</string>
+    <string name="subscriptio">Chúng tôi cần hỏi một vài câu hỏi để tùy chỉnh mục tiêu và lịch trình hàng ngày của bạn.</string>
+    <string name="q1">Giới tính của bạn là gì?</string>
+    <string name="q2">Chọn độ tuổi của bạn</string>
+    <string name="q3">Bạn nặng bao nhiêu?</string>
+    <string name="q4">Bạn tập thể dục bao nhiêu mỗi tuần?</string>
+    <string name="q5">Thời tiết ở nơi bạn sống hiện tại như thế nào?</string>
+    <string name="q6">Bạn thường thức dậy lúc mấy giờ?</string>
+    <string name="q7">Giờ ăn thông thường của bạn là gì?</string>
+    <string name="q8">Bạn thường kết thúc ngày lúc mấy giờ?</string>
+    <string name="male">Nam</string>
+    <string name="female">Nữ</string>
+    <string name="pregnant">Mang thai</string>
+    <string name="breastfeeding">Cho con bú</string>
+    <string name="other">Khác</string>
+    <string name="rare">Hiếm khi tập</string>
+    <string name="sometime">Đôi khi tập</string>
+    <string name="regurlar">Tập thường xuyên</string>
+    <string name="often">Tập rất thường xuyên</string>
+    <string name="hot">Nóng</string>
+    <string name="temperate">Ôn hòa</string>
+    <string name="cold">Lạnh</string>
+    <string name="breakfast">Bữa sáng</string>
+    <string name="lunch">Bữa trưa</string>
+    <string name="dinner">Bữa tối</string>
+    <string name="confirm">Xác nhận</string>
+    <string name="daily">Mục Tiêu Hàng Ngày</string>
+    <string name="recommend">Khuyến nghị</string>
+    <string name="custome">Tùy chỉnh</string>
+    <string name="goal">Mục tiêu hàng ngày của bạn là</string>
+    <string name="sub">Không tính 35% lượng nước từ thức ăn.</string>
+</resources>

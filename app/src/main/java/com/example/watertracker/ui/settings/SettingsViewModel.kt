@@ -86,6 +86,10 @@ class SettingsViewModel @Inject constructor(
         userRepo.saveUserProfile(current.copy(gender = gender, weight = weight))
     }
 
+    fun setLanguage(langCode: String) = viewModelScope.launch {
+        userRepo.updateLanguage(langCode)
+    }
+
     // ── Display helpers ───────────────────────────────────────────────
 
     fun formatTotalLiters(ml: Int): String {
@@ -107,6 +111,12 @@ class SettingsViewModel @Inject constructor(
         } else {
             "%.1f kg".format(profile.weight)
         }
+    }
+
+    fun languageDisplayName(code: String): String = when (code) {
+        "vi" -> "Tiếng Việt"
+        "en" -> "English"
+        else -> "English"
     }
 
     fun timeFormatDisplayName(format: String): String = when (format) {

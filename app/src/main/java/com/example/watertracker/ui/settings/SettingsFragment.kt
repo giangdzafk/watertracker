@@ -11,6 +11,8 @@ import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -52,6 +54,8 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         b.rowGenderWeight.setOnClickListener { showGenderWeightDialog() }
 
         // App Settings
+        b.rowLanguage.setOnClickListener { showLanguageDialog() }
+
         b.rowVolumeUnit.setOnClickListener { showVolumeUnitDialog() }
 
         b.rowTimeFormat.setOnClickListener { showTimeFormatDialog() }
@@ -113,6 +117,7 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
 
         viewLifecycleOwner.lifecycleScope.launch {
             vm.appSetting.collectLatest { setting ->
+                b.tvLanguageValue.text = vm.languageDisplayName(setting.language)
                 b.tvVolumeUnitValue.text = setting.volumeUnit
                 b.tvTimeFormatValue.text = vm.timeFormatDisplayName(setting.timeFormat)
                 b.tvFirstDayValue.text = vm.firstDayDisplayName(setting.firstDayOfWeek)
@@ -238,6 +243,41 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
                 vm.setGenderWeight(genderKey, weightKg)
             }
             .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun showLanguageDialog() {
+        // Language names always shown in their native script (regardless of current locale)
+        val displayNames = arrayOf("English", "Tiếng Việt")
+        val langCodes    = arrayOf("en",       "vi")
+
+        // Detect current active locale from AppCompatDelegate (source of truth)
+        val activeLang = AppCompatDelegate.getApplicationLocales()
+            .toLanguageTags()
+            .split(",").firstOrNull()
+            ?.substringBefore("-")
+            ?.trim()
+            ?.ifEmpty { "en" }
+            ?: run {
+                // Fallback: read from DB
+                vm.appSetting.value.language.ifEmpty { "en" }
+            }
+
+        val selected = langCodes.indexOfFirst { it == activeLang }.coerceAtLeast(0)
+
+        androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setTitle("Language / Ngôn ngữ")
+            .setSingleChoiceItems(displayNames, selected) { dialog, which ->
+                val chosenCode = langCodes[which]
+                // 1. Persist to DB
+                vm.setLanguage(chosenCode)
+                // 2. Apply locale — AppCompat persists this and recreates Activity automatically
+                AppCompatDelegate.setApplicationLocales(
+                    LocaleListCompat.forLanguageTags(chosenCode)
+                )
+                dialog.dismiss()
+            }
+            .setNegativeButton("Cancel / Huỷ", null)
             .show()
     }
 
