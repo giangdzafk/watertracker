@@ -10,9 +10,9 @@
         android:layout_width="323dp"
         android:layout_height="128dp"
         android:layout_marginStart="44dp"
-        android:layout_marginTop="516dp"
+        android:layout_marginTop="468dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" >
+        app:layout_constraintTop_toTopOf="parent">
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/title"
@@ -22,6 +22,7 @@
             android:lineSpacingExtra="0sp"
             android:text="@string/title"
             android:textAppearance="@style/title"
+            android:textColor="?attr/colorOnBackground"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -33,23 +34,23 @@
             android:lineSpacingExtra="5sp"
             android:text="@string/subscriptio"
             android:textAppearance="@style/subscriptio"
+            android:textColor="?attr/colorOnBackground"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <View
         android:id="@+id/frame"
-        android:layout_width="200dp"
+        android:layout_width="match_parent"
         android:layout_height="232.96dp"
         android:layout_alignParentTop="true"
         android:layout_centerHorizontal="true"
         android:layout_marginStart="106dp"
-        android:layout_marginTop="220dp"
+        android:layout_marginTop="167dp"
         android:layout_marginEnd="105dp"
-        android:layout_marginBottom="63dp"
         android:background="@drawable/frame"
-        app:layout_constraintBottom_toTopOf="@+id/content"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -60,13 +61,11 @@
         android:layout_alignParentTop="true"
         android:layout_centerHorizontal="true"
         android:layout_marginStart="15dp"
-        android:layout_marginTop="170dp"
         android:layout_marginBottom="58dp"
-        android:contentDescription="next"
         android:background="@drawable/button__9_"
+        android:contentDescription="next"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/content" />
+        app:layout_constraintStart_toStartOf="parent" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

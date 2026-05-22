@@ -62,6 +62,7 @@
         android:layout_marginEnd="18dp"
         android:gravity="center_vertical"
         android:lineSpacingExtra="0sp"
+        android:textColor="?attr/colorOnBackground"
         android:text="@string/q7"
         android:textAppearance="@style/gender"
         app:layout_constraintEnd_toEndOf="parent"

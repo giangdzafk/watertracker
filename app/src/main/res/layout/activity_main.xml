@@ -18,11 +18,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- BottomNavigationView — pinned to bottom, insets applied in code -->
+    <!-- BottomNavigationView — pinned to bottom
+         fitsSystemWindows lets Material handle gesture-nav / 3-button-nav
+         padding automatically on every device -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:fitsSystemWindows="true"
         android:background="#00B9CA"
         app:itemIconSize="28dp"
         app:itemIconTint="@color/bottom_nav_icon_color"
