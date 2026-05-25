@@ -4,6 +4,7 @@ import android.app.Dialog
 import android.os.Bundle
 import android.view.View
 import android.view.Window
+import androidx.core.view.doOnLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -32,6 +33,11 @@ class TodayFragment : Fragment(R.layout.fr_today) {
         setupQuickAddRecyclerView()
         observeState()
         setupClicks()
+
+        // Re-position percent label once layout dimensions are known
+        binding.root.doOnLayout {
+            updatePercentLabel(viewModel.percentage.value)
+        }
     }
 
     // ── Setup ─────────────────────────────────────────────────────────
@@ -83,8 +89,8 @@ class TodayFragment : Fragment(R.layout.fr_today) {
         // 2. Percentage → cập nhật wave + label vị trí
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.percentage.collectLatest { pct ->
-                val level = pct / 100f
-                binding.waterLevelView.setWaterLevel(level)
+                // Map pct so wave bottom = btnDrink.bottom, wave top = btnSettings.top
+                binding.waterLevelView.setWaterLevel(pctToMappedLevel(pct))
                 updatePercentLabel(pct)
                 updateTopPercentLabel(pct)
 
@@ -134,21 +140,39 @@ class TodayFragment : Fragment(R.layout.fr_today) {
     }
     // ── UI helpers ────────────────────────────────────────────────────
 
+    /**
+     * Tính vị trí pixel Y của đường sóng trong tọa độ màn hình.
+     * pct=0   → waveY = đáy btnDrink
+     * pct=100 → waveY = đỉnh btnSettings
+     */
+    private fun computeWaveY(pct: Float): Float {
+        val minY = binding.btnDrink.y + binding.btnDrink.height   // bottom of btnDrink  (0%)
+        val maxY = binding.btnSettings.y                           // top of btnSettings  (100%)
+        return minY + (pct / 100f) * (maxY - minY)
+        // maxY < minY nên khi pct tăng waveY giảm (sóng dâng lên)
+    }
+
+    /**
+     * Chuyển pct thành giá trị level 0-1 cho WaterLevelView.
+     * WaterLevelView vẽ toàn màn hình: level=0 → waveY=h (đáy), level=1 → waveY=0 (đỉnh).
+     */
+    private fun pctToMappedLevel(pct: Float): Float {
+        val h = binding.waterLevelView.height.toFloat()
+        if (h == 0f) return (pct / 100f).coerceIn(0f, 1.05f)
+        return (1f - computeWaveY(pct) / h).coerceIn(0f, 1.05f)
+    }
+
     private fun updatePercentLabel(pct: Float) {
         binding.tvCurrentPercent.text = "${pct.toInt()}%"
 
-        val viewHeight = binding.waterLevelView.height.toFloat()
-        if (viewHeight == 0f) return
+        if (binding.waterLevelView.height == 0) return
 
-        val level = (pct / 100f).coerceIn(0f, 1.05f)
-        // waveY = vị trí đường sóng tính từ trên xuống
-        val waveY = viewHeight * (1f - level)
+        val waveY   = computeWaveY(pct)
+        val labelH  = binding.tvCurrentPercent.height.toFloat()
+        val topBound    = binding.btnSettings.y                              // không vượt quá đỉnh
+        val bottomBound = binding.btnDrink.y + binding.btnDrink.height - labelH  // không xuống quá đáy
 
-        // Đặt label TẠI đường sóng, dịch lên 1 nửa chiều cao label
-        val labelH = binding.tvCurrentPercent.height.toFloat()
-        val targetY = waveY - labelH / 2f
-
-        binding.tvCurrentPercent.y = targetY.coerceIn(0f, viewHeight - labelH)
+        binding.tvCurrentPercent.y = (waveY - labelH / 2f).coerceIn(topBound, bottomBound)
     }
 
     /**

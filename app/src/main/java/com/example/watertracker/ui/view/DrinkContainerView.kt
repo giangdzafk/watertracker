@@ -17,19 +17,24 @@ class DrinkContainerView @JvmOverloads constructor(
     var onLevelChanged: ((level: Float) -> Unit)? = null
 
     // ── State ──────────────────────────────────────────────────────────
-    // level: 0.0 (cạn) → 1.0 (đầy)
     private var waterLevel = 0.5f
     private var isDragging = false
 
     // ── Paints ────────────────────────────────────────────────────────
     private val paintContainer = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFFEEEEEE.toInt()
+        color = 0xFFF5F5F5.toInt()      // thân cốc (trắng nhạt)
         style = Paint.Style.FILL
     }
     private val paintContainerStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFFDDDDDD.toInt()
+        color = 0xFFBBBBBB.toInt()      // viền cốc
         style = Paint.Style.STROKE
-        strokeWidth = 3f
+        strokeWidth = 4f
+    }
+    private val paintRim = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = 0xFFAAAAAA.toInt()      // miệng cốc (đậm hơn để có chiều sâu)
+        style = Paint.Style.STROKE
+        strokeWidth = 5f
+        strokeCap = Paint.Cap.ROUND
     }
     private val paintWater1 = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = 0xFF00C8D8.toInt()
@@ -67,36 +72,38 @@ class DrinkContainerView @JvmOverloads constructor(
     }
 
     // ── Container path ────────────────────────────────────────────────
-    // Hình dạng: cốc hình thang (rộng trên, hẹp dưới hơn)
+    // Hình dạng CỐC NƯỚC: miệng rộng ở trên, đáy hẹp hơn một chút, đáy bo tròn
     private val containerPath = Path()
     private val clipPath = Path()
 
+    // Các hằng số tỉ lệ (% theo chiều rộng/cao của view)
+    private val topPaddingRatio = 0.08f     // chừa khoảng trống phía trên cho miệng cốc
+    private val bottomPaddingRatio = 0.05f  // chừa khoảng trống phía dưới
+    private val leftTopRatio = 0.08f        // mép trái của miệng cốc
+    private val rightTopRatio = 0.92f       // mép phải của miệng cốc
+    private val leftBottomRatio = 0.20f     // mép trái của đáy cốc (hẹp hơn miệng)
+    private val rightBottomRatio = 0.80f    // mép phải của đáy cốc
+
     private fun buildContainerPath(w: Float, h: Float) {
-        val topPadding = h * 0.05f
-        val bottomPadding = h * 0.02f
-        val leftTop = w * 0.05f
-        val rightTop = w * 0.95f
-        val leftBottom = w * 0.12f
-        val rightBottom = w * 0.88f
-        val neckH = h * 0.08f  // phần cổ chai
+        val top = h * topPaddingRatio
+        val bottom = h * (1 - bottomPaddingRatio)
+        val leftTop = w * leftTopRatio
+        val rightTop = w * rightTopRatio
+        val leftBottom = w * leftBottomRatio
+        val rightBottom = w * rightBottomRatio
 
         containerPath.reset()
-        // Cổ chai (phần trên hẹp hơn)
-        containerPath.moveTo(w * 0.3f, topPadding)
-        containerPath.lineTo(w * 0.7f, topPadding)
-        // Vai chai
-        containerPath.quadTo(rightTop, topPadding + neckH, rightTop, topPadding + neckH * 2)
-        // Thân phải
-        containerPath.lineTo(rightBottom, h - bottomPadding)
-        // Đáy
-        containerPath.quadTo(w * 0.5f, h, leftBottom, h - bottomPadding)
-        // Thân trái
-        containerPath.lineTo(leftTop, topPadding + neckH * 2)
-        // Vai trái
-        containerPath.quadTo(leftTop, topPadding + neckH, w * 0.3f, topPadding)
+        // Miệng cốc (cạnh trên)
+        containerPath.moveTo(leftTop, top)
+        containerPath.lineTo(rightTop, top)
+        // Thành phải (chéo từ miệng xuống đáy)
+        containerPath.lineTo(rightBottom, bottom)
+        // Đáy cốc bo tròn
+        containerPath.quadTo(w / 2f, bottom + h * 0.04f, leftBottom, bottom)
+        // Thành trái (đáy lên miệng)
+        containerPath.lineTo(leftTop, top)
         containerPath.close()
 
-        // ClipPath = container path để clip nước bên trong
         clipPath.set(containerPath)
     }
 
@@ -110,28 +117,32 @@ class DrinkContainerView @JvmOverloads constructor(
         val w = width.toFloat()
         val h = height.toFloat()
 
-        // 1. Vẽ container (nền xám)
+        // 1. Vẽ thân cốc
         canvas.drawPath(containerPath, paintContainer)
         canvas.drawPath(containerPath, paintContainerStroke)
 
-        // 2. Tính Y của đường nước
-        val containerTop    = h * 0.05f + h * 0.08f * 2
-        val containerBottom = h - h * 0.02f
+        // 2. Tính Y của đường nước (giờ đo từ miệng cốc tới đáy cốc)
+        val containerTop = h * topPaddingRatio
+        val containerBottom = h * (1 - bottomPaddingRatio)
         val containerHeight = containerBottom - containerTop
         val waveY = containerBottom - containerHeight * waterLevel
 
-        // 3. Clip vào container rồi vẽ nước
+        // 3. Clip vào thân cốc rồi vẽ nước bên trong
         canvas.save()
         canvas.clipPath(clipPath)
 
-        // Vẽ sóng background (nhạt, lệch pha)
+        // Sóng nền (nhạt, lệch pha)
         drawWave(canvas, w, h, waveY + 6f, waveOffset * 0.7f, Math.PI.toFloat(), paintWater2)
-        // Vẽ sóng foreground (đậm)
+        // Sóng chính (đậm)
         drawWave(canvas, w, h, waveY, waveOffset, 0f, paintWater1)
 
         canvas.restore()
 
-        // 4. Vẽ handle tròn tại đường sóng
+        // 4. Vẽ miệng cốc (vạch ngang đậm trên cùng) — tạo cảm giác cốc có độ dày
+        val rimY = containerTop
+        canvas.drawLine(w * leftTopRatio, rimY, w * rightTopRatio, rimY, paintRim)
+
+        // 5. Vẽ handle tròn tại đường sóng
         val handleR = 22f
         val handleX = w / 2f
         val handleY = waveY
@@ -140,10 +151,8 @@ class DrinkContainerView @JvmOverloads constructor(
 
         // Icon ▲▼ bên trong handle
         val arrowSize = 8f
-        // Mũi tên lên
         canvas.drawLine(handleX, handleY - arrowSize - 2, handleX - 6f, handleY - 2f, paintHandleIcon)
         canvas.drawLine(handleX, handleY - arrowSize - 2, handleX + 6f, handleY - 2f, paintHandleIcon)
-        // Mũi tên xuống
         canvas.drawLine(handleX, handleY + arrowSize + 2, handleX - 6f, handleY + 2f, paintHandleIcon)
         canvas.drawLine(handleX, handleY + arrowSize + 2, handleX + 6f, handleY + 2f, paintHandleIcon)
     }
@@ -175,11 +184,11 @@ class DrinkContainerView @JvmOverloads constructor(
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         val h = height.toFloat()
-        val containerTop    = h * 0.05f + h * 0.08f * 2
-        val containerBottom = h - h * 0.02f
+        val containerTop = h * topPaddingRatio
+        val containerBottom = h * (1 - bottomPaddingRatio)
         val containerHeight = containerBottom - containerTop
         val waveY = containerBottom - containerHeight * waterLevel
-        val handleR = 40f  // vùng chạm rộng hơn để dễ kéo
+        val handleR = 40f
 
         when (event.action) {
             MotionEvent.ACTION_DOWN -> {
@@ -204,7 +213,6 @@ class DrinkContainerView @JvmOverloads constructor(
 
     // ── Public API ────────────────────────────────────────────────────
 
-    /** Set level từ code (không trigger callback) */
     fun setLevel(level: Float) {
         waterLevel = level.coerceIn(0.02f, 1f)
         invalidate()
