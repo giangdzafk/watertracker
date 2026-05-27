@@ -18,15 +18,6 @@
         android:textStyle="bold"
         android:textColor="#1A1A2E" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="10dp"
-        android:text="@string/insight_subtitle"
-        android:textSize="14sp"
-        android:textColor="#8C929C" />
 
     <!-- Horizontal category chip strip -->
     <HorizontalScrollView

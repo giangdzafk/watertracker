@@ -42,6 +42,28 @@ object InsightData {
                                 "By paying attention to the right amount, timing , and quality of you water, you can ensue that you are staying hydreated and protecting your health.")
             )
         ),
+        InsightItem(
+            title       = "Drink Water on an Empty Stomach?",
+            description = "Proper hydration boosts energy, improves skin health, and keeps organs functioning.",
+            category    = InsightCategory.WATER_DRINKING,
+            coverBody   = "Water is the foundation of every function in your body. From your brain " +
+                    "to your bloodstream, staying hydrated delivers benefits that no supplement " +
+                    "can replicate.",
+            sections    = listOf(
+                InsightSection(1, "Boosts Energy Levels",
+                    "Even mild dehydration can reduce physical and mental energy by up to 20%. " +
+                            "Staying hydrated keeps your blood flowing well, delivering oxygen and nutrients " +
+                            "to muscles and the brain."),
+                InsightSection(2, "Improves Skin Health",
+                    "Water flushes out toxins and maintains skin elasticity. Consistently hydrated " +
+                            "skin looks plumper, clearer, and has a more youthful glow with fewer visible " +
+                            "fine lines."),
+                InsightSection(3, "Supports Organ Function",
+                    "Your kidneys, liver, and digestive system all depend on adequate water to " +
+                            "filter waste, produce bile, and process food. Hydration is essential for every " +
+                            "organ to perform its role.")
+            )
+        ),
 
         InsightItem(
             title       = "Benefits of Staying Hydrated",
@@ -86,6 +108,48 @@ object InsightData {
                     "Drink 300–500 ml before a workout and replenish fluid losses right after. " +
                     "During intense exercise, sip 150–200 ml every 15 minutes to maintain " +
                     "performance and prevent cramping.")
+            )
+        ),
+
+        InsightItem(
+            title       = "Benifits of Drinking Lemon Water",
+            description = "Drinking water at the right times maximises its effectiveness on your body.",
+            category    = InsightCategory.WATER_DRINKING,
+            coverBody   = "Lemon water is a popular and refreshing drink. It also affects your body when you drink it. " +
+                            "Let's explore the top benefits of drinking lemon water.",
+            sections    = listOf(
+                InsightSection(1, "Improve Digestive Health",
+                    "Lemons contain compounts that stimulate the production of digestive juices, which can help " +
+                            "ease indigestion and bloating." +
+                            "The citric acide in lemons also helps to break down food in your stomach and imporve nutrient absorption"),
+                InsightSection(2, "Maintain Mineral Balance",
+                    "lemon water is rich in minerals, which are essential fore maintaining healthy bodily functions such as " +
+                            "nerve and muscle funtion, blood pressure regulation, " +
+                            "and bone health."),
+                InsightSection(3, "Impove Eyesight",
+                    "Lemons contain heigh levels of vitamin C and antioxidants, which can help protect your eyes from damage caused by free radicals. " +
+                            "Regularly drinking lemon water may also help reduce the risk of  age-realted macular degeneration, which can lead to vision loss." ),
+                InsightSection(4, "Make Skin Soft",
+                    "The vitamin C in lemons helps to boost collagen production, which can make your skin look smoother and firmer." +
+                            "Drinking lemon water can also help to hydreate your skin and improve its overall appearance."),
+                InsightSection(5, "Support Liver Health",
+                    "The compounds found in lemons can help to detoxify your liver and imporve its overall funtion." +
+                            "Drinking lemon water regularly can help to reduce the reisk of liver diesease and other liver-related problems."),
+                InsightSection(6, "Boost Metabolism",
+                    "Teh citric acide in lemons has been shown to stimulated the production of enxymers that are imvolved in the breakdown of fats." +
+                            "This can help your body burn calories more efficiently, making it easeier to maintain a healthy weight."),
+                InsightSection(7,"Reduce Inflammation",
+                    "Lemons have anti-inflammatory properties that can help reduce inflammation in the body." +
+                    "Inflammation is linked to a range of health problems, including arthritis, heart diesase, and cancer, Drinking leamon water regulary can help to reduce inflammation and improve your overallhealth."),
+                InsightSection(8, "Maintain pH Balance",
+                    "Despite their acidic taset, lemons have and alkalizing effect on the body." +
+                    "Drinking lemon water can help to neutralize excess acide in the body an dmaintain a healthy pH balance."),
+                InsightSection(9, "Reduce Coffee Cravings",
+                    "Lemon wate can provide a natural energy boose without the need for caffeine." +
+                    "Drinking lemon water in the morning can help to stimulate your body and mind, providing a natural pick-me-up to start your day."),
+                InsightSection(10, " ",
+                    "By drinking lemon water, you can enjoy refreshing and healthy beverage that will keep you hydreated." +
+                    "Adding lemon water to your daily rountine is a simple yet effective way to enhance your overall health and well being")
             )
         ),
 

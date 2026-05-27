@@ -79,7 +79,7 @@
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cardInfo"
-        app:layout_constraintVertical_bias="0.626" />
+        app:layout_constraintVertical_bias="0.625" />
 
     <TextView
         android:id="@+id/tvTutorial"
@@ -153,14 +153,12 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="@id/rowMl" />
 
-
-
     <TextView
         android:id="@+id/tvWarning"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="4dp"
-        android:text="*You should drink 10–3000 ml at once."
+        android:text="*You should drink 10–500 ml at once."
         android:textSize="12sp"
         android:textColor="#E53935"
         android:visibility="gone"
@@ -183,11 +181,11 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <ImageButton
-            android:id="@+id/btnRecent"
+            android:id="@+id/btnCupSizes"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="recent"
+            android:contentDescription="cup sizes"
             android:foreground="@drawable/icon_button__2_" />
 
         <Button
@@ -205,11 +203,11 @@
             app:cornerRadius="26dp" />
 
         <ImageButton
-            android:id="@+id/btnHistory"
+            android:id="@+id/btnRecent"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="history"
+            android:contentDescription="recent"
             android:foreground="@drawable/icon_button__3_" />
 
     </LinearLayout>

@@ -3,48 +3,51 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="140dp"
+    android:layout_height="wrap_content"
     android:layout_margin="5dp"
-    app:cardCornerRadius="14dp"
+    app:cardCornerRadius="16dp"
     app:cardElevation="0dp">
 
     <LinearLayout
-        android:id="@+id/layoutCard"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="14dp">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-        <!-- Category chip -->
-        <TextView
-            android:id="@+id/tvCategory"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp"
-            android:textSize="9sp"
-            android:textStyle="bold"
-            android:textAllCaps="true"
-            android:textColor="#FFFFFF"
-            android:background="@drawable/bg_category_chip"
-            android:letterSpacing="0.04" />
-
-        <!-- Title fills remaining space, anchored to bottom -->
-        <TextView
-            android:id="@+id/tvTitle"
+        <!-- ── Top: colored visual area ── -->
+        <FrameLayout
+            android:id="@+id/layoutCard"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:layout_marginTop="6dp"
-            android:text="Title"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:textColor="#1A1A2E"
-            android:maxLines="3"
-            android:ellipsize="end"
-            android:gravity="bottom" />
+            android:layout_height="120dp">
+
+            <!-- Category chip — bottom-start of the colored area -->
+
+
+        </FrameLayout>
+
+        <!-- ── Bottom: white title section ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Title"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="#1A1A2E"
+                android:maxLines="3"
+                android:ellipsize="end"
+                android:lineSpacingExtra="2sp" />
+
+        </LinearLayout>
 
     </LinearLayout>
 

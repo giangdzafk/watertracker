@@ -13,11 +13,11 @@ enum class InsightCategory(
     val colorHex: String,
     val accentColorHex: String
 ) {
-    WATER_DRINKING  ("Water Drinking",       "#B2EBF2", "#00838F"),
-    BEAUTY          ("Beauty & Skincare",     "#FCE4EC", "#C2185B"),
-    SELF_CARE       ("Self-care",             "#E8F5E9", "#2E7D32"),
-    HEALTH          ("Health Lifestyle",      "#FFF8E1", "#F57F17"),
-    CARDIOVASCULAR  ("Cardiovascular Health", "#EDE7F6", "#6A1B9A")
+    WATER_DRINKING  ("Water Drinking",       "#D4F7CF", "#2E7D32"),
+    BEAUTY          ("Beauty & Skincare",    "#F9B3B3", "#C62828"),
+    SELF_CARE       ("Self-care",            "#FEE59A", "#E65100"),
+    HEALTH          ("Health Lifestyle",     "#FFCCFA", "#880E4F"),
+    CARDIOVASCULAR  ("Cardiovascular Health","#BCDFFA", "#1565C0"),
 }
 
 data class InsightSection(
@@ -47,7 +47,6 @@ class InsightAdapter : ListAdapter<InsightItem, InsightAdapter.VH>(InsightDiff) 
     inner class VH(private val b: ItemInsightBinding) : RecyclerView.ViewHolder(b.root) {
         fun bind(item: InsightItem) {
             b.layoutCard.setBackgroundColor(Color.parseColor(item.category.colorHex))
-            b.tvCategory.text = item.category.displayName
             b.tvTitle.text    = item.title
             b.root.setOnClickListener { onItemClick?.invoke(item) }
         }

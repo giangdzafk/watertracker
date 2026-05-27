@@ -77,12 +77,12 @@ class DrinkContainerView @JvmOverloads constructor(
     private val clipPath = Path()
 
     // Các hằng số tỉ lệ (% theo chiều rộng/cao của view)
-    private val topPaddingRatio = 0.08f     // chừa khoảng trống phía trên cho miệng cốc
-    private val bottomPaddingRatio = 0.05f  // chừa khoảng trống phía dưới
-    private val leftTopRatio = 0.08f        // mép trái của miệng cốc
-    private val rightTopRatio = 0.92f       // mép phải của miệng cốc
-    private val leftBottomRatio = 0.20f     // mép trái của đáy cốc (hẹp hơn miệng)
-    private val rightBottomRatio = 0.80f    // mép phải của đáy cốc
+    private val topPaddingRatio = 0.08f
+    private val bottomPaddingRatio = 0.05f
+    private val leftTopRatio = 0.08f
+    private val rightTopRatio = 0.92f
+    private val leftBottomRatio = 0.20f
+    private val rightBottomRatio = 0.80f
 
     private fun buildContainerPath(w: Float, h: Float) {
         val top = h * topPaddingRatio

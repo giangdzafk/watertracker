@@ -71,7 +71,7 @@
     <string name="cd_am_pm">AM or PM</string>
     <string name="history_no_records">No records for this day</string>
     <string name="history_title">History</string>
-    <string name="insight_title">Insights</string>
+    <string name="insight_title">INSIGHTS</string>
     <string name="insight_subtitle">Tips to stay hydrated</string>
     <string name="drink_records">Drink Records</string>
 </resources>

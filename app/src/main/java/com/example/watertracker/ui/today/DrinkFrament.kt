@@ -12,6 +12,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.watertracker.R
 import com.example.watertracker.databinding.FrDrinkBinding
+import com.example.watertracker.databinding.DialogCupSizesBinding
 import com.example.watertracker.databinding.DialogRecentBinding
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -23,7 +24,7 @@ class DrinkFragment : Fragment(R.layout.fr_drink) {
     private val binding get() = _binding!!
 
     // Max ml tương ứng với container đầy 100%
-    private val MAX_ML = 3000
+    private val MAX_ML = 500
     private val MIN_ML = 10
 
     private var currentMl = 200
@@ -73,7 +74,7 @@ class DrinkFragment : Fragment(R.layout.fr_drink) {
 
     /** Kéo container → cập nhật ml */
     private fun setupContainerDrag() {
-        // Set level ban đầu (200ml / 3000ml = ~6.7%)
+        // Set level ban đầu (200ml / 500ml = 40%)
         binding.drinkContainerView.setLevel(currentMl.toFloat() / MAX_ML)
 
         binding.drinkContainerView.onLevelChanged = { level ->
@@ -94,15 +95,14 @@ class DrinkFragment : Fragment(R.layout.fr_drink) {
             showEditAmountDialog()
         }
 
-        // Glass icon → Recent popup
-        binding.btnRecent.setOnClickListener {
-            showRecentDialog()
+        // Glass icon → Common Cup Sizes popup (200 / 400 / 600 ml)
+        binding.btnCupSizes.setOnClickListener {
+            showCupSizesDialog()
         }
 
-        // History icon → navigate to History
-        binding.btnHistory.setOnClickListener {
-            // Pop back to Today first, then the bottom nav will handle switching to History
-            findNavController().popBackStack()
+        // Clock icon → Recent drinks popup (last 2 logs today)
+        binding.btnRecent.setOnClickListener {
+            showRecentDialog()
         }
 
         // DRINK confirm
@@ -153,17 +153,42 @@ class DrinkFragment : Fragment(R.layout.fr_drink) {
     }
 
     /**
-     * Popup "Recent" — hiện các lần uống gần nhất hôm nay
+     * Popup "Cup Size" — 3 preset sizes: 200 ml, 400 ml, 600 ml.
+     * Layout: dialog_cup_sizes.xml
+     */
+    private fun showCupSizesDialog() {
+        val dialog = android.app.Dialog(requireContext())
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        val db = DialogCupSizesBinding.inflate(layoutInflater)
+        dialog.setContentView(db.root)
+
+        fun pick(ml: Int) {
+            currentMl = ml.coerceIn(MIN_ML, MAX_ML)
+            updateMlDisplay(currentMl)
+            dialog.dismiss()
+        }
+
+        db.cardCup200.setOnClickListener { pick(200) }
+        db.cardCup400.setOnClickListener { pick(400) }
+        db.cardCup600.setOnClickListener { pick(500) }
+        db.btnClose.setOnClickListener { dialog.dismiss() }
+
+        dialog.show()
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.85).toInt(),
+            android.view.WindowManager.LayoutParams.WRAP_CONTENT
+        )
+    }
+
+    /**
+     * Popup "Recent" — last 2 water amounts consumed today.
      * Layout: dialog_recent.xml
      */
     private fun showRecentDialog() {
-        // Lấy 2 lần uống gần nhất từ countPerPreset (đã có badge)
-        // Tạm thời hardcode — sẽ kết nối với ViewModel sau
-        val recentAmounts = viewModel.quickAddPresets
-            .filter { (viewModel.countPerPreset.value[it] ?: 0) > 0 }
-            .take(2)
-
-        if (recentAmounts.isEmpty()) return  // Không có recent → không hiện
+        val recentAmounts = viewModel.recentTodayMls.value
+        if (recentAmounts.isEmpty()) return  // nothing recorded today → skip
 
         val dialog = android.app.Dialog(requireContext())
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
@@ -172,25 +197,25 @@ class DrinkFragment : Fragment(R.layout.fr_drink) {
         val db = DialogRecentBinding.inflate(layoutInflater)
         dialog.setContentView(db.root)
 
-        // Hiện tối đa 2 chip recent
-        db.tvRecent1.text = "+${recentAmounts.getOrNull(0) ?: 0} ml"
-        db.tvRecent2Label.text = "+${recentAmounts.getOrNull(1) ?: 0} ml"
-        db.tvRecent2.visibility = if (recentAmounts.size >= 2) View.VISIBLE else View.GONE
-
-        db.tvRecent1.setOnClickListener {
-            recentAmounts.getOrNull(0)?.let { ml ->
-                currentMl = ml
-                updateMlDisplay(ml)
-            }
+        // Card 1 — always shown
+        db.tvAmount1.text = "+${recentAmounts[0]} ml"
+        db.cardRecent1.setOnClickListener {
+            currentMl = recentAmounts[0].coerceIn(MIN_ML, MAX_ML)
+            updateMlDisplay(currentMl)
             dialog.dismiss()
         }
 
-        db.tvRecent2.setOnClickListener {
-            recentAmounts.getOrNull(1)?.let { ml ->
-                currentMl = ml
-                updateMlDisplay(ml)
+        // Card 2 — shown only when a second log exists
+        if (recentAmounts.size >= 2) {
+            db.tvAmount2.text = "+${recentAmounts[1]} ml"
+            db.cardRecent2.visibility = View.VISIBLE
+            db.cardRecent2.setOnClickListener {
+                currentMl = recentAmounts[1].coerceIn(MIN_ML, MAX_ML)
+                updateMlDisplay(currentMl)
+                dialog.dismiss()
             }
-            dialog.dismiss()
+        } else {
+            db.cardRecent2.visibility = View.GONE
         }
 
         db.btnClose.setOnClickListener { dialog.dismiss() }

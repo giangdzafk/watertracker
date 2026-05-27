@@ -2,6 +2,7 @@ package com.example.watertracker
 
 import android.content.Context
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
@@ -32,5 +33,12 @@ class MainActivity : AppCompatActivity() {
             .findFragmentById(R.id.navHostFragment) as NavHostFragment
         navController = navHostFragment.navController
         binding.bottomNav.setupWithNavController(navController)
+
+        // Only show bottom nav on top-level tabs; hide on detail screens
+        val topLevel = setOf(R.id.todayFragment, R.id.historyFragment, R.id.insightsFragment)
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            binding.bottomNav.visibility =
+                if (destination.id in topLevel) View.VISIBLE else View.GONE
+        }
     }
 }

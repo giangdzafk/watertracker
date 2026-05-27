@@ -55,6 +55,16 @@ class TodayViewModel @Inject constructor(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
 
+    /** Last 2 water amounts consumed today, newest-first (for the Recent dialog). */
+    val recentTodayMls: StateFlow<List<Int>> = waterRepository
+        .getTodayLogsFlow(todayStr)
+        .map { logs ->
+            logs.sortedByDescending { it.timestamp }
+                .take(2)
+                .map { it.amountMl }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
     // ── Reminder status ───────────────────────────────────────────────
     /**
      * Combines live permission check with reminder DB state.
