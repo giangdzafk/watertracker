@@ -2,8 +2,20 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Notification -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Boot → reschedule alarms -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Battery optimisation exemption dialog -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Exact alarms (API 31+ needs user grant via Settings; lower APIs use it freely) -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        tools:ignore="ExactAlarm" />
+
+    <!-- WorkManager foreground service (for RescheduleWorker) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
     <application
@@ -19,7 +31,7 @@
         android:localeConfig="@xml/locales_config"
         android:theme="@style/Theme.WaterTracker">
 
-        <!-- Entry point: check onboarding then route -->
+        <!-- Entry point -->
         <activity
             android:name=".ui.onboarding.boarding.OnboardingActivity"
             android:exported="true"
@@ -36,6 +48,20 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
             android:screenOrientation="portrait" />
+
+        <!-- Alarm fires reminder notification -->
+        <receiver
+            android:name=".service.ReminderAlarmReceiver"
+            android:exported="false" />
+
+        <!-- Reschedule alarms after reboot -->
+        <receiver
+            android:name=".service.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
     </application>
 

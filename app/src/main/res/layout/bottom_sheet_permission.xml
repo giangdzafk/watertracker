@@ -7,7 +7,7 @@
     android:paddingStart="24dp"
     android:paddingEnd="24dp"
     android:paddingTop="12dp"
-    android:paddingBottom="32dp"
+    android:paddingBottom="36dp"
     android:background="@drawable/bg_bottom_sheet">
 
     <!-- Drag handle -->
@@ -23,9 +23,9 @@
         android:layout_width="120dp"
         android:layout_height="120dp"
         android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="16dp"
-        android:src="@drawable/ic_notification"
-        android:contentDescription="notification" />
+        android:layout_marginBottom="20dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_notification" />
 
     <!-- Title -->
     <TextView
@@ -46,7 +46,40 @@
         android:textSize="14sp"
         android:textColor="#8C929C"
         android:gravity="center"
-        android:layout_marginBottom="24dp" />
+        android:layout_marginBottom="20dp" />
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginBottom="16dp"
+        android:background="#F0F0F0" />
+
+    <!-- Battery Limit Free row -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="24dp">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_battery"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Battery Limit Free"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#1A1A2E" />
+
+    </LinearLayout>
 
     <!-- Allow button -->
     <Button
@@ -59,17 +92,5 @@
         android:textStyle="bold"
         android:backgroundTint="#00B9CA"
         app:cornerRadius="26dp" />
-
-    <!-- Dismiss link -->
-    <TextView
-        android:id="@+id/tvNotNow"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Not now"
-        android:textSize="14sp"
-        android:textColor="#8C929C"
-        android:gravity="center"
-        android:padding="8dp" />
 
 </LinearLayout>

@@ -207,12 +207,25 @@ class TodayFragment : Fragment(R.layout.fr_today) {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Re-check actual permission status each time screen becomes visible
+        // (e.g. after user returns from system Settings)
+        viewModel.refreshReminderStatus()
+    }
+
     /**
-     * Bottom sheet xin quyền notification
+     * Bottom sheet xin quyền notification.
+     * After result: refresh status + show battery guide if notifications were granted.
      */
     private fun showPermissionSheet() {
         val sheet = PermissionBottomSheet()
-        sheet.onPermissionHandled = { viewModel.refreshReminderStatus() }
+        sheet.onPermissionHandled = { granted ->
+            viewModel.refreshReminderStatus()
+            if (granted) {
+                BatteryGuideSheet().show(childFragmentManager, BatteryGuideSheet.TAG)
+            }
+        }
         sheet.show(childFragmentManager, PermissionBottomSheet.TAG)
     }
 

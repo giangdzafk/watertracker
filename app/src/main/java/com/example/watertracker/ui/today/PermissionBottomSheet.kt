@@ -1,11 +1,8 @@
 package com.example.watertracker.ui.today
 
 import android.Manifest
-import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,17 +10,26 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.example.watertracker.databinding.BottomSheetPermissionBinding
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
+/**
+ * Two-step permission bottom sheet:
+ * 1. Request POST_NOTIFICATIONS (Android 13+).
+ * 2. After result → call [onPermissionHandled] with granted flag
+ *    so the host can show [BatteryGuideSheet].
+ */
 class PermissionBottomSheet : BottomSheetDialogFragment() {
 
     private var _binding: BottomSheetPermissionBinding? = null
     private val binding get() = _binding!!
 
-    /** Called after the user grants or explicitly dismisses permission. */
-    var onPermissionHandled: (() -> Unit)? = null
+    /**
+     * Called after the notification permission dialog is answered.
+     * [granted] = true if POST_NOTIFICATIONS was granted (or API < 33).
+     */
+    var onPermissionHandled: ((granted: Boolean) -> Unit)? = null
 
     private val requestPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            onPermissionHandled?.invoke()
+            onPermissionHandled?.invoke(granted)
             dismiss()
         }
 
@@ -39,19 +45,14 @@ class PermissionBottomSheet : BottomSheetDialogFragment() {
 
         binding.btnAllow.setOnClickListener {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                // Runtime permission required on Android 13+
                 requestPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
             } else {
-                // Pre-13: open app settings so user can enable notifications
-                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                    data = Uri.fromParts("package", requireContext().packageName, null)
-                }
-                startActivity(intent)
-                onPermissionHandled?.invoke()
+                // Pre-13: notifications need no runtime grant; treat as granted
+                onPermissionHandled?.invoke(true)
                 dismiss()
             }
         }
-
-        binding.tvNotNow.setOnClickListener { dismiss() }
     }
 
     override fun onDestroyView() {

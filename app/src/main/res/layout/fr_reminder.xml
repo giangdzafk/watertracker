@@ -6,15 +6,14 @@
     android:orientation="vertical"
     android:background="#FFFFFF">
 
-    <!-- Toolbar -->
+    <!-- ── Toolbar (2-line title) ──────────────────────────────────── -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="64dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingStart="4dp"
-        android:paddingEnd="12dp"
-        android:paddingTop="4dp">
+        android:paddingEnd="12dp">
 
         <ImageButton
             android:id="@+id/btnBack"
@@ -24,14 +23,30 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="back" />
 
-        <TextView
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Reminder"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#1A1A2E" />
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Reminder"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#1A1A2E" />
+
+            <!-- Subtitle: "Off" / "Permission Needed" / "Next: X PM (Y left)" -->
+            <TextView
+                android:id="@+id/tvSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Off"
+                android:textSize="12sp"
+                android:textColor="#8C929C" />
+
+        </LinearLayout>
 
         <com.google.android.material.switchmaterial.SwitchMaterial
             android:id="@+id/switchReminder"
@@ -40,113 +55,43 @@
 
     </LinearLayout>
 
-    <!-- Next reminder subtitle -->
-    <TextView
-        android:id="@+id/tvNextReminder"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="6dp"
-        android:text="Next: 08:00 PM (4h32 min left)"
-        android:textSize="12sp"
-        android:textColor="#8C929C"
-        android:visibility="gone" />
-
-    <!-- Scrollable body -->
-    <androidx.core.widget.NestedScrollView
+    <!-- ── Content area (FrameLayout for permission overlay) ──────────── -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <LinearLayout
+        <!-- Scrollable body -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollContent"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_height="match_parent">
 
-            <!-- Can't receive reminders? -->
-            <TextView
-                android:id="@+id/tvCantReceive"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-                android:paddingTop="4dp"
-                android:paddingBottom="8dp"
-                android:text="Can't receive reminders?"
-                android:textSize="12sp"
-                android:textColor="#00B9CA"
-                android:textStyle="bold" />
+                android:orientation="vertical">
 
-            <View android:layout_width="match_parent" android:layout_height="1dp"
-                android:background="#F0F0F0" />
-
-            <!-- Reminder Mode row -->
-            <LinearLayout
-                android:id="@+id/rowReminderMode"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:paddingStart="20dp"
-                android:paddingEnd="12dp"
-                android:background="?attr/selectableItemBackground">
-
+                <!-- Can't receive reminders? -->
                 <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Reminder Mode"
-                    android:textSize="14sp"
-                    android:textColor="#1A1A2E" />
-
-                <TextView
-                    android:id="@+id/tvModeLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Standard"
-                    android:textSize="14sp"
-                    android:textColor="#8C929C" />
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:layout_marginStart="4dp"
-                    android:contentDescription="select mode" />
-
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp"
-                android:background="#F0F0F0" />
-
-            <!-- ═══ STANDARD MODE ═══ -->
-            <LinearLayout
-                android:id="@+id/containerStandard"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="visible">
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvStandardTimes"
+                    android:id="@+id/tvCantReceive"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:nestedScrollingEnabled="false" />
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="8dp"
+                    android:text="Can't receive reminders?"
+                    android:textSize="12sp"
+                    android:textColor="#00B9CA"
+                    android:textStyle="bold" />
 
-            </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="#F0F0F0" />
 
-            <!-- ═══ INTERVAL MODE ═══ -->
-            <LinearLayout
-                android:id="@+id/containerInterval"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <!-- Interval row -->
+                <!-- Reminder Mode row — opens bottom sheet -->
                 <LinearLayout
-                    android:id="@+id/rowInterval"
+                    android:id="@+id/rowReminderMode"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:orientation="horizontal"
@@ -159,36 +104,357 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Interval"
+                        android:text="Reminder Mode"
                         android:textSize="14sp"
                         android:textColor="#1A1A2E" />
 
                     <TextView
-                        android:id="@+id/tvIntervalValue"
+                        android:id="@+id/tvModeLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Every 2h"
+                        android:text="Standard"
                         android:textSize="14sp"
-                        android:textColor="#00B9CA"
-                        android:textStyle="bold" />
+                        android:textColor="#8C929C" />
 
-                    <ImageButton
-                        android:id="@+id/btnEditInterval"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:src="@drawable/ic_edit"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:scaleX="0.7"
-                        android:scaleY="0.7"
-                        android:contentDescription="edit interval" />
+                        android:layout_marginStart="6dp"
+                        android:contentDescription="edit mode" />
 
                 </LinearLayout>
 
                 <View android:layout_width="match_parent" android:layout_height="1dp"
-                    android:background="#F0F0F0"
-                    android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
+                    android:background="#F0F0F0" />
 
-                <!-- Bedtime row -->
+                <!-- ═══ STANDARD MODE ═══ -->
+                <LinearLayout
+                    android:id="@+id/containerStandard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvStandardTimes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false" />
+
+                </LinearLayout>
+
+                <!-- ═══ INTERVAL MODE ═══ -->
+                <LinearLayout
+                    android:id="@+id/containerInterval"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <!-- Interval row -->
+                    <LinearLayout
+                        android:id="@+id/rowInterval"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="12dp"
+                        android:background="?attr/selectableItemBackground">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Interval"
+                            android:textSize="14sp"
+                            android:textColor="#1A1A2E" />
+
+                        <TextView
+                            android:id="@+id/tvIntervalValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Every 2h"
+                            android:textSize="14sp"
+                            android:textColor="#00B9CA"
+                            android:textStyle="bold" />
+
+                        <ImageButton
+                            android:id="@+id/btnEditInterval"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:src="@drawable/ic_edit"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:scaleX="0.7"
+                            android:scaleY="0.7"
+                            android:contentDescription="edit interval" />
+
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="#F0F0F0"
+                        android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
+
+                    <!-- Bedtime row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="12dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Bedtime"
+                            android:textSize="14sp"
+                            android:textColor="#1A1A2E" />
+
+                        <TextView
+                            android:id="@+id/tvBedtimeStart"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="07:00 AM"
+                            android:textSize="14sp"
+                            android:textColor="#00B9CA"
+                            android:textStyle="bold"
+                            android:padding="4dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=" to "
+                            android:textSize="14sp"
+                            android:textColor="#8C929C" />
+
+                        <TextView
+                            android:id="@+id/tvBedtimeEnd"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="11:00 PM"
+                            android:textSize="14sp"
+                            android:textColor="#00B9CA"
+                            android:textStyle="bold"
+                            android:padding="4dp" />
+
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="#F0F0F0"
+                        android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
+
+                    <TextView
+                        android:id="@+id/tvIntervalPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+                        android:textSize="12sp"
+                        android:textColor="#8C929C"
+                        android:lineSpacingExtra="4sp" />
+
+                </LinearLayout>
+
+                <!-- ═══ CUSTOM MODE ═══ -->
+                <LinearLayout
+                    android:id="@+id/containerCustom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <!-- Header row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="6dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvCustomCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Time (0/30)"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:textColor="#1A1A2E" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Hold the tag to edit"
+                                android:textSize="11sp"
+                                android:textColor="#8C929C" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvCustomSelected"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 Selected"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="#00B9CA" />
+
+                    </LinearLayout>
+
+                    <!-- Chip grid (built programmatically) -->
+                    <LinearLayout
+                        android:id="@+id/customChipContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="8dp" />
+
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="#F0F0F0" />
+
+                <!-- Weekend Reminder Mode -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="12dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Weekend Reminder Mode"
+                            android:textSize="14sp"
+                            android:textColor="#1A1A2E" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Remind on Saturday and Sunday too"
+                            android:textSize="11sp"
+                            android:textColor="#8C929C" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchWeekend"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+
+                <!-- Weekend-specific custom times (shown when Custom + Weekend ON) -->
+                <LinearLayout
+                    android:id="@+id/containerWeekendCustom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="#F0F0F0" />
+
+                    <!-- Header row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="6dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvWeekendCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Time (0/30)"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:textColor="#1A1A2E" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Hold the tag to edit"
+                                android:textSize="11sp"
+                                android:textColor="#8C929C" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvWeekendSelected"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 Selected"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="#00B9CA" />
+
+                    </LinearLayout>
+
+                    <!-- Weekend chip grid (same times as weekday, shown for confirmation) -->
+                    <LinearLayout
+                        android:id="@+id/weekendChipContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="8dp" />
+
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="8dp"
+                    android:background="#F5F5F5" />
+
+                <!-- Skip & Stop header -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="4dp"
+                    android:text="SKIP &amp; STOP"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#8C929C"
+                    android:textAllCaps="true"
+                    android:letterSpacing="0.05" />
+
+                <!-- Stop when goal achieved -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
@@ -201,36 +467,15 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Bedtime"
+                        android:text="Stop when goal achieved"
                         android:textSize="14sp"
                         android:textColor="#1A1A2E" />
 
-                    <TextView
-                        android:id="@+id/tvBedtimeStart"
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchStopOnGoal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="07:00 AM"
-                        android:textSize="14sp"
-                        android:textColor="#00B9CA"
-                        android:textStyle="bold"
-                        android:padding="4dp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text=" to "
-                        android:textSize="14sp"
-                        android:textColor="#8C929C" />
-
-                    <TextView
-                        android:id="@+id/tvBedtimeEnd"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="11:00 PM"
-                        android:textSize="14sp"
-                        android:textColor="#00B9CA"
-                        android:textStyle="bold"
-                        android:padding="4dp" />
+                        android:checked="true" />
 
                 </LinearLayout>
 
@@ -238,223 +483,125 @@
                     android:background="#F0F0F0"
                     android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
 
-                <!-- Preview times -->
-                <TextView
-                    android:id="@+id/tvIntervalPreview"
+                <!-- Smart Skip -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
                     android:paddingStart="20dp"
-                    android:paddingEnd="20dp"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp"
-                    android:textSize="12sp"
-                    android:textColor="#8C929C"
-                    android:lineSpacingExtra="4sp" />
-
-            </LinearLayout>
-
-            <!-- ═══ CUSTOM MODE ═══ -->
-            <LinearLayout
-                android:id="@+id/containerCustom"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-                android:paddingTop="12dp"
-                android:paddingBottom="4dp"
-                android:visibility="gone">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Add custom reminder times."
-                    android:textSize="13sp"
-                    android:textColor="#8C929C" />
-
-                <!-- Custom time chips container -->
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/chipGroupCustom"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp" />
-
-                <!-- Add time button -->
-                <Button
-                    android:id="@+id/btnAddCustomTime"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="+ Add time"
-                    android:textColor="#00B9CA"
-                    app:strokeColor="#00B9CA"
-                    app:cornerRadius="20dp" />
-
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp"
-                android:background="#F0F0F0" />
-
-            <!-- Weekend Reminder Mode -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:paddingStart="20dp"
-                android:paddingEnd="12dp">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Weekend Reminder Mode"
-                        android:textSize="14sp"
-                        android:textColor="#1A1A2E" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Remind on Saturday and Sunday too"
-                        android:textSize="11sp"
-                        android:textColor="#8C929C" />
-
-                </LinearLayout>
-
-                <com.google.android.material.switchmaterial.SwitchMaterial
-                    android:id="@+id/switchWeekend"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="8dp"
-                android:background="#F5F5F5" />
-
-            <!-- Skip & Stop header -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-                android:paddingTop="12dp"
-                android:paddingBottom="4dp"
-                android:text="SKIP &amp; STOP"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:textColor="#8C929C"
-                android:textAllCaps="true"
-                android:letterSpacing="0.05" />
-
-            <!-- Stop when goal achieved -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:paddingStart="20dp"
-                android:paddingEnd="12dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Stop when goal achieved"
-                    android:textSize="14sp"
-                    android:textColor="#1A1A2E" />
-
-                <com.google.android.material.switchmaterial.SwitchMaterial
-                    android:id="@+id/switchStopOnGoal"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true" />
-
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp"
-                android:background="#F0F0F0"
-                android:layout_marginStart="20dp" android:layout_marginEnd="20dp"/>
-
-            <!-- Smart Skip -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:paddingStart="20dp"
-                android:paddingEnd="12dp"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Smart Skip"
-                        android:textSize="14sp"
-                        android:textColor="#1A1A2E" />
+                    android:paddingEnd="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
 
                     <LinearLayout
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginTop="2dp">
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/tvSmartSkipInterval"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="1 hour"
-                            android:textSize="12sp"
-                            android:textColor="#00B9CA"
-                            android:textStyle="bold" />
+                            android:text="Smart Skip"
+                            android:textSize="14sp"
+                            android:textColor="#1A1A2E" />
 
-                        <ImageButton
-                            android:id="@+id/btnEditSmartSkip"
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:src="@drawable/ic_edit"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:scaleX="0.65"
-                            android:scaleY="0.65"
-                            android:contentDescription="edit smart skip" />
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="2dp">
+
+                            <TextView
+                                android:id="@+id/tvSmartSkipInterval"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="1 hour"
+                                android:textSize="12sp"
+                                android:textColor="#00B9CA"
+                                android:textStyle="bold" />
+
+                            <ImageButton
+                                android:id="@+id/btnEditSmartSkip"
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:src="@drawable/ic_edit"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:scaleX="0.65"
+                                android:scaleY="0.65"
+                                android:contentDescription="edit smart skip" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvSmartSkipDesc"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="After recording a drink, the next 1 hour reminder will be canceled."
+                            android:textSize="11sp"
+                            android:textColor="#8C929C" />
 
                     </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvSmartSkipDesc"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="After recording a drink, the next 1 hour reminder will be canceled."
-                        android:textSize="11sp"
-                        android:textColor="#8C929C" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchSmartSkip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
 
                 </LinearLayout>
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
-                    android:id="@+id/switchSmartSkip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                <!-- bottom padding -->
+                <View android:layout_width="match_parent" android:layout_height="24dp" />
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- ── Permission overlay (floats on top of scroll content) ───── -->
+        <LinearLayout
+            android:id="@+id/permissionOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="bottom|center_horizontal"
+            android:padding="24dp"
+            android:background="#99000000"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_white_rounded"
+                android:padding="28dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Allowing notifications will ensure you receive our reminders."
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A2E"
+                    android:gravity="center"
+                    android:layout_marginBottom="20dp" />
+
+                <TextView
+                    android:id="@+id/btnGoToSetting"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="Go to Setting"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_btn_teal_pill" />
 
             </LinearLayout>
 
-            <!-- bottom padding -->
-            <View android:layout_width="match_parent" android:layout_height="24dp" />
-
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+
+    </FrameLayout>
 
 </LinearLayout>

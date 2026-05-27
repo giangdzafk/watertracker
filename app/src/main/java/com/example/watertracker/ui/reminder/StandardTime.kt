@@ -61,6 +61,37 @@ data class StandardTime(
             StandardTime("after_dinner",     "After Dinner",      20,  0),
             StandardTime("before_sleep",     "Before Sleep",      23, 40),
         )
+
+        /**
+         * 12 preset times from 06:30 → 23:00 every 90 min.
+         * First and last are unselected by default (10 selected).
+         */
+        val CUSTOM_DEFAULTS = listOf(
+            StandardTime("ct_0630", "", 6,  30, isEnabled = false),
+            StandardTime("ct_0800", "", 8,   0, isEnabled = true),
+            StandardTime("ct_0930", "", 9,  30, isEnabled = true),
+            StandardTime("ct_1100", "", 11,  0, isEnabled = true),
+            StandardTime("ct_1230", "", 12, 30, isEnabled = true),
+            StandardTime("ct_1400", "", 14,  0, isEnabled = true),
+            StandardTime("ct_1530", "", 15, 30, isEnabled = true),
+            StandardTime("ct_1700", "", 17,  0, isEnabled = true),
+            StandardTime("ct_1830", "", 18, 30, isEnabled = true),
+            StandardTime("ct_2000", "", 20,  0, isEnabled = true),
+            StandardTime("ct_2130", "", 21, 30, isEnabled = true),
+            StandardTime("ct_2300", "", 23,  0, isEnabled = false),
+        )
+
+        /** Like [listFromJson] but falls back to [CUSTOM_DEFAULTS] for empty JSON. */
+        fun listFromCustomJson(json: String): List<StandardTime> {
+            if (json == "[]" || json.isBlank()) return CUSTOM_DEFAULTS
+            return try {
+                val arr = JSONArray(json)
+                if (arr.length() == 0) CUSTOM_DEFAULTS
+                else (0 until arr.length()).map { fromJson(arr.getJSONObject(it)) }
+            } catch (e: Exception) {
+                CUSTOM_DEFAULTS
+            }
+        }
     }
 }
 

@@ -39,7 +39,24 @@
     <fragment
         android:id="@+id/insightsFragment"
         android:name="com.example.watertracker.ui.insight.InsightsFragment"
-        android:label="Insights" />
+        android:label="Insights">
+        <action
+            android:id="@+id/to_insight_detail"
+            app:destination="@id/insightDetailFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/insightDetailFragment"
+        android:name="com.example.watertracker.ui.insight.InsightDetailFragment"
+        android:label="Insight Detail">
+        <argument
+            android:name="insightTitle"
+            app:argType="string" />
+    </fragment>
 
     <fragment
         android:id="@+id/drinkFragment"

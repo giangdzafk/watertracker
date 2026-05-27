@@ -81,6 +81,9 @@ dependencies {
     // Glide
     implementation(libs.glide)
 
+    // ViewPager2
+    implementation("androidx.viewpager2:viewpager2:1.1.0")
+
     // Chart
     implementation(libs.mpchart)
     implementation("io.github.ShawnLin013:number-picker:2.4.13")
