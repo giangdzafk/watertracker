@@ -20,11 +20,7 @@ class PermissionBottomSheet : BottomSheetDialogFragment() {
 
     private var _binding: BottomSheetPermissionBinding? = null
     private val binding get() = _binding!!
-
-    /**
-     * Called after the notification permission dialog is answered.
-     * [granted] = true if POST_NOTIFICATIONS was granted (or API < 33).
-     */
+    
     var onPermissionHandled: ((granted: Boolean) -> Unit)? = null
 
     private val requestPermission =

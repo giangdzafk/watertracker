@@ -47,22 +47,33 @@ class SettingsLanguageFragment : Fragment(R.layout.fr_settings_language) {
 
         val currentCode = LocaleHelper.getLanguage(requireContext())
 
+        // Tapping a row only marks the pending selection; nothing is applied
+        // until the user confirms with the Done button.
+        var pendingCode = currentCode
+
         val adapter = LangAdapter(languages, currentCode) { item ->
-            if (item.code == LocaleHelper.getLanguage(requireContext())) return@LangAdapter
-            // 1. Persist to SharedPreferences (sync, read before next attachBaseContext)
-            LocaleHelper.persist(requireContext(), item.code)
-            // 2. Persist language code to DB
-            vm.setLanguage(item.code)
-            // 3. Apply locale to the running Activity resources
-            LocaleHelper.applyImmediate(requireActivity(), item.code)
-            // 4. Recreate Activity so all strings reload with the new locale
-            requireActivity().recreate()
+            pendingCode = item.code
         }
 
         b.rvLanguages.layoutManager = LinearLayoutManager(requireContext())
         b.rvLanguages.adapter = adapter
 
         b.btnBack.setOnClickListener { findNavController().popBackStack() }
+
+        b.btnDone.setOnClickListener {
+            if (pendingCode == LocaleHelper.getLanguage(requireContext())) {
+                findNavController().popBackStack()
+                return@setOnClickListener
+            }
+            // 1. Persist to SharedPreferences (sync, read before next attachBaseContext)
+            LocaleHelper.persist(requireContext(), pendingCode)
+            // 2. Persist language code to DB
+            vm.setLanguage(pendingCode)
+            // 3. Apply locale to the running Activity resources
+            LocaleHelper.applyImmediate(requireActivity(), pendingCode)
+            // 4. Recreate Activity so all strings reload with the new locale
+            requireActivity().recreate()
+        }
     }
 
     override fun onDestroyView() {
