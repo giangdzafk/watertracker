@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_bottom_sheet"
+    android:paddingBottom="24dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="20dp"
+        android:text="Units"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#1A1A2E" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <!-- Volume unit -->
+        <com.shawnlin.numberpicker.NumberPicker
+            android:id="@+id/npVolume"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:np_dividerColor="#E5F8FA"
+            app:np_selectedTextColor="#00B9CA"
+            app:np_textColor="#C4C9D1"
+            app:np_selectedTextSize="26sp"
+            app:np_textSize="20sp"
+            app:np_typeface="sans-serif-medium"
+            app:np_wheelItemCount="5" />
+
+        <!-- Weight unit -->
+        <com.shawnlin.numberpicker.NumberPicker
+            android:id="@+id/npWeightUnit"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:np_dividerColor="#E5F8FA"
+            app:np_selectedTextColor="#00B9CA"
+            app:np_textColor="#C4C9D1"
+            app:np_selectedTextSize="26sp"
+            app:np_textSize="20sp"
+            app:np_typeface="sans-serif-medium"
+            app:np_wheelItemCount="5" />
+
+    </LinearLayout>
+
+    <!-- Footer buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp">
+
+        <TextView
+            android:id="@+id/btnCancel"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:gravity="center"
+            android:text="Cancel"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#00B9CA"
+            android:background="@drawable/bg_btn_teal_pill_outline" />
+
+        <TextView
+            android:id="@+id/btnSave"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:gravity="center"
+            android:text="Save"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_btn_teal_pill" />
+
+    </LinearLayout>
+
+</LinearLayout>

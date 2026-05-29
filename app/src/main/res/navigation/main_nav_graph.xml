@@ -79,6 +79,18 @@
             app:exitAnim="@anim/fade_out"
             app:popEnterAnim="@anim/fade_in"
             app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/to_language_from_settings"
+            app:destination="@id/settingsLanguageFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_right" />
     </fragment>
+
+    <fragment
+        android:id="@+id/settingsLanguageFragment"
+        android:name="com.example.watertracker.ui.settings.SettingsLanguageFragment"
+        android:label="Language" />
 
 </navigation>

@@ -30,5 +30,18 @@ data class AppSetting(
     val isOnboardingDone: Boolean = false,
 
     @ColumnInfo(name = "is_notification_granted")
-    val isNotificationGranted: Boolean = false
+    val isNotificationGranted: Boolean = false,
+
+    // ── Sounds & Vibration ────────────────────────────────
+    @ColumnInfo(name = "vibration_enabled")
+    val vibrationEnabled: Boolean = true,
+
+    @ColumnInfo(name = "sound_enabled")
+    val soundEnabled: Boolean = true,
+
+    @ColumnInfo(name = "sound_name")
+    val soundName: String = "Water drop 2",
+
+    @ColumnInfo(name = "sound_volume")
+    val soundVolume: Int = 80
 )

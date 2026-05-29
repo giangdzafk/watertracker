@@ -21,6 +21,7 @@ class WaterApp : Application(), Configuration.Provider {
     override fun onCreate() {
         super.onCreate()
         NotificationHelper.createChannel(this)
+        NotificationHelper.createProgressChannel(this)
     }
 
     override val workManagerConfiguration: Configuration

@@ -17,10 +17,11 @@ import com.example.watertracker.R
 
 object NotificationHelper {
 
-    const val CHANNEL_ID  = "water_reminder"
-    const val NOTIF_ID    = 1001
+    const val CHANNEL_ID          = "water_reminder"
+    const val NOTIF_ID            = 1001
+    const val PROGRESS_CHANNEL_ID = "water_progress"
 
-    // ── Channel ───────────────────────────────────────────────────────
+    // ── Channels ──────────────────────────────────────────────────────
 
     fun createChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -32,6 +33,65 @@ object NotificationHelper {
                 description     = "Reminders to drink water throughout the day"
                 enableVibration(true)
                 setShowBadge(true)
+            }
+            val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            nm.createNotificationChannel(channel)
+        }
+    }
+
+    /**
+     * Recreates the reminder channel so it reflects the user's Sounds & Vibration
+     * preferences. On Android O+ a channel's sound/vibration are immutable after
+     * creation, so the channel must be deleted and rebuilt to apply changes.
+     *
+     * @param soundEnabled     play the default notification sound on each reminder
+     * @param vibrationEnabled vibrate on each reminder
+     */
+    fun applyReminderChannel(context: Context, soundEnabled: Boolean, vibrationEnabled: Boolean) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+        // Delete the old channel so the new sound/vibration config takes effect.
+        nm.deleteNotificationChannel(CHANNEL_ID)
+
+        val channel = NotificationChannel(
+            CHANNEL_ID,
+            "Water Reminders",
+            NotificationManager.IMPORTANCE_HIGH
+        ).apply {
+            description = "Reminders to drink water throughout the day"
+            enableVibration(vibrationEnabled)
+            setShowBadge(true)
+            if (soundEnabled) {
+                val uri = android.media.RingtoneManager
+                    .getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION)
+                val attrs = android.media.AudioAttributes.Builder()
+                    .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
+                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+                setSound(uri, attrs)
+            } else {
+                setSound(null, null)
+            }
+        }
+        nm.createNotificationChannel(channel)
+    }
+
+    /**
+     * Silent, low-importance channel for the persistent progress notification.
+     * No sound, no vibration, no badge — just a quiet status bar entry.
+     */
+    fun createProgressChannel(context: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                PROGRESS_CHANNEL_ID,
+                "Water Progress",
+                NotificationManager.IMPORTANCE_LOW
+            ).apply {
+                description  = "Shows your daily water intake in the status bar"
+                setShowBadge(false)
+                enableVibration(false)
+                setSound(null, null)
             }
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             nm.createNotificationChannel(channel)

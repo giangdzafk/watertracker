@@ -18,6 +18,9 @@
     <!-- WorkManager foreground service (for RescheduleWorker) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
+    <!-- Required on API 34+ for foreground services of type dataSync -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
     <application
         android:name=".WaterApp"
         android:allowBackup="true"
@@ -62,6 +65,12 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+
+        <!-- Persistent water-progress notification (foreground service) -->
+        <service
+            android:name=".service.WaterForegroundService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
 
     </application>
 

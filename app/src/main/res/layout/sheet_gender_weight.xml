@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_bottom_sheet"
+    android:paddingBottom="24dp">
+
+    <!-- Tabs -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="20dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tabGender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingBottom="10dp"
+                android:text="Gender"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#1A1A2E" />
+
+            <View
+                android:id="@+id/indicatorGender"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:background="#00B9CA" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tabWeight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingBottom="10dp"
+                android:text="Weight"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#8C929C" />
+
+            <View
+                android:id="@+id/indicatorWeight"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:background="#E5E7EB" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Picker area (fixed height) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:layout_marginTop="8dp">
+
+        <!-- Gender wheel -->
+        <com.shawnlin.numberpicker.NumberPicker
+            android:id="@+id/npGender"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:np_dividerColor="#E5F8FA"
+            app:np_selectedTextColor="#00B9CA"
+            app:np_textColor="#C4C9D1"
+            app:np_selectedTextSize="30sp"
+            app:np_textSize="24sp"
+            app:np_typeface="sans-serif-medium"
+            app:np_wheelItemCount="3" />
+
+        <!-- Weight wheels -->
+        <LinearLayout
+            android:id="@+id/weightGroup"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <com.shawnlin.numberpicker.NumberPicker
+                android:id="@+id/npWeightWhole"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                app:np_dividerColor="#E5F8FA"
+                app:np_min="1"
+                app:np_max="300"
+                app:np_value="60"
+                app:np_selectedTextColor="#00B9CA"
+                app:np_textColor="#C4C9D1"
+                app:np_selectedTextSize="30sp"
+                app:np_textSize="24sp"
+                app:np_typeface="sans-serif-medium"
+                app:np_wheelItemCount="3" />
+
+            <com.shawnlin.numberpicker.NumberPicker
+                android:id="@+id/npWeightDecimal"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                app:np_dividerColor="#E5F8FA"
+                app:np_min="0"
+                app:np_max="9"
+                app:np_value="0"
+                app:np_selectedTextColor="#00B9CA"
+                app:np_textColor="#C4C9D1"
+                app:np_selectedTextSize="30sp"
+                app:np_textSize="24sp"
+                app:np_typeface="sans-serif-medium"
+                app:np_wheelItemCount="3" />
+
+            <com.shawnlin.numberpicker.NumberPicker
+                android:id="@+id/npWeightUnit"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                app:np_dividerColor="#E5F8FA"
+                app:np_min="0"
+                app:np_max="1"
+                app:np_selectedTextColor="#00B9CA"
+                app:np_textColor="#C4C9D1"
+                app:np_selectedTextSize="30sp"
+                app:np_textSize="24sp"
+                app:np_typeface="sans-serif-medium"
+                app:np_wheelItemCount="3" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- Footer buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp">
+
+        <TextView
+            android:id="@+id/btnCancel"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:gravity="center"
+            android:text="Cancel"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#00B9CA"
+            android:background="@drawable/bg_btn_teal_pill_outline" />
+
+        <TextView
+            android:id="@+id/btnSave"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:gravity="center"
+            android:text="Save"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_btn_teal_pill" />
+
+    </LinearLayout>
+
+</LinearLayout>

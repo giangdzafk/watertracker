@@ -24,7 +24,7 @@ import com.example.watertracker.data.local.entity.WaterLog
         Reminder::class,
         InsightArticle::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

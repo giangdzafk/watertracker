@@ -90,6 +90,29 @@ class SettingsViewModel @Inject constructor(
         userRepo.updateLanguage(langCode)
     }
 
+    /** Persist both volume and weight units in one write. */
+    fun setUnits(volumeUnit: String, weightUnit: String) = viewModelScope.launch {
+        val current = appSetting.value
+        userRepo.saveAppSetting(current.copy(volumeUnit = volumeUnit, weightUnit = weightUnit))
+    }
+
+    fun setSoundVibration(
+        vibrationEnabled: Boolean,
+        soundEnabled: Boolean,
+        soundName: String,
+        soundVolume: Int
+    ) = viewModelScope.launch {
+        val current = appSetting.value
+        userRepo.saveAppSetting(
+            current.copy(
+                vibrationEnabled = vibrationEnabled,
+                soundEnabled = soundEnabled,
+                soundName = soundName,
+                soundVolume = soundVolume
+            )
+        )
+    }
+
     // ── Display helpers ───────────────────────────────────────────────
 
     fun formatTotalLiters(ml: Int): String {
@@ -101,6 +124,7 @@ class SettingsViewModel @Inject constructor(
         "female" -> "Female"
         "pregnant" -> "Pregnant"
         "breastfeeding" -> "Breastfeeding"
+        "other", "others" -> "Others"
         else -> "Not set"
     }
 

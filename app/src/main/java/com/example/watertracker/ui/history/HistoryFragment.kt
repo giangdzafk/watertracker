@@ -3,6 +3,7 @@ package com.example.watertracker.ui.history
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
+import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -152,6 +153,23 @@ class HistoryFragment : Fragment(R.layout.fr_history) {
         // Show correct chart
         binding.lineChart.visibility = if (mode == ViewMode.DAY) View.VISIBLE else View.GONE
         binding.barChart.visibility  = if (mode != ViewMode.DAY) View.VISIBLE else View.GONE
+
+        // In Week/Month: hide the Drink Records section and let the bar chart
+        // fill all remaining vertical space via layout_weight=1.
+        // In Day: restore the bar chart to its fixed 150dp and show records.
+        val showRecords = mode == ViewMode.DAY
+        binding.dividerRecords.visibility      = if (showRecords) View.VISIBLE else View.GONE
+        binding.layoutRecordsHeader.visibility = if (showRecords) View.VISIBLE else View.GONE
+
+        val barParams = binding.barChart.layoutParams as LinearLayout.LayoutParams
+        if (mode != ViewMode.DAY) {
+            barParams.height = 0
+            barParams.weight = 1f
+        } else {
+            barParams.height = (150 * resources.displayMetrics.density).toInt()
+            barParams.weight = 0f
+        }
+        binding.barChart.layoutParams = barParams
     }
 
     // ── Navigation ────────────────────────────────────────────────────
@@ -229,9 +247,11 @@ class HistoryFragment : Fragment(R.layout.fr_history) {
                     binding.rvLogs.visibility    = if (hasLogs) View.VISIBLE else View.GONE
                     binding.layoutEmpty.visibility = if (hasLogs) View.GONE  else View.VISIBLE
                 } else {
+                    // Week / Month: no list, no empty-state placeholder
+                    // (the bar chart fills the remaining space instead)
                     logAdapter.submitList(emptyList())
-                    binding.rvLogs.visibility    = View.GONE
-                    binding.layoutEmpty.visibility = View.VISIBLE
+                    binding.rvLogs.visibility     = View.GONE
+                    binding.layoutEmpty.visibility = View.GONE
                 }
             }
         }

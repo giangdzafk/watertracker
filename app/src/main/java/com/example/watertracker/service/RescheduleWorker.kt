@@ -10,10 +10,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.first
 
-/**
- * Re-registers all AlarmManager alarms after device reboot.
- * Injected by Hilt so it can access [ReminderRepository].
- */
+
 @HiltWorker
 class RescheduleWorker @AssistedInject constructor(
     @Assisted context: Context,

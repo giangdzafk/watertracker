@@ -6,18 +6,22 @@ import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.LinearLayout
-import android.widget.RadioButton
-import android.widget.RadioGroup
-import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.watertracker.R
 import com.example.watertracker.databinding.FrSettingsBinding
-import com.example.watertracker.util.LocaleHelper
+import com.example.watertracker.databinding.ItemSoundBinding
+import com.example.watertracker.databinding.SheetFirstDayBinding
+import com.example.watertracker.databinding.SheetGenderWeightBinding
+import com.example.watertracker.databinding.SheetSoundsBinding
+import com.example.watertracker.databinding.SheetUnitsBinding
+import com.example.watertracker.service.NotificationHelper
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -53,7 +57,15 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         b.rowGenderWeight.setOnClickListener { showGenderWeightDialog() }
 
         // App Settings
-        b.rowLanguage.setOnClickListener { showLanguageDialog() }
+        b.rowLanguage.setOnClickListener {
+            findNavController().navigate(R.id.to_language_from_settings)
+        }
+
+        b.rowSoundsVibration.setOnClickListener { showSoundsDialog() }
+
+        b.rowRemoveAds.setOnClickListener {
+            android.widget.Toast.makeText(requireContext(), "Coming soon", android.widget.Toast.LENGTH_SHORT).show()
+        }
 
         b.rowVolumeUnit.setOnClickListener { showVolumeUnitDialog() }
 
@@ -172,122 +184,132 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         val profile = vm.userProfile.value
         val setting = vm.appSetting.value
 
-        val genders = arrayOf("Male", "Female", "Pregnant", "Breastfeeding")
-        val genderKeys = arrayOf("male", "female", "pregnant", "breastfeeding")
-        val currentGenderIdx = genderKeys.indexOfFirst {
-            it.equals(profile.gender, ignoreCase = true)
-        }.coerceAtLeast(0)
+        val dialog = BottomSheetDialog(requireContext())
+        val sb = SheetGenderWeightBinding.inflate(layoutInflater)
+        dialog.setContentView(sb.root)
 
-        val weightInUnit = if (setting.weightUnit == "lbs") {
-            if (profile.weight > 0f) "%.1f".format(profile.weight * 2.20462f) else ""
-        } else {
-            if (profile.weight > 0f) "%.1f".format(profile.weight) else ""
+        val teal = android.graphics.Color.parseColor("#00B9CA")
+        val gray = android.graphics.Color.parseColor("#8C929C")
+        val divider = android.graphics.Color.parseColor("#E5E7EB")
+
+        // ── Gender wheel ──
+        val genderLabels = arrayOf("Male", "Female", "Others")
+        val genderKeys = arrayOf("male", "female", "other")
+        val currentGenderIdx = when (profile.gender.lowercase()) {
+            "male" -> 0
+            "female", "pregnant", "breastfeeding" -> 1
+            else -> 0
+        }
+        sb.npGender.minValue = 0
+        sb.npGender.maxValue = genderLabels.size - 1
+        sb.npGender.displayedValues = genderLabels
+        sb.npGender.value = currentGenderIdx
+
+        // ── Weight wheels ──
+        val units = arrayOf("kg", "lbs")
+        var unitIdx = if (setting.weightUnit == "lbs") 1 else 0
+        sb.npWeightUnit.minValue = 0
+        sb.npWeightUnit.maxValue = units.size - 1
+        sb.npWeightUnit.displayedValues = units
+        sb.npWeightUnit.value = unitIdx
+
+        sb.npWeightDecimal.minValue = 0
+        sb.npWeightDecimal.maxValue = 9
+        sb.npWeightDecimal.displayedValues = Array(10) { ".$it" }
+
+        fun applyWholeRange(unit: String) {
+            sb.npWeightWhole.minValue = 1
+            sb.npWeightWhole.maxValue = if (unit == "lbs") 660 else 300
         }
 
-        // Build a simple dialog with gender radio + weight input
-        val dialogView = layoutInflater.inflate(android.R.layout.activity_list_item, null)
+        // Seed weight wheels from stored kg value, converted to the active unit.
+        fun setWeightWheels(valueInUnit: Float) {
+            val whole = valueInUnit.toInt().coerceIn(
+                sb.npWeightWhole.minValue, sb.npWeightWhole.maxValue
+            )
+            val dec = ((valueInUnit - valueInUnit.toInt()) * 10).toInt().coerceIn(0, 9)
+            sb.npWeightWhole.value = whole
+            sb.npWeightDecimal.value = dec
+        }
 
-        // Use AlertDialog with single choice for gender first, then weight
-        var selectedGenderIdx = currentGenderIdx
+        applyWholeRange(units[unitIdx])
+        val seedKg = if (profile.weight > 0f) profile.weight else 60f
+        val seedInUnit = if (unitIdx == 1) seedKg * 2.20462f else seedKg
+        setWeightWheels(seedInUnit)
 
-        val radioGroup = RadioGroup(requireContext()).apply {
-            orientation = RadioGroup.VERTICAL
-            genders.forEachIndexed { i, label ->
-                addView(RadioButton(requireContext()).apply {
-                    text = label
-                    id = i
-                    isChecked = i == currentGenderIdx
-                })
+        // Convert displayed weight when the unit wheel changes.
+        sb.npWeightUnit.setOnValueChangedListener { _, _, newIdx ->
+            val oldUnit = units[unitIdx]
+            val newUnit = units[newIdx]
+            if (oldUnit != newUnit) {
+                val current = sb.npWeightWhole.value + sb.npWeightDecimal.value / 10f
+                val converted = if (newUnit == "lbs") current * 2.20462f else current / 2.20462f
+                applyWholeRange(newUnit)
+                setWeightWheels(converted)
+                unitIdx = newIdx
             }
         }
 
-        val weightLabel = TextView(requireContext()).apply {
-            text = "Weight (${setting.weightUnit})"
-            textSize = 14f
-            setTextColor(0xFF1A1A2E.toInt())
+        // ── Tabs ──
+        fun showGender() {
+            sb.npGender.visibility = View.VISIBLE
+            sb.weightGroup.visibility = View.GONE
+            sb.tabGender.setTextColor(android.graphics.Color.parseColor("#1A1A2E"))
+            sb.tabWeight.setTextColor(gray)
+            sb.indicatorGender.setBackgroundColor(teal)
+            sb.indicatorWeight.setBackgroundColor(divider)
         }
-
-        val weightInput = EditText(requireContext()).apply {
-            inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
-            setText(weightInUnit)
-            hint = "e.g. 65"
+        fun showWeight() {
+            sb.npGender.visibility = View.GONE
+            sb.weightGroup.visibility = View.VISIBLE
+            sb.tabWeight.setTextColor(android.graphics.Color.parseColor("#1A1A2E"))
+            sb.tabGender.setTextColor(gray)
+            sb.indicatorWeight.setBackgroundColor(teal)
+            sb.indicatorGender.setBackgroundColor(divider)
         }
+        showGender()
+        sb.tabGender.setOnClickListener { showGender() }
+        sb.tabWeight.setOnClickListener { showWeight() }
 
-        val container = LinearLayout(requireContext()).apply {
-            orientation = LinearLayout.VERTICAL
-            val pad = (20 * resources.displayMetrics.density).toInt()
-            val half = pad / 2
-            setPadding(pad, half, pad, 0)
-            addView(radioGroup)
-            addView(weightLabel.also {
-                val lp = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-                lp.topMargin = half
-                it.layoutParams = lp
-            })
-            addView(weightInput)
+        sb.btnCancel.setOnClickListener { dialog.dismiss() }
+        sb.btnSave.setOnClickListener {
+            val genderKey = genderKeys[sb.npGender.value]
+            val weightInUnit = sb.npWeightWhole.value + sb.npWeightDecimal.value / 10f
+            val chosenUnit = units[sb.npWeightUnit.value]
+            val weightKg = if (chosenUnit == "lbs") weightInUnit / 2.20462f else weightInUnit
+            vm.setGenderWeight(genderKey, weightKg)
+            vm.setUnits(setting.volumeUnit, chosenUnit)
+            dialog.dismiss()
         }
-
-        radioGroup.setOnCheckedChangeListener { _, id -> selectedGenderIdx = id }
-
-        androidx.appcompat.app.AlertDialog.Builder(requireContext())
-            .setTitle("Gender & Weight")
-            .setView(container)
-            .setPositiveButton("Save") { _, _ ->
-                val genderKey = genderKeys.getOrElse(selectedGenderIdx) { "male" }
-                val rawWeight = weightInput.text.toString().toFloatOrNull() ?: 0f
-                val weightKg = if (setting.weightUnit == "lbs") rawWeight / 2.20462f else rawWeight
-                vm.setGenderWeight(genderKey, weightKg)
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
-    }
-
-    private fun showLanguageDialog() {
-        // Language names always shown in native script regardless of current locale
-        val displayNames = arrayOf("English", "Tiếng Việt")
-        val langCodes    = arrayOf("en",       "vi")
-
-        // Read current language from SharedPreferences (source of truth)
-        val activeLang = LocaleHelper.getLanguage(requireContext())
-        val selected   = langCodes.indexOfFirst { it == activeLang }.coerceAtLeast(0)
-
-        androidx.appcompat.app.AlertDialog.Builder(requireContext())
-            .setTitle("Language / Ngôn ngữ")
-            .setSingleChoiceItems(displayNames, selected) { dialog, which ->
-                val chosenCode = langCodes[which]
-                if (chosenCode == activeLang) {
-                    dialog.dismiss()
-                    return@setSingleChoiceItems
-                }
-                // 1. Persist to SharedPreferences → used by attachBaseContext on recreation
-                LocaleHelper.persist(requireContext(), chosenCode)
-                // 2. Persist to DB → used to show current value in Settings row
-                vm.setLanguage(chosenCode)
-                dialog.dismiss()
-                // 3. Recreate Activity — attachBaseContext picks up new locale automatically
-                requireActivity().recreate()
-            }
-            .setNegativeButton("Cancel / Huỷ", null)
-            .show()
+        dialog.show()
     }
 
     private fun showVolumeUnitDialog() {
-        val current = vm.appSetting.value.volumeUnit
-        val items = arrayOf("ml", "oz (fl oz)")
-        val keys = arrayOf("ml", "oz")
-        val selected = keys.indexOfFirst { it == current }.coerceAtLeast(0)
+        val setting = vm.appSetting.value
 
-        androidx.appcompat.app.AlertDialog.Builder(requireContext())
-            .setTitle("Volume Unit")
-            .setSingleChoiceItems(items, selected) { dialog, which ->
-                vm.setVolumeUnit(keys[which])
-                dialog.dismiss()
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
+        val dialog = BottomSheetDialog(requireContext())
+        val sb = SheetUnitsBinding.inflate(layoutInflater)
+        dialog.setContentView(sb.root)
+
+        val volumeLabels = arrayOf("UK Oz", "US Oz", "ml", "L")
+        val weightLabels = arrayOf("kg", "lbs")
+
+        sb.npVolume.minValue = 0
+        sb.npVolume.maxValue = volumeLabels.size - 1
+        sb.npVolume.displayedValues = volumeLabels
+        sb.npVolume.value = volumeLabels.indexOf(setting.volumeUnit).coerceAtLeast(2)
+
+        sb.npWeightUnit.minValue = 0
+        sb.npWeightUnit.maxValue = weightLabels.size - 1
+        sb.npWeightUnit.displayedValues = weightLabels
+        sb.npWeightUnit.value = weightLabels.indexOf(setting.weightUnit).coerceAtLeast(0)
+
+        sb.btnCancel.setOnClickListener { dialog.dismiss() }
+        sb.btnSave.setOnClickListener {
+            vm.setUnits(volumeLabels[sb.npVolume.value], weightLabels[sb.npWeightUnit.value])
+            dialog.dismiss()
+        }
+        dialog.show()
     }
 
     private fun showTimeFormatDialog() {
@@ -308,18 +330,98 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
 
     private fun showFirstDayOfWeekDialog() {
         val current = vm.appSetting.value.firstDayOfWeek
-        val items = arrayOf("Sunday", "Monday", "Saturday")
-        val days = intArrayOf(1, 2, 7)
-        val selected = days.indexOfFirst { it == current }.coerceAtLeast(0)
 
-        androidx.appcompat.app.AlertDialog.Builder(requireContext())
-            .setTitle("First Day of Week")
-            .setSingleChoiceItems(items, selected) { dialog, which ->
-                vm.setFirstDayOfWeek(days[which])
-                dialog.dismiss()
+        val dialog = BottomSheetDialog(requireContext())
+        val sb = SheetFirstDayBinding.inflate(layoutInflater)
+        dialog.setContentView(sb.root)
+
+        val labels = arrayOf("Sunday", "Monday", "Saturday")
+        val days = intArrayOf(1, 2, 7)
+        sb.npFirstDay.minValue = 0
+        sb.npFirstDay.maxValue = labels.size - 1
+        sb.npFirstDay.displayedValues = labels
+        sb.npFirstDay.value = days.indexOfFirst { it == current }.coerceAtLeast(0)
+
+        sb.btnCancel.setOnClickListener { dialog.dismiss() }
+        sb.btnSave.setOnClickListener {
+            vm.setFirstDayOfWeek(days[sb.npFirstDay.value])
+            dialog.dismiss()
+        }
+        dialog.show()
+    }
+
+    private fun showSoundsDialog() {
+        val setting = vm.appSetting.value
+
+        val dialog = BottomSheetDialog(requireContext())
+        val sb = SheetSoundsBinding.inflate(layoutInflater)
+        dialog.setContentView(sb.root)
+
+        sb.switchVibration.isChecked = setting.vibrationEnabled
+        sb.switchSound.isChecked = setting.soundEnabled
+        sb.volumeSlider.progress = setting.soundVolume
+
+        // Sound list (name → duration label). Selection stored as the name string.
+        val sounds = listOf(
+            "Water drop 1" to "1s",
+            "Water drop 2" to "3s",
+            "Water flowing 1" to "5s",
+            "Water flowing 2" to "7s",
+            "Water flowing 3" to "9s"
+        )
+        var selectedSound = setting.soundName
+        if (sounds.none { it.first == selectedSound }) selectedSound = sounds[1].first
+
+        val rows = mutableListOf<ItemSoundBinding>()
+        val density = resources.displayMetrics.density
+
+        fun refreshSelection() {
+            rows.forEachIndexed { i, row ->
+                row.radio.isSelected = sounds[i].first == selectedSound
             }
-            .setNegativeButton("Cancel", null)
-            .show()
+        }
+
+        sounds.forEachIndexed { i, (name, duration) ->
+            val row = ItemSoundBinding.inflate(layoutInflater, sb.soundListContainer, false)
+            row.tvName.text = name
+            row.tvDuration.text = duration
+            row.root.setOnClickListener {
+                selectedSound = name
+                refreshSelection()
+            }
+            sb.soundListContainer.addView(row.root)
+            rows.add(row)
+
+            // Divider between rows (indented past the radio icon).
+            if (i < sounds.size - 1) {
+                val line = View(requireContext()).apply {
+                    setBackgroundColor(android.graphics.Color.parseColor("#E5E7EB"))
+                    layoutParams = LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        (1 * density).toInt()
+                    ).apply { marginStart = (52 * density).toInt() }
+                }
+                sb.soundListContainer.addView(line)
+            }
+        }
+        refreshSelection()
+
+        sb.btnSave.setOnClickListener {
+            vm.setSoundVibration(
+                vibrationEnabled = sb.switchVibration.isChecked,
+                soundEnabled = sb.switchSound.isChecked,
+                soundName = selectedSound,
+                soundVolume = sb.volumeSlider.progress
+            )
+            // Recreate the reminder channel so the new sound/vibration takes effect.
+            NotificationHelper.applyReminderChannel(
+                requireContext(),
+                soundEnabled = sb.switchSound.isChecked,
+                vibrationEnabled = sb.switchVibration.isChecked
+            )
+            dialog.dismiss()
+        }
+        dialog.show()
     }
 
     private fun showDayStartsAtPicker() {

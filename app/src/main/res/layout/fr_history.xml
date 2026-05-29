@@ -190,6 +190,7 @@
 
     <!-- Divider -->
     <View
+        android:id="@+id/dividerRecords"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginStart="20dp"
@@ -198,6 +199,7 @@
 
     <!-- Records header -->
     <LinearLayout
+        android:id="@+id/layoutRecordsHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"

@@ -8,6 +8,7 @@ import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.example.watertracker.databinding.ActivityMainBinding
+import com.example.watertracker.service.WaterForegroundService
 import com.example.watertracker.util.LocaleHelper
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -26,6 +27,10 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setupNavigation()
+        // Start (or re-bind to) the persistent water-progress notification.
+        // Safe to call on every launch — the service is START_STICKY and
+        // ignores duplicate starts if it is already running.
+        WaterForegroundService.start(this)
     }
 
     private fun setupNavigation() {
