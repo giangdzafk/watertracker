@@ -77,6 +77,17 @@ class GoalFragment : Fragment(R.layout.fr_goal) {
         val (value, unitLabel) = convertGoal(goalMl, currentUnit)
         binding.number.text     = value
         binding.tvGoalUnit.text = unitLabel
+        updateWaterLevel()
+    }
+
+    /**
+     * Fill the background water view to a height that reflects the goal amount.
+     * Maps the goal (ml) onto a pleasant visible band so the screen always looks
+     * like a glass filled in proportion to how much water is recommended.
+     */
+    private fun updateWaterLevel() {
+        val level = (goalMl / GOAL_FULL_ML).coerceIn(GOAL_MIN_LEVEL, 1f)
+        binding.waterLevelView.setWaterLevel(level)
     }
 
     // ─── Adjust Dialog ────────────────────────────────────────────────────
@@ -169,5 +180,12 @@ class GoalFragment : Fragment(R.layout.fr_goal) {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    companion object {
+        /** Goal (ml) treated as a completely full glass. */
+        private const val GOAL_FULL_ML = 3500f
+        /** Minimum fill so even small goals still read as "a glass of water". */
+        private const val GOAL_MIN_LEVEL = 0.35f
     }
 }

@@ -57,7 +57,7 @@
     <TextView
         android:id="@+id/title"
         android:layout_width="0dp"
-        android:layout_height="58dp"
+        android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
         android:layout_centerVertical="true"
         android:layout_marginStart="16dp"
@@ -75,36 +75,43 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/alert"
         android:layout_width="0dp"
-        android:layout_height="72dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="28dp"
         android:layout_marginEnd="16dp"
-        android:background="@drawable/aler"
+        android:background="@drawable/alert__6_"
         android:contentDescription="describe"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/title">
 
-        <TextView
-            android:id="@+id/subscriptio"
-            android:layout_width="280dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="83dp"
-            android:layout_marginTop="11dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginBottom="13dp"
-            android:gravity="center_vertical"
-            android:lineSpacingExtra="5sp"
-            android:text="@string/subscriptio"
-            android:textAppearance="@style/subscriptio"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
+        <View
+            android:id="@+id/frame"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/sun"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.428" />
+            app:layout_constraintBottom_toBottomOf="parent" />
 
+        <TextView
+            android:id="@+id/subscriptio"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="16dp"
+            android:gravity="center_vertical"
+            android:lineSpacingExtra="5sp"
+            android:text="@string/alert"
+            android:textAppearance="@style/subscriptio"
+            app:layout_constraintStart_toEndOf="@+id/frame"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -128,6 +135,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:np_dividerColor="#C2C2C8"
             app:np_formatter="%02d"
+            android:contentDescription="@string/num"
             app:np_max="12"
             app:np_min="1"
             app:np_selectedTextColor="#00B9CA"
@@ -161,6 +169,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:np_dividerColor="#C2C2C8"
             app:np_formatter="%02d"
+            android:contentDescription="@string/num"
             app:np_max="59"
             app:np_min="0"
             app:np_selectedTextColor="#00B9CA"
@@ -174,11 +183,12 @@
         <com.shawnlin.numberpicker.NumberPicker
             android:id="@+id/np_am"
             android:layout_width="72dp"
-            android:layout_height="280dp"
+            android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/np_minute"
             app:layout_constraintTop_toTopOf="parent"
+            android:contentDescription="@string/num"
             app:np_dividerColor="#C2C2C8"
             app:np_max="1"
             app:np_min="0"

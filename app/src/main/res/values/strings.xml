@@ -80,5 +80,11 @@
     <string name="a"> Daily water intake varies with exercise levels. </string>
     <string name="ale"> The hotter the climate, the higher your daily water intake should be.</string>
     <string name="alert"> Hydrating right after waking up boosts your energy in the morning!</string>
-    <string name="qu7"> We\u00e2\u0080\u0099ll remind you to drink an hour before and after meals for optimal digestion and weight loss</string>
+    <string name="qu7"> Well remind you to drink an hour before and after meals for optimal digestion and weight loss</string>
+    <string name="goals">  Goal: 2000 ml / day</string>
+    <string name="Reminders">  Reminders </string>
+    <string name="Daily Goal">  Daily Goal </string>
+    <string name="Sounds & Vibration">  Sounds & Vibration </string>
+    <string name="Volume Unit">  Volume Unit </string>
+
 </resources>
