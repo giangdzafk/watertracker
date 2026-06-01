@@ -7,17 +7,19 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/content"
-        android:layout_width="323dp"
-        android:layout_height="128dp"
-        android:layout_marginStart="44dp"
-        android:layout_marginTop="45dp"
+        android:layout_width="321dp"
+        android:layout_height="129dp"
+        android:layout_marginStart="45dp"
+        android:layout_marginTop="46dp"
+        android:layout_marginEnd="45dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/frame">
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/title"
             android:layout_width="0dp"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
             android:gravity="center_horizontal|center_vertical"
             android:lineSpacingExtra="0sp"
             android:text="@string/title"
@@ -46,11 +48,12 @@
         android:layout_alignParentTop="true"
         android:layout_centerHorizontal="true"
         android:layout_marginStart="106dp"
-        android:layout_marginTop="132dp"
+        android:layout_marginTop="120dp"
         android:layout_marginEnd="105dp"
+        android:layout_marginBottom="45dp"
         android:background="@drawable/frame"
+        app:layout_constraintBottom_toTopOf="@+id/content"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 

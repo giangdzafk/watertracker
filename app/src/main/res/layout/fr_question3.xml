@@ -72,7 +72,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/progress" />
 
-    <androidx.appcompat.widget.AppCompatImageButton
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/alert"
         android:layout_width="0dp"
         android:layout_height="72dp"
@@ -83,14 +83,43 @@
         android:contentDescription="describe"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/title" />
+        app:layout_constraintTop_toBottomOf="@+id/title">
+
+        <!--
+        Font family: Work Sans
+        Line height: 24sp
+        -->
+
+
+        <!-- strings.xml -->
+
+        <TextView
+            android:id="@+id/subscriptio"
+            android:layout_width="292dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="15dp"
+            android:gravity="center_vertical"
+            android:lineSpacingExtra="5sp"
+            android:text="@string/weigh"
+            android:textAppearance="@style/subscriptio"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="1.0" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/rec"
-        android:layout_width="266dp"
-        android:layout_height="366dp"
-        android:layout_marginStart="72dp"
-        android:layout_marginTop="32dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="90dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="91dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/alert">
 
@@ -101,7 +130,7 @@
             android:contentDescription="@string/num"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.274"
+            app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.0"
@@ -120,7 +149,9 @@
             android:id="@+id/np_kg"
             android:layout_width="113dp"
             android:layout_height="366dp"
+            android:layout_marginStart="4dp"
             android:contentDescription="@string/unit"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/np_weigh"
             app:layout_constraintTop_toTopOf="parent"
             app:np_dividerColor="#F9F9FA"

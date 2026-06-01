@@ -77,19 +77,39 @@
     <!-- Thay MaterialButtonToggleGroup hiện tại bằng cái này -->
 
     <!-- Tab header: Breakfast | Lunch | Dinner -->
-    <androidx.appcompat.widget.AppCompatImageButton
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/alert"
         android:layout_width="0dp"
         android:layout_height="90dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
-        android:background="@drawable/alert__2_"
+        android:background="@drawable/alert6"
         android:contentDescription="describe"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/title" />
+        app:layout_constraintTop_toBottomOf="@+id/title" >
+
+        <TextView
+            android:id="@+id/subscriptio"
+            android:layout_width="280dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="93dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="6dp"
+            android:layout_marginBottom="13dp"
+            android:gravity="center_vertical"
+            android:lineSpacingExtra="5sp"
+            android:text="@string/subscriptio"
+            android:textAppearance="@style/subscriptio"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/tab_container"
@@ -229,6 +249,7 @@
             android:id="@+id/cb_skip"
             android:layout_width="24dp"
             android:layout_height="24dp"
+            android:contentDescription="I dont eat breakfast"
             android:background="@drawable/ic_radio_selector"/>
 
         <TextView
@@ -261,6 +282,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:np_dividerColor="#C2C2C8"
             app:np_formatter="%02d"
+            android:contentDescription="@string/num"
             app:np_max="12"
             app:np_min="1"
             app:np_selectedTextColor="#00B9CA"
@@ -296,6 +318,7 @@
             app:np_dividerColor="#C2C2C8"
             app:np_formatter="%02d"
             app:np_max="59"
+            android:contentDescription="@string/num"
             app:np_min="0"
             app:np_selectedTextColor="#00B9CA"
             app:np_textColor="#CCCCCC"
@@ -314,6 +337,7 @@
             app:layout_constraintStart_toEndOf="@id/np_minute"
             app:layout_constraintTop_toTopOf="parent"
             app:np_dividerColor="#C2C2C8"
+            android:contentDescription="@string/num"
             app:np_max="1"
             app:np_min="0"
             app:np_selectedTextColor="#00B9CA"

@@ -34,12 +34,15 @@
     <string name="history_title">Lịch Sử</string>
     <string name="history_no_records">Không có dữ liệu ngày này</string>
     <string name="drink_records">Nhật Ký Uống</string>
-
+    <string name="num">1.45</string>
+    <string name="check">kiểm tra</string>
+    <string name="unit">L</string>
     <!-- Insights -->
     <string name="insight_title">Kiến Thức</string>
     <string name="insight_subtitle">Mẹo giữ đủ nước</string>
-
+    <string name="amount">+200 ml</string>
     <!-- Onboarding -->
+    <string name="water">Giới tính của bạn là gì?</string>
     <string name="title">Chào mừng đến với trình theo dõi nước thông minh</string>
     <string name="subscriptio">Chúng tôi cần hỏi một vài câu hỏi để tùy chỉnh mục tiêu và lịch trình hàng ngày của bạn.</string>
     <string name="q1">Giới tính của bạn là gì?</string>
@@ -71,5 +74,21 @@
     <string name="custome">Tùy chỉnh</string>
     <string name="goal">Mục tiêu hàng ngày của bạn là</string>
     <string name="sub">Không tính 35% lượng nước từ thức ăn.</string>
-    <string name="drink_water"> Drinking water an hour before bed will keep you hydrated through the night.</string>
+    <string name="drink_water"> Uống nước một tiếng trước khi ngủ giúp bạn giữ đủ nước suốt đêm.</string>
+    <string name="age"> Người có độ tuổi khác nhau có các nhu cầu uống nước khác nhau.</string>
+
+    <string name="calcu">Tính toán lượng tiêu thu cần thiết hàng ngày cho nam giới…</string>
+    <string name="create">Lập kế hoạch hàng ngày cho bạn…</string>
+    <string name="tal">Điều chỉnh mục tiêu dựa trên cân nặng của bạn…</string>
+    <string name="eva">Đánh giá mức độ hoạt động của bạn…</string>
+    <string name="morning"> 00:00 AM </string>
+    <string name="noon"> 12:00 PM </string>
+    <string name="evening"> 7:00 PM </string>
+    <string name="eat"> Tôi không ăn sáng </string>
+    <string name="weigh"> Lượng nước uống hàng ngày thay đổi đáng kể tùy thuộc vào cân nặng.</string>
+    <string name="a"> Lượng nước uống hàng ngày thay đổi tùy thuộc vào mức độ vận động. </string>
+    <string name="ale"> Nhiệt độ càng cao, lượng nước uống hàng ngày bạn nên đạt càng cao.</string>
+    <string name="alert"> Uống nước ngay sau khi thức dậy sẽ giúp bạn tăng cường năng lượng vào buổi sáng!</string>
+    <string name="qu7"> Chúng tôi sẽ nhắc bạn nên uống nước một giờ trước và sau bữa ăn để tiêu hóa tối ưu và giảm cân hiệu quả.e</string>
+
 </resources>

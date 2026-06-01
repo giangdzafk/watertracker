@@ -75,4 +75,10 @@
     <string name="insight_subtitle">Tips to stay hydrated</string>
     <string name="drink_records">Drink Records</string>
     <string name="drink_water"> Drinking water an hour before bed will keep you hydrated through the night.</string>
+    <string name="age"> People of different ages have varying daily water intake needs.</string>
+    <string name="weigh"> Daily water intake varies significantly by weight.</string>
+    <string name="a"> Daily water intake varies with exercise levels. </string>
+    <string name="ale"> The hotter the climate, the higher your daily water intake should be.</string>
+    <string name="alert"> Hydrating right after waking up boosts your energy in the morning!</string>
+    <string name="qu7"> We\u00e2\u0080\u0099ll remind you to drink an hour before and after meals for optimal digestion and weight loss</string>
 </resources>
