@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="108dp"
-        android:layout_marginTop="200dp"
+        android:layout_marginTop="64dp"
         android:text="@string/goal"
         android:textAppearance="@style/goal"
         app:layout_constraintStart_toStartOf="parent"
@@ -20,11 +20,13 @@
 
     <LinearLayout
         android:id="@+id/unitSelector"
-        android:layout_width="380dp"
+        android:layout_width="0dp"
         android:layout_height="64dp"
         android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         android:layout_marginTop="36dp"
         android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvTitle">
 
@@ -134,19 +136,20 @@
 
     <androidx.cardview.widget.CardView
         android:id="@+id/cardInfo"
-        android:layout_width="380dp"
+        android:layout_width="0dp"
         android:layout_height="64dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         android:layout_marginTop="42dp"
         app:cardBackgroundColor="#1AFFFFFF"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.516"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnAdjust">
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="380dp"
+            android:layout_width="match_parent"
             android:layout_height="64dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
@@ -164,13 +167,15 @@
 
             <TextView
                 android:id="@+id/subscriptio"
-                android:layout_width="292dp"
+                android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_marginStart="8dp"
+                android:layout_marginEnd="16dp"
                 android:layout_marginTop="20dp"
                 android:gravity="center_vertical"
                 android:text="@string/sub"
                 android:textAppearance="@style/sub"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/imageView"
                 app:layout_constraintTop_toTopOf="parent" />
 

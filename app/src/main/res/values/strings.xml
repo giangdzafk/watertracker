@@ -74,4 +74,5 @@
     <string name="insight_title">INSIGHTS</string>
     <string name="insight_subtitle">Tips to stay hydrated</string>
     <string name="drink_records">Drink Records</string>
+    <string name="drink_water"> Drinking water an hour before bed will keep you hydrated through the night.</string>
 </resources>

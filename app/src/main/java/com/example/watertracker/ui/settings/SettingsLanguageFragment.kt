@@ -47,8 +47,6 @@ class SettingsLanguageFragment : Fragment(R.layout.fr_settings_language) {
 
         val currentCode = LocaleHelper.getLanguage(requireContext())
 
-        // Tapping a row only marks the pending selection; nothing is applied
-        // until the user confirms with the Done button.
         var pendingCode = currentCode
 
         val adapter = LangAdapter(languages, currentCode) { item ->

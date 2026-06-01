@@ -71,4 +71,5 @@
     <string name="custome">Tùy chỉnh</string>
     <string name="goal">Mục tiêu hàng ngày của bạn là</string>
     <string name="sub">Không tính 35% lượng nước từ thức ăn.</string>
+    <string name="drink_water"> Drinking water an hour before bed will keep you hydrated through the night.</string>
 </resources>
