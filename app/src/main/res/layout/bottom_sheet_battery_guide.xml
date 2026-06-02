@@ -56,14 +56,14 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Select"
+                android:text="@string/battery_guide_select"
                 android:textSize="18sp"
                 android:textColor="#FFFFFF" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="No restrictions"
+                android:text="@string/battery_guide_no_restrict"
                 android:textSize="22sp"
                 android:textStyle="bold"
                 android:textColor="#F4A236" />
@@ -98,7 +98,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Water Tracker"
+                android:text="@string/app_name"
                 android:textSize="22sp"
                 android:textColor="#888888"
                 android:layout_marginBottom="4dp" />
@@ -107,7 +107,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="BACKGROUND SETTINGS"
+                android:text="@string/battery_guide_bg_settings"
                 android:textSize="11sp"
                 android:textColor="#AAAAAA"
                 android:letterSpacing="0.05"
@@ -140,7 +140,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="No restrictions"
+                        android:text="@string/battery_guide_no_restrict"
                         android:textSize="14sp"
                         android:textStyle="bold"
                         android:textColor="#1565C0" />
@@ -148,7 +148,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Battery saver doesn't restrict app's activity"
+                        android:text="@string/battery_guide_no_restrict_desc"
                         android:textSize="12sp"
                         android:textColor="#1565C0" />
                 </LinearLayout>
@@ -166,7 +166,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Battery saver (recommended)"
+                    android:text="@string/battery_guide_saver"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="#333333" />
@@ -174,7 +174,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Identify apps and activities to keep important\nprocesses going.\nBattery saver will treat important apps selectively."
+                    android:text="@string/battery_guide_saver_desc"
                     android:textSize="12sp"
                     android:textColor="#666666" />
             </LinearLayout>
@@ -191,7 +191,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Restrict background apps"
+                    android:text="@string/battery_guide_restrict_bg"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="#333333" />
@@ -199,7 +199,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Some features (e.g., push notifications) may be\naffected, but apps won't be closed"
+                    android:text="@string/battery_guide_restrict_bg_desc"
                     android:textSize="12sp"
                     android:textColor="#666666" />
             </LinearLayout>
@@ -215,7 +215,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Restrict background activity"
+                    android:text="@string/battery_guide_restrict"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="#333333" />
@@ -223,7 +223,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Apps will be closed to save power"
+                    android:text="@string/battery_guide_restrict_desc"
                     android:textSize="12sp"
                     android:textColor="#666666" />
             </LinearLayout>
@@ -236,7 +236,7 @@
         android:id="@+id/btnGoToSetting"
         android:layout_width="0dp"
         android:layout_height="56dp"
-        android:text="Go to setting"
+        android:text="@string/battery_guide_go_setting"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:textStyle="bold"

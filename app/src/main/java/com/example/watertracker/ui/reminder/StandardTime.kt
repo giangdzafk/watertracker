@@ -1,5 +1,7 @@
 package com.example.watertracker.ui.reminder
 
+import androidx.annotation.StringRes
+import com.example.watertracker.R
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -95,10 +97,14 @@ data class StandardTime(
     }
 }
 
-enum class ReminderMode(val key: String, val displayName: String, val description: String) {
-    STANDARD("standard", "Standard", "Remind at meal & activity times"),
-    INTERVAL("interval", "Interval", "Remind at a fixed interval"),
-    CUSTOM  ("custom",   "Custom",   "Set your own reminder times");
+enum class ReminderMode(
+    val key: String,
+    @StringRes val displayNameRes: Int,
+    @StringRes val descriptionRes: Int
+) {
+    STANDARD("standard", R.string.reminder_mode_standard, R.string.reminder_mode_standard_desc),
+    INTERVAL("interval", R.string.reminder_mode_interval, R.string.reminder_mode_interval_desc),
+    CUSTOM  ("custom",   R.string.reminder_mode_custom,   R.string.reminder_mode_custom_desc);
 
     companion object {
         fun from(key: String) = entries.firstOrNull { it.key == key } ?: STANDARD

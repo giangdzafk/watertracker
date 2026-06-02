@@ -90,7 +90,7 @@ object InsightData {
             description = "Drinking water at the right times maximises its effectiveness on your body.",
             category    = InsightCategory.WATER_DRINKING,
             coverBody   = "Not all sips are equal. Timing your water intake around key moments in " +
-                          "the day amplifies its benefits — from metabolism to digestion to athletic performance.",
+                    "the day amplifies its benefits — from metabolism to digestion to athletic performance.",
             sections    = listOf(
                 InsightSection(1, "First Thing in the Morning",
                     "Drink a glass of water immediately after waking to rehydrate after 6–8 hours " +

@@ -114,9 +114,17 @@ class ReminderFragment : Fragment(R.layout.fr_reminder) {
 
     private fun observe() {
 
-        // 1. Subtitle text ("Off" / "Permission Needed" / "Next: ...")
+        // 1. Subtitle (locale-aware via sealed class → Fragment resolves string)
         viewLifecycleOwner.lifecycleScope.launch {
-            vm.subtitleText.collectLatest { b.tvSubtitle.text = it }
+            vm.subtitle.collectLatest { state ->
+                b.tvSubtitle.text = when (state) {
+                    ReminderSubtitle.Off              -> getString(R.string.reminder_off)
+                    ReminderSubtitle.PermissionNeeded -> getString(R.string.reminder_permission_needed)
+                    ReminderSubtitle.On               -> getString(R.string.reminder_on)
+                    is ReminderSubtitle.Next          ->
+                        getString(R.string.reminder_next, state.timeStr, timeLeftStr(state.diffMin))
+                }
+            }
         }
 
         // 2. Permission overlay
@@ -148,9 +156,9 @@ class ReminderFragment : Fragment(R.layout.fr_reminder) {
                 val skipLabel = vm.intervalLabel(r.smartSkipMinutes)
                 b.tvSmartSkipInterval.text = skipLabel
                 b.tvSmartSkipDesc.text =
-                    "After recording a drink, the next $skipLabel reminder will be canceled."
+                    getString(R.string.reminder_smart_skip_desc, skipLabel)
 
-                b.tvIntervalValue.text = "Every ${vm.intervalLabel(r.intervalMinutes)}"
+                b.tvIntervalValue.text = getString(R.string.reminder_every, vm.intervalLabel(r.intervalMinutes))
                 b.tvBedtimeStart.text  = vm.toDisplay12h(r.startTime)
                 b.tvBedtimeEnd.text    = vm.toDisplay12h(r.endTime)
 
@@ -162,7 +170,7 @@ class ReminderFragment : Fragment(R.layout.fr_reminder) {
         // 4. Mode → show/hide containers + weekend custom grid
         viewLifecycleOwner.lifecycleScope.launch {
             vm.mode.collectLatest { mode ->
-                b.tvModeLabel.text = mode.displayName
+                b.tvModeLabel.text = getString(mode.displayNameRes)
                 b.containerStandard.visibility =
                     if (mode == ReminderMode.STANDARD) View.VISIBLE else View.GONE
                 b.containerInterval.visibility =
@@ -185,10 +193,10 @@ class ReminderFragment : Fragment(R.layout.fr_reminder) {
                 rebuildChipGrid(b.weekendChipContainer, times, editable = true)
                 val total    = times.size
                 val selected = times.count { it.isEnabled }
-                b.tvCustomCount.text    = "Time ($total/30)"
-                b.tvCustomSelected.text = "$selected Selected"
-                b.tvWeekendCount.text   = "Time ($total/30)"
-                b.tvWeekendSelected.text = "$selected Selected"
+                b.tvCustomCount.text     = getString(R.string.reminder_time_count, total)
+                b.tvCustomSelected.text  = getString(R.string.reminder_selected, selected)
+                b.tvWeekendCount.text    = getString(R.string.reminder_time_count, total)
+                b.tvWeekendSelected.text = getString(R.string.reminder_selected, selected)
                 updateWeekendCustomVisibility()
             }
         }
@@ -300,7 +308,7 @@ class ReminderFragment : Fragment(R.layout.fr_reminder) {
     private fun showChipOptions(time: StandardTime) {
         AlertDialog.Builder(requireContext())
             .setTitle(time.toDisplayString())
-            .setItems(arrayOf("Edit time", "Remove")) { _, which ->
+            .setItems(arrayOf(getString(R.string.reminder_edit_time), getString(R.string.reminder_remove))) { _, which ->
                 when (which) {
                     0 -> TimePickerDialog(requireContext(), { _, h, m ->
                         vm.editCustomTime(time.id, h, m)
@@ -321,11 +329,18 @@ class ReminderFragment : Fragment(R.layout.fr_reminder) {
 
     private fun showIntervalPicker() {
         val current = vm.reminder.value.intervalMinutes
-        val items   = arrayOf("30 min", "1 hour", "1.5 hours", "2 hours", "3 hours", "4 hours")
+        val items   = arrayOf(
+            getString(R.string.reminder_dur_30min),
+            getString(R.string.reminder_dur_1h),
+            getString(R.string.reminder_dur_1_5h),
+            getString(R.string.reminder_dur_2h),
+            getString(R.string.reminder_dur_3h),
+            getString(R.string.reminder_dur_4h)
+        )
         val minutes = intArrayOf(30, 60, 90, 120, 180, 240)
         val sel     = minutes.indexOfFirst { it == current }.coerceAtLeast(0)
         AlertDialog.Builder(requireContext())
-            .setTitle("Reminder Interval")
+            .setTitle(getString(R.string.reminder_interval_title))
             .setSingleChoiceItems(items, sel) { d, w -> vm.setInterval(minutes[w]); d.dismiss() }
             .show()
     }
@@ -341,16 +356,30 @@ class ReminderFragment : Fragment(R.layout.fr_reminder) {
     }
 
     private fun showSmartSkipPicker() {
-        val items   = arrayOf("30 min", "1 hour", "2 hours")
+        val items   = arrayOf(
+            getString(R.string.reminder_dur_30min),
+            getString(R.string.reminder_dur_1h),
+            getString(R.string.reminder_dur_2h)
+        )
         val minutes = intArrayOf(30, 60, 120)
         val current = vm.reminder.value.smartSkipMinutes
         val sel     = minutes.indexOfFirst { it == current }.coerceAtLeast(0)
         AlertDialog.Builder(requireContext())
-            .setTitle("Smart Skip Duration")
+            .setTitle(getString(R.string.reminder_smart_skip_title))
             .setSingleChoiceItems(items, sel) { d, w ->
                 vm.setSmartSkipMinutes(minutes[w]); d.dismiss()
             }
             .show()
+    }
+
+    private fun timeLeftStr(diffMin: Int): String {
+        val h = diffMin / 60
+        val m = diffMin % 60
+        return when {
+            h == 0 -> getString(R.string.reminder_min_left, m)
+            m == 0 -> getString(R.string.reminder_h_left, h)
+            else   -> getString(R.string.reminder_hm_left, h, m)
+        }
     }
 
     // ── Helpers ───────────────────────────────────────────────────────

@@ -31,7 +31,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Permission Required"
+        android:text="@string/reminder_permission_title"
         android:textSize="20sp"
         android:textStyle="bold"
         android:textColor="#1A1A2E"
@@ -42,7 +42,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="To verify that you get the\nreminders correctly"
+        android:text="@string/reminder_permission_hint"
         android:textSize="14sp"
         android:textColor="#8C929C"
         android:gravity="center"
@@ -74,7 +74,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Battery Limit Free"
+            android:text="@string/reminder_battery_free"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="#1A1A2E" />
@@ -86,7 +86,7 @@
         android:id="@+id/btnAllow"
         android:layout_width="match_parent"
         android:layout_height="52dp"
-        android:text="Allow"
+        android:text="@string/reminder_allow"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:textStyle="bold"

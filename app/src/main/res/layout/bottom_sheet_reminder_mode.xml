@@ -20,7 +20,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Reminder Mode"
+        android:text="@string/mode"
         android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="#1A1A2E"
@@ -44,7 +44,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Standard"
+                android:text="@string/standard"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 android:textColor="#1A1A2E" />
@@ -52,7 +52,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Remind at meal &amp; activity times"
+                android:text="@string/standar"
                 android:textSize="12sp"
                 android:textColor="#8C929C" />
 
@@ -89,7 +89,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Interval"
+                android:text="@string/interval"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 android:textColor="#1A1A2E" />
@@ -97,7 +97,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Remind at a fixed interval"
+                android:text="@string/interva"
                 android:textSize="12sp"
                 android:textColor="#8C929C" />
 
@@ -134,7 +134,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Custom"
+                android:text="@string/custom"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 android:textColor="#1A1A2E" />
@@ -142,7 +142,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Set your own reminder times"
+                android:text="@string/cus"
                 android:textSize="12sp"
                 android:textColor="#8C929C" />
 

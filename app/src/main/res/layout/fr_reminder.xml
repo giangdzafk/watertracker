@@ -32,7 +32,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Reminder"
+                android:text="@string/reminder_title"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#1A1A2E" />
@@ -42,7 +42,7 @@
                 android:id="@+id/tvSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Off"
+                android:text="@string/reminder_off"
                 android:textSize="12sp"
                 android:textColor="#8C929C" />
 
@@ -81,7 +81,7 @@
                     android:paddingEnd="20dp"
                     android:paddingTop="4dp"
                     android:paddingBottom="8dp"
-                    android:text="Can't receive reminders?"
+                    android:text="@string/reminder_cant_receive"
                     android:textSize="12sp"
                     android:textColor="#00B9CA"
                     android:textStyle="bold" />
@@ -104,7 +104,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Reminder Mode"
+                        android:text="@string/reminder_mode_label"
                         android:textSize="14sp"
                         android:textColor="#1A1A2E" />
 
@@ -112,7 +112,7 @@
                         android:id="@+id/tvModeLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Standard"
+                        android:text="@string/reminder_mode_standard"
                         android:textSize="14sp"
                         android:textColor="#8C929C" />
 
@@ -167,7 +167,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Interval"
+                            android:text="@string/reminder_mode_interval"
                             android:textSize="14sp"
                             android:textColor="#1A1A2E" />
 
@@ -209,7 +209,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Bedtime"
+                            android:text="@string/reminder_bedtime"
                             android:textSize="14sp"
                             android:textColor="#1A1A2E" />
 
@@ -226,7 +226,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text=" to "
+                            android:text="@string/reminder_to"
                             android:textSize="14sp"
                             android:textColor="#8C929C" />
 
@@ -289,7 +289,7 @@
                                 android:id="@+id/tvCustomCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Time (0/30)"
+                                android:text="@string/reminder_time_count"
                                 android:textSize="14sp"
                                 android:textStyle="bold"
                                 android:textColor="#1A1A2E" />
@@ -297,7 +297,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Hold the tag to edit"
+                                android:text="@string/reminder_hold_tag"
                                 android:textSize="11sp"
                                 android:textColor="#8C929C" />
 
@@ -347,14 +347,14 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Weekend Reminder Mode"
+                            android:text="@string/reminder_weekend_mode"
                             android:textSize="14sp"
                             android:textColor="#1A1A2E" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Remind on Saturday and Sunday too"
+                            android:text="@string/reminder_weekend_desc"
                             android:textSize="11sp"
                             android:textColor="#8C929C" />
 
@@ -399,7 +399,7 @@
                                 android:id="@+id/tvWeekendCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Time (0/30)"
+                                android:text="@string/reminder_time_count"
                                 android:textSize="14sp"
                                 android:textStyle="bold"
                                 android:textColor="#1A1A2E" />
@@ -407,7 +407,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Hold the tag to edit"
+                                android:text="@string/reminder_hold_tag"
                                 android:textSize="11sp"
                                 android:textColor="#8C929C" />
 
@@ -447,7 +447,7 @@
                     android:paddingEnd="20dp"
                     android:paddingTop="12dp"
                     android:paddingBottom="4dp"
-                    android:text="SKIP &amp; STOP"
+                    android:text="@string/reminder_skip_stop"
                     android:textSize="12sp"
                     android:textStyle="bold"
                     android:textColor="#8C929C"
@@ -467,7 +467,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Stop when goal achieved"
+                        android:text="@string/reminder_stop_goal"
                         android:textSize="14sp"
                         android:textColor="#1A1A2E" />
 
@@ -503,7 +503,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Smart Skip"
+                            android:text="@string/reminder_smart_skip"
                             android:textSize="14sp"
                             android:textColor="#1A1A2E" />
 
@@ -540,7 +540,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="After recording a drink, the next 1 hour reminder will be canceled."
+                            android:text="@string/reminder_smart_skip_desc"
                             android:textSize="11sp"
                             android:textColor="#8C929C" />
 
@@ -580,7 +580,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Allowing notifications will ensure you receive our reminders."
+                    android:text="@string/reminder_notif_hint"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     android:textColor="#1A1A2E"
@@ -591,7 +591,7 @@
                     android:id="@+id/btnGoToSetting"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:text="Go to Setting"
+                    android:text="@string/reminder_go_setting"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:textStyle="bold"

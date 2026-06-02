@@ -41,19 +41,19 @@ class ReminderViewModel @Inject constructor(
     private val _notifGranted = MutableStateFlow(false)
     val notifGranted: StateFlow<Boolean> = _notifGranted.asStateFlow()
 
-    // ── Subtitle text (combines permission + enabled + next time) ─────
-    val subtitleText: StateFlow<String> = combine(
+    // ── Subtitle state (Fragment resolves to localized string) ───────────
+    val subtitle: StateFlow<ReminderSubtitle> = combine(
         _notifGranted, _reminder, _mode, _standardTimes, _customTimes
     ) { granted, reminder, mode, stdTimes, customTimes ->
         when {
-            !granted        -> "Permission Needed"
-            !reminder.isEnabled -> "Off"
+            !granted            -> ReminderSubtitle.PermissionNeeded
+            !reminder.isEnabled -> ReminderSubtitle.Off
             else -> {
                 val times = if (mode == ReminderMode.CUSTOM) customTimes else stdTimes
-                computeNextLabel(reminder, mode, times) ?: "Reminder is On"
+                computeNextSubtitle(reminder, mode, times) ?: ReminderSubtitle.On
             }
         }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "Off")
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ReminderSubtitle.Off)
 
     init {
         refreshPermission()
@@ -242,11 +242,11 @@ class ReminderViewModel @Inject constructor(
         return result
     }
 
-    private fun computeNextLabel(
+    private fun computeNextSubtitle(
         reminder: Reminder,
         mode: ReminderMode,
         times: List<StandardTime>
-    ): String? {
+    ): ReminderSubtitle.Next? {
         val now    = Calendar.getInstance()
         val nowMin = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)
 
@@ -258,7 +258,7 @@ class ReminderViewModel @Inject constructor(
                 if (nowMin >= endMin) return null
                 val nextMin = (nowMin / reminder.intervalMinutes + 1) * reminder.intervalMinutes
                 if (nextMin > endMin) return null
-                "Next: ${toDisplay12h(nextMin / 60, nextMin % 60)} (${timeLeftLabel(nextMin - nowMin)})"
+                ReminderSubtitle.Next(toDisplay12h(nextMin / 60, nextMin % 60), nextMin - nowMin)
             }
             else -> {
                 val active = times.filter { it.isEnabled }.sortedBy { it.hour * 60 + it.minute }
@@ -266,24 +266,24 @@ class ReminderViewModel @Inject constructor(
                     ?: active.firstOrNull()
                     ?: return null
                 val diff = (next.hour * 60 + next.minute) - nowMin
-                "Next: ${toDisplay12h(next.hour, next.minute)} (${timeLeftLabel(if (diff < 0) diff + 1440 else diff)})"
+                ReminderSubtitle.Next(toDisplay12h(next.hour, next.minute), if (diff < 0) diff + 1440 else diff)
             }
         }
     }
 
-    private fun toDisplay12h(h: Int, m: Int): String {
+    fun toDisplay12h(h: Int, m: Int): String {
         val amPm = if (h < 12) "AM" else "PM"
         val h12  = when { h == 0 -> 12; h > 12 -> h - 12; else -> h }
         return "%02d:%02d %s".format(h12, m, amPm)
     }
+}
 
-    private fun timeLeftLabel(diffMin: Int): String {
-        val h = diffMin / 60
-        val m = diffMin % 60
-        return when {
-            h == 0 -> "${m}min left"
-            m == 0 -> "${h}h left"
-            else   -> "${h}h ${m}min left"
-        }
-    }
+/** State emitted by [ReminderViewModel.subtitle]; Fragment resolves to a localized string. */
+sealed class ReminderSubtitle {
+    object Off               : ReminderSubtitle()
+    object PermissionNeeded  : ReminderSubtitle()
+    object On                : ReminderSubtitle()
+    /** @param timeStr  locale-independent time string ("08:00 AM") */
+    /** @param diffMin  minutes until next reminder (for Fragment to format) */
+    data class Next(val timeStr: String, val diffMin: Int) : ReminderSubtitle()
 }

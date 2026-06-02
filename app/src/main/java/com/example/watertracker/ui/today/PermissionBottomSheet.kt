@@ -10,12 +10,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.example.watertracker.databinding.BottomSheetPermissionBinding
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
-/**
- * Two-step permission bottom sheet:
- * 1. Request POST_NOTIFICATIONS (Android 13+).
- * 2. After result → call [onPermissionHandled] with granted flag
- *    so the host can show [BatteryGuideSheet].
- */
+
 class PermissionBottomSheet : BottomSheetDialogFragment() {
 
     private var _binding: BottomSheetPermissionBinding? = null
