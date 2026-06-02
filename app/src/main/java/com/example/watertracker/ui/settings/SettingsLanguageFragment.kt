@@ -1,5 +1,6 @@
 package com.example.watertracker.ui.settings
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +10,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.watertracker.MainActivity
 import com.example.watertracker.R
 import com.example.watertracker.databinding.FrSettingsLanguageBinding
 import com.example.watertracker.databinding.ItemLanguageBinding
@@ -63,14 +65,19 @@ class SettingsLanguageFragment : Fragment(R.layout.fr_settings_language) {
                 findNavController().popBackStack()
                 return@setOnClickListener
             }
-            // 1. Persist to SharedPreferences (sync, read before next attachBaseContext)
+            // 1. Persist to SharedPreferences (synchronous — readable before the next
+            //    attachBaseContext fires in the fresh Activity we're about to start).
             LocaleHelper.persist(requireContext(), pendingCode)
-            // 2. Persist language code to DB
+            // 2. Persist language code to DB (async, display-only)
             vm.setLanguage(pendingCode)
-            // 3. Apply locale to the running Activity resources
-            LocaleHelper.applyImmediate(requireActivity(), pendingCode)
-            // 4. Recreate Activity so all strings reload with the new locale
-            requireActivity().recreate()
+            // 3. Full restart with a cleared task stack.
+            //    Using a fresh Intent instead of recreate() guarantees that the new
+            //    Activity's attachBaseContext reads the updated locale from scratch,
+            //    avoiding the stale-configuration issue some OEMs have with recreate().
+            val intent = Intent(requireContext(), MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            startActivity(intent)
         }
     }
 
