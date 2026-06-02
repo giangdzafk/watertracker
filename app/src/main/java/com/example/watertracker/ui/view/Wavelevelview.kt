@@ -57,15 +57,11 @@ class WaterLevelView @JvmOverloads constructor(
         addUpdateListener { waveOffset2 = it.animatedFraction * width }
     }
 
-    // ── Water level ───────────────────────────────────────────────────
-    // 0.0 = đáy màn hình, 1.0 = đầy màn hình
     private var currentLevel = 0f
     private var levelAnimator: ValueAnimator? = null
 
-    /**
-     * Cập nhật mực nước — animate từ giá trị cũ sang mới
-     * level = percentage / 100f (vd: 50% → 0.5f)
-     */
+
+
     fun setWaterLevel(level: Float, animate: Boolean = true) {
         val target = level.coerceIn(0f, 1.05f)
         if (animate) {
@@ -103,23 +99,12 @@ class WaterLevelView @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat()
         val h = height.toFloat()
-
-        // Y vị trí đường sóng (từ trên xuống)
-        // level=0 → waveY=h (đáy), level=1 → waveY=0 (đỉnh)
         val waveY = h * (1f - currentLevel)
-
-        // 1. Nền xanh nhạt — toàn màn hình (phía trên sóng sẽ hiện màu này)
         canvas.drawColor(colorAbove)
-
-        // 2. Khối teal đầy bên dưới waveY
         canvas.drawRect(0f, waveY, w, h, paintWaterBody)
-
-        // 3. Sóng background (nhạt, lệch pha)
         drawWavePath(canvas, paintWave2, waveOffset2, waveY, Math.PI.toFloat())
-        // 4. Sóng foreground (đậm)
         drawWavePath(canvas, paintWave1, waveOffset1, waveY, 0f)
     }
-
     private fun drawWavePath(
         canvas: Canvas,
         paint: Paint,
@@ -132,7 +117,6 @@ class WaterLevelView @JvmOverloads constructor(
         val h = height.toFloat()
 
         path.moveTo(-offset, baseY)
-
         var x = -offset
         while (x <= w + offset) {
             val y = baseY + amplitude * sin(

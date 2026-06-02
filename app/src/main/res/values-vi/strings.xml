@@ -112,4 +112,46 @@
     <string name="settings"> Cài đặt </string>
     <string name="totaldrinking"> Tổng lượng uống </string>
     <string name="totalachieved">  Thành tựu </string>
+    <string name="days"> Ngày </string>
+    <string name="month"> Tháng </string>
+    <string name="years"> Năm </string>
+    <string name="genz"> Giới tính </string>
+    <string name="weiz"> Cân nặng </string>
+    <string name="vibra"> Rung </string>
+    <string name="sound"> Hiệu ứng âm thanh </string>
+    <string name="save"> Lưu </string>
+    <string name="so"> Âm thanh và Rung </string>
+
+    <!-- Settings dialogs / values -->
+    <string name="st_cancel">Huỷ</string>
+    <string name="st_save">Lưu</string>
+    <string name="st_done">Xong</string>
+    <string name="st_language">Ngôn ngữ</string>
+    <string name="st_units">Đơn vị</string>
+    <string name="st_first_day">Ngày đầu tuần</string>
+    <string name="st_time_format">Định dạng giờ</string>
+    <string name="st_not_set">Chưa đặt</string>
+    <string name="st_sunday">Chủ Nhật</string>
+    <string name="st_monday">Thứ Hai</string>
+    <string name="st_saturday">Thứ Bảy</string>
+    <string name="st_system_default">Mặc định hệ thống</string>
+    <string name="st_12h">12 giờ</string>
+    <string name="st_24h">24 giờ</string>
+    <string name="st_daily_goal">Mục tiêu hàng ngày (ml)</string>
+    <string name="st_reset_recommended">Đặt lại theo khuyến nghị</string>
+    <string name="st_goal_hint">vd: 2000</string>
+    <string name="st_coming_soon">Sắp ra mắt</string>
+    <string name="sound_drop_1">Giọt nước 1</string>
+    <string name="sound_drop_2">Giọt nước 2</string>
+    <string name="sound_flow_1">Dòng chảy 1</string>
+    <string name="sound_flow_2">Dòng chảy 2</string>
+    <string name="sound_flow_3">Dòng chảy 3</string>
+
+    <!-- History -->
+    <string name="hist_day">NGÀY</string>
+    <string name="hist_week">TUẦN</string>
+    <string name="hist_month">THÁNG</string>
+    <string name="hist_goal">Mục tiêu</string>
+    <string name="hist_average">Trung bình</string>
+    <string name="hist_empty">Theo dõi lịch sử uống nước của bạn ở đây.</string>
 </resources>

@@ -26,7 +26,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:paddingBottom="10dp"
-                android:text="Gender"
+                android:text="@string/genz"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="#1A1A2E" />
@@ -51,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:paddingBottom="10dp"
-                android:text="Weight"
+                android:text="@string/weiz"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="#8C929C" />
@@ -82,6 +82,7 @@
             app:np_textColor="#C4C9D1"
             app:np_selectedTextSize="30sp"
             app:np_textSize="24sp"
+            android:contentDescription="@string/genz"
             app:np_typeface="sans-serif-medium"
             app:np_wheelItemCount="3" />
 
@@ -161,7 +162,7 @@
             android:layout_weight="1"
             android:layout_marginEnd="8dp"
             android:gravity="center"
-            android:text="Cancel"
+            android:text="@string/st_cancel"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#00B9CA"
@@ -174,7 +175,7 @@
             android:layout_weight="1"
             android:layout_marginStart="8dp"
             android:gravity="center"
-            android:text="Save"
+            android:text="@string/st_save"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF"

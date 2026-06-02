@@ -86,7 +86,7 @@ class HistoryViewModel @Inject constructor(
     val dateLabel: StateFlow<String> = combine(_selectedDateMs, _viewMode) { ms, mode ->
         when (mode) {
             ViewMode.DAY -> {
-                if (sdf.format(Date(ms)) == sdf.format(Date())) "Today"
+                if (sdf.format(Date(ms)) == sdf.format(Date())) TODAY
                 else displaySdf.format(Date(ms))
             }
             ViewMode.WEEK -> {
@@ -101,7 +101,7 @@ class HistoryViewModel @Inject constructor(
             }
             ViewMode.MONTH -> monthSdf.format(Date(ms))
         }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "Today")
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), TODAY)
 
     // ── Logs for selected day (Day mode records list) ─────────────────
     val logs: StateFlow<List<WaterLog>> = _selectedDateMs.flatMapLatest { dateMs ->
@@ -185,5 +185,7 @@ class HistoryViewModel @Inject constructor(
 
     companion object {
         private const val DAY_MS = 24 * 60 * 60 * 1000L
+        /** Sentinel meaning "the current day"; the UI resolves it to a localized label. */
+        const val TODAY = "__TODAY__"
     }
 }

@@ -13,7 +13,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Sounds &amp; Vibration"
+        android:text="@string/so"
         android:textSize="22sp"
         android:textStyle="bold"
         android:textColor="#1A1A2E" />
@@ -30,16 +30,16 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/ic_vibration"
-            android:contentDescription="vibration" />
+            android:contentDescription="vibra" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginStart="14dp"
-            android:text="Vibration"
-            android:textSize="16sp"
-            android:textColor="#1A1A2E" />
+            android:layout_weight="1"
+            android:text="@string/vibra"
+            android:textColor="#1A1A2E"
+            android:textSize="16sp" />
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/switchVibration"
@@ -62,14 +62,14 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/ic_sound"
-            android:contentDescription="sound effect" />
+            android:contentDescription="sound" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginStart="14dp"
-            android:text="Sound effect"
+            android:text="@string/sound"
             android:textSize="16sp"
             android:textColor="#1A1A2E" />
 
@@ -134,7 +134,7 @@
         android:layout_height="56dp"
         android:layout_marginTop="24dp"
         android:gravity="center"
-        android:text="Save"
+        android:text="@string/save"
         android:textSize="16sp"
         android:textStyle="bold"
         android:textColor="#FFFFFF"

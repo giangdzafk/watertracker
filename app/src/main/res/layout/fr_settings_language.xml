@@ -26,7 +26,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Language"
+            android:text="@string/st_language"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="#1A1A2E" />
@@ -58,7 +58,7 @@
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="24dp"
         android:gravity="center"
-        android:text="Done"
+        android:text="@string/st_done"
         android:textSize="16sp"
         android:textStyle="bold"
         android:textColor="#FFFFFF"

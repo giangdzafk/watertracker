@@ -36,7 +36,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="DAY"
+            android:text="@string/hist_day"
             android:textSize="12sp"
             android:textStyle="bold"
             android:textColor="#00B9CA"
@@ -48,7 +48,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="WEEK"
+            android:text="@string/hist_week"
             android:textSize="12sp"
             android:textStyle="bold"
             android:textColor="#8C929C" />
@@ -59,7 +59,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="MONTH"
+            android:text="@string/hist_month"
             android:textSize="12sp"
             android:textStyle="bold"
             android:textColor="#8C929C" />
@@ -141,7 +141,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:text="Goal"
+                    android:text="@string/hist_goal"
                     android:textSize="12sp"
                     android:textColor="#8C929C" />
 
@@ -264,7 +264,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Track your drink history here."
+            android:text="@string/hist_empty"
             android:textSize="14sp"
             android:textColor="#BBBBBB" />
 

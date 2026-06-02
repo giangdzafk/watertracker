@@ -104,4 +104,45 @@
     <string name="totaldrinking">  Total Drinking </string>
     <string name="days">  Days </string>
     <string name="totalachieved">  Total Achieved </string>
+    <string name="month"> Months </string>
+    <string name="years"> Years</string>
+    <string name="genz"> Gender </string>
+    <string name="weiz"> Weight </string>
+    <string name="vibra"> Vibration </string>
+    <string name="sound"> Sound effect </string>
+    <string name="save"> Save </string>
+    <string name="so"> Sounds &amp; Vibration </string>
+
+    <!-- Settings dialogs / values -->
+    <string name="st_cancel">Cancel</string>
+    <string name="st_save">Save</string>
+    <string name="st_done">Done</string>
+    <string name="st_language">Language</string>
+    <string name="st_units">Units</string>
+    <string name="st_first_day">First Day of Week</string>
+    <string name="st_time_format">Time Format</string>
+    <string name="st_not_set">Not set</string>
+    <string name="st_sunday">Sunday</string>
+    <string name="st_monday">Monday</string>
+    <string name="st_saturday">Saturday</string>
+    <string name="st_system_default">System default</string>
+    <string name="st_12h">12-hour</string>
+    <string name="st_24h">24-hour</string>
+    <string name="st_daily_goal">Daily Goal (ml)</string>
+    <string name="st_reset_recommended">Reset to recommended</string>
+    <string name="st_goal_hint">e.g. 2000</string>
+    <string name="st_coming_soon">Coming soon</string>
+    <string name="sound_drop_1">Water drop 1</string>
+    <string name="sound_drop_2">Water drop 2</string>
+    <string name="sound_flow_1">Water flowing 1</string>
+    <string name="sound_flow_2">Water flowing 2</string>
+    <string name="sound_flow_3">Water flowing 3</string>
+
+    <!-- History -->
+    <string name="hist_day">DAY</string>
+    <string name="hist_week">WEEK</string>
+    <string name="hist_month">MONTH</string>
+    <string name="hist_goal">Goal</string>
+    <string name="hist_average">Average</string>
+    <string name="hist_empty">Track your drink history here.</string>
 </resources>

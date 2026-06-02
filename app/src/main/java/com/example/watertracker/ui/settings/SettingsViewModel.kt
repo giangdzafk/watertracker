@@ -1,7 +1,9 @@
 package com.example.watertracker.ui.settings
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.watertracker.R
 import com.example.watertracker.data.local.dao.DailySummaryDao
 import com.example.watertracker.data.local.entity.AppSetting
 import com.example.watertracker.data.local.entity.UserProfile
@@ -119,17 +121,17 @@ class SettingsViewModel @Inject constructor(
         return if (ml >= 1000) "%.1f L".format(ml / 1000f) else "$ml ml"
     }
 
-    fun genderDisplayName(gender: String): String = when (gender.lowercase()) {
-        "male" -> "Male"
-        "female" -> "Female"
-        "pregnant" -> "Pregnant"
-        "breastfeeding" -> "Breastfeeding"
-        "other", "others" -> "Others"
-        else -> "Not set"
+    fun genderDisplayName(context: Context, gender: String): String = when (gender.lowercase()) {
+        "male" -> context.getString(R.string.male)
+        "female" -> context.getString(R.string.female)
+        "pregnant" -> context.getString(R.string.pregnant)
+        "breastfeeding" -> context.getString(R.string.breastfeeding)
+        "other", "others" -> context.getString(R.string.other)
+        else -> context.getString(R.string.st_not_set)
     }
 
-    fun weightDisplay(profile: UserProfile, weightUnit: String): String {
-        if (profile.weight == 0f) return "Not set"
+    fun weightDisplay(context: Context, profile: UserProfile, weightUnit: String): String {
+        if (profile.weight == 0f) return context.getString(R.string.st_not_set)
         return if (weightUnit == "lbs") {
             "%.1f lbs".format(profile.weight * 2.20462f)
         } else {
@@ -143,16 +145,16 @@ class SettingsViewModel @Inject constructor(
         else -> "English"
     }
 
-    fun timeFormatDisplayName(format: String): String = when (format) {
-        "12h" -> "12-hour"
-        "24h" -> "24-hour"
-        else -> "System default"
+    fun timeFormatDisplayName(context: Context, format: String): String = when (format) {
+        "12h" -> context.getString(R.string.st_12h)
+        "24h" -> context.getString(R.string.st_24h)
+        else -> context.getString(R.string.st_system_default)
     }
 
-    fun firstDayDisplayName(day: Int): String = when (day) {
-        1 -> "Sunday"
-        2 -> "Monday"
-        7 -> "Saturday"
-        else -> "Monday"
+    fun firstDayDisplayName(context: Context, day: Int): String = when (day) {
+        1 -> context.getString(R.string.st_sunday)
+        2 -> context.getString(R.string.st_monday)
+        7 -> context.getString(R.string.st_saturday)
+        else -> context.getString(R.string.st_monday)
     }
 }

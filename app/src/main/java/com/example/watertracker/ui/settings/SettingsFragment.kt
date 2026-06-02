@@ -64,7 +64,7 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         b.rowSoundsVibration.setOnClickListener { showSoundsDialog() }
 
         b.rowRemoveAds.setOnClickListener {
-            android.widget.Toast.makeText(requireContext(), "Coming soon", android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(requireContext(), getString(R.string.st_coming_soon), android.widget.Toast.LENGTH_SHORT).show()
         }
 
         b.rowVolumeUnit.setOnClickListener { showVolumeUnitDialog() }
@@ -130,8 +130,8 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
             vm.appSetting.collectLatest { setting ->
                 b.tvLanguageValue.text = vm.languageDisplayName(setting.language)
                 b.tvVolumeUnitValue.text = setting.volumeUnit
-                b.tvTimeFormatValue.text = vm.timeFormatDisplayName(setting.timeFormat)
-                b.tvFirstDayValue.text = vm.firstDayDisplayName(setting.firstDayOfWeek)
+                b.tvTimeFormatValue.text = vm.timeFormatDisplayName(requireContext(), setting.timeFormat)
+                b.tvFirstDayValue.text = vm.firstDayDisplayName(requireContext(), setting.firstDayOfWeek)
                 b.tvDayStartsAtValue.text = setting.dayStartsAt
             }
         }
@@ -139,9 +139,9 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         viewLifecycleOwner.lifecycleScope.launch {
             vm.userProfile.collectLatest { profile ->
                 val setting = vm.appSetting.value
-                val genderStr = vm.genderDisplayName(profile.gender)
-                val weightStr = vm.weightDisplay(profile, setting.weightUnit)
-                b.tvGenderWeightValue.text = if (profile.gender.isEmpty()) "Not set"
+                val genderStr = vm.genderDisplayName(requireContext(), profile.gender)
+                val weightStr = vm.weightDisplay(requireContext(), profile, setting.weightUnit)
+                b.tvGenderWeightValue.text = if (profile.gender.isEmpty()) getString(R.string.st_not_set)
                     else "$genderStr · $weightStr"
             }
         }
@@ -155,7 +155,7 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
             inputType = InputType.TYPE_CLASS_NUMBER
             setText(current.toString())
             selectAll()
-            hint = "e.g. 2000"
+            hint = getString(R.string.st_goal_hint)
         }
         val container = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.VERTICAL
@@ -165,18 +165,18 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         }
 
         androidx.appcompat.app.AlertDialog.Builder(requireContext())
-            .setTitle("Daily Goal (ml)")
+            .setTitle(getString(R.string.st_daily_goal))
             .setView(container)
-            .setPositiveButton("Save") { _, _ ->
+            .setPositiveButton(getString(R.string.st_save)) { _, _ ->
                 val ml = editText.text.toString().toIntOrNull()
                 if (ml != null && ml in 500..5000) {
                     vm.setCustomGoal(ml)
                 }
             }
-            .setNeutralButton("Reset to recommended") { _, _ ->
+            .setNeutralButton(getString(R.string.st_reset_recommended)) { _, _ ->
                 vm.clearCustomGoal()
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.st_cancel), null)
             .show()
     }
 
@@ -193,7 +193,11 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         val divider = android.graphics.Color.parseColor("#E5E7EB")
 
         // ── Gender wheel ──
-        val genderLabels = arrayOf("Male", "Female", "Others")
+        val genderLabels = arrayOf(
+            getString(R.string.male),
+            getString(R.string.female),
+            getString(R.string.other)
+        )
         val genderKeys = arrayOf("male", "female", "other")
         val currentGenderIdx = when (profile.gender.lowercase()) {
             "male" -> 0
@@ -314,17 +318,21 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
 
     private fun showTimeFormatDialog() {
         val current = vm.appSetting.value.timeFormat
-        val items = arrayOf("System default", "12-hour", "24-hour")
+        val items = arrayOf(
+            getString(R.string.st_system_default),
+            getString(R.string.st_12h),
+            getString(R.string.st_24h)
+        )
         val keys = arrayOf("system", "12h", "24h")
         val selected = keys.indexOfFirst { it == current }.coerceAtLeast(0)
 
         androidx.appcompat.app.AlertDialog.Builder(requireContext())
-            .setTitle("Time Format")
+            .setTitle(getString(R.string.st_time_format))
             .setSingleChoiceItems(items, selected) { dialog, which ->
                 vm.setTimeFormat(keys[which])
                 dialog.dismiss()
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.st_cancel), null)
             .show()
     }
 
@@ -335,7 +343,11 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         val sb = SheetFirstDayBinding.inflate(layoutInflater)
         dialog.setContentView(sb.root)
 
-        val labels = arrayOf("Sunday", "Monday", "Saturday")
+        val labels = arrayOf(
+            getString(R.string.st_sunday),
+            getString(R.string.st_monday),
+            getString(R.string.st_saturday)
+        )
         val days = intArrayOf(1, 2, 7)
         sb.npFirstDay.minValue = 0
         sb.npFirstDay.maxValue = labels.size - 1
@@ -361,13 +373,15 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         sb.switchSound.isChecked = setting.soundEnabled
         sb.volumeSlider.progress = setting.soundVolume
 
-        // Sound list (name → duration label). Selection stored as the name string.
+        // Sound list: stable key (stored value, locale-independent) → display
+        // resource + duration label. Keeping the key stable means the selection
+        // survives a language switch.
         val sounds = listOf(
-            "Water drop 1" to "1s",
-            "Water drop 2" to "3s",
-            "Water flowing 1" to "5s",
-            "Water flowing 2" to "7s",
-            "Water flowing 3" to "9s"
+            Triple("Water drop 1", R.string.sound_drop_1, "1s"),
+            Triple("Water drop 2", R.string.sound_drop_2, "3s"),
+            Triple("Water flowing 1", R.string.sound_flow_1, "5s"),
+            Triple("Water flowing 2", R.string.sound_flow_2, "7s"),
+            Triple("Water flowing 3", R.string.sound_flow_3, "9s")
         )
         var selectedSound = setting.soundName
         if (sounds.none { it.first == selectedSound }) selectedSound = sounds[1].first
@@ -381,12 +395,12 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
             }
         }
 
-        sounds.forEachIndexed { i, (name, duration) ->
+        sounds.forEachIndexed { i, (key, nameRes, duration) ->
             val row = ItemSoundBinding.inflate(layoutInflater, sb.soundListContainer, false)
-            row.tvName.text = name
+            row.tvName.text = getString(nameRes)
             row.tvDuration.text = duration
             row.root.setOnClickListener {
-                selectedSound = name
+                selectedSound = key
                 refreshSelection()
             }
             sb.soundListContainer.addView(row.root)

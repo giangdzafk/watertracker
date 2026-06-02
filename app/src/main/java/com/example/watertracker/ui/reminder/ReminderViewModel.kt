@@ -130,8 +130,7 @@ class ReminderViewModel @Inject constructor(
             ReminderScheduler.schedule(context, saved, getCurrentTimes())
         }
     }
-
-    // ── General settings ──────────────────────────────────────────────
+    // ── General settings ─────────────────────────────────────────────
 
     fun setWeekendMode(on: Boolean)           = updateAndSave { it.copy(isWeekendMode = on) }
     fun setStopOnGoal(on: Boolean)            = updateAndSave { it.copy(stopOnGoal = on) }

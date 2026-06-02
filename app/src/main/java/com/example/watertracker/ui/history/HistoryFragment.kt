@@ -192,7 +192,8 @@ class HistoryFragment : Fragment(R.layout.fr_history) {
         // Date label + next arrow
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.dateLabel.collectLatest { label ->
-                binding.tvDate.text = label
+                binding.tvDate.text =
+                    if (label == HistoryViewModel.TODAY) getString(R.string.today) else label
                 val canNext = viewModel.canGoNext()
                 binding.btnNext.alpha = if (canNext) 1f else 0.3f
                 binding.btnNext.isEnabled = canNext
@@ -211,7 +212,7 @@ class HistoryFragment : Fragment(R.layout.fr_history) {
                     ViewMode.DAY -> {
                         val pct = if (d.g > 0) d.t * 100 / d.g else 0
                         binding.tvTotalMl.text = "${d.t} ml"
-                        binding.tvGoalLabel.text = "Goal"
+                        binding.tvGoalLabel.text = getString(R.string.hist_goal)
                         binding.tvGoalInfo.text = "/ ${d.g} ml"
                         binding.tvPercentage.text = "$pct%"
                         binding.tvPercentage.visibility = View.VISIBLE
@@ -219,7 +220,7 @@ class HistoryFragment : Fragment(R.layout.fr_history) {
                     ViewMode.WEEK -> {
                         val pct = if (d.g > 0) d.t * 100 / (d.g * 7) else 0
                         binding.tvTotalMl.text = "${d.t} ml"
-                        binding.tvGoalLabel.text = "Goal"
+                        binding.tvGoalLabel.text = getString(R.string.hist_goal)
                         binding.tvGoalInfo.text = "/ ${d.g} ml"
                         binding.tvPercentage.text = "$pct%"
                         binding.tvPercentage.visibility = View.VISIBLE
@@ -228,7 +229,7 @@ class HistoryFragment : Fragment(R.layout.fr_history) {
                         val totalL = "%.2f L".format(d.t / 1000f)
                         val avgL   = "%.2f L".format(d.a / 1000f)
                         binding.tvTotalMl.text = totalL
-                        binding.tvGoalLabel.text = "Average"
+                        binding.tvGoalLabel.text = getString(R.string.hist_average)
                         binding.tvGoalInfo.text = avgL
                         binding.tvPercentage.visibility = View.GONE
                     }
