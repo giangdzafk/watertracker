@@ -145,4 +145,11 @@
     <string name="hist_goal">Goal</string>
     <string name="hist_average">Average</string>
     <string name="hist_empty">Track your drink history here.</string>
+
+    <!-- Insight categories -->
+    <string name="insight_cat_water">Water Drinking</string>
+    <string name="insight_cat_beauty">Beauty &amp; Skincare</string>
+    <string name="insight_cat_selfcare">Self-care</string>
+    <string name="insight_cat_health">Health Lifestyle</string>
+    <string name="insight_cat_cardio">Cardiovascular Health</string>
 </resources>

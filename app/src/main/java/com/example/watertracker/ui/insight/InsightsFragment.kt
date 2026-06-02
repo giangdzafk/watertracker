@@ -20,7 +20,7 @@ class InsightsFragment : Fragment(R.layout.fr_insights) {
     private val binding get() = _binding!!
 
     private lateinit var adapter: InsightAdapter
-    private val allItems = InsightData.items
+    private val allItems get() = InsightData.getItems(requireContext())
     private var selectedCategory: InsightCategory = InsightCategory.entries.first()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -51,7 +51,7 @@ class InsightsFragment : Fragment(R.layout.fr_insights) {
 
         for (cat in InsightCategory.entries) {
             val chip = TextView(context).apply {
-                text = cat.displayName
+                text = getString(cat.labelRes)
                 textSize = 12f
                 setTypeface(typeface, Typeface.BOLD)
                 setPadding(dp(14), dp(6), dp(14), dp(6))

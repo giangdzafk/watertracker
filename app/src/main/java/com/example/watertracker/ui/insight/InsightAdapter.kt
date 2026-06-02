@@ -3,21 +3,23 @@ package com.example.watertracker.ui.insight
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.annotation.StringRes
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.example.watertracker.R
 import com.example.watertracker.databinding.ItemInsightBinding
 
 enum class InsightCategory(
-    val displayName: String,
+    @StringRes val labelRes: Int,
     val colorHex: String,
     val accentColorHex: String
 ) {
-    WATER_DRINKING  ("Water Drinking",       "#D4F7CF", "#2E7D32"),
-    BEAUTY          ("Beauty & Skincare",    "#F9B3B3", "#C62828"),
-    SELF_CARE       ("Self-care",            "#FEE59A", "#E65100"),
-    HEALTH          ("Health Lifestyle",     "#FFCCFA", "#880E4F"),
-    CARDIOVASCULAR  ("Cardiovascular Health","#BCDFFA", "#1565C0"),
+    WATER_DRINKING  (R.string.insight_cat_water,  "#D4F7CF", "#2E7D32"),
+    BEAUTY          (R.string.insight_cat_beauty,  "#F9B3B3", "#C62828"),
+    SELF_CARE       (R.string.insight_cat_selfcare,"#FEE59A", "#E65100"),
+    HEALTH          (R.string.insight_cat_health,  "#FFCCFA", "#880E4F"),
+    CARDIOVASCULAR  (R.string.insight_cat_cardio,  "#BCDFFA", "#1565C0"),
 }
 
 data class InsightSection(

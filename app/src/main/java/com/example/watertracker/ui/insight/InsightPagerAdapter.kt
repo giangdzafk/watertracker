@@ -45,7 +45,7 @@ class InsightPagerAdapter(private val item: InsightItem) :
 
         fun bind(item: InsightItem) {
             b.root.setBackgroundColor(Color.parseColor(item.category.colorHex))
-            b.tvCoverCategory.text  = item.category.displayName
+            b.tvCoverCategory.text  = b.root.context.getString(item.category.labelRes)
             b.tvCoverTitle.text     = item.title
             b.tvCoverBody.text      = item.coverBody
             b.tvSwipeHint.visibility = if (item.sections.isNotEmpty()) View.VISIBLE else View.GONE

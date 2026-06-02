@@ -21,7 +21,7 @@ class InsightDetailFragment : Fragment(R.layout.fr_insight_detail) {
             findNavController().popBackStack()
             return
         }
-        val item = InsightData.items.find { it.title == title } ?: run {
+        val item = InsightData.getItems(requireContext()).find { it.title == title } ?: run {
             findNavController().popBackStack()
             return
         }

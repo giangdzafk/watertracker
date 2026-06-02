@@ -154,4 +154,11 @@
     <string name="hist_goal">Mục tiêu</string>
     <string name="hist_average">Trung bình</string>
     <string name="hist_empty">Theo dõi lịch sử uống nước của bạn ở đây.</string>
+
+    <!-- Insight categories -->
+    <string name="insight_cat_water">Uống Nước</string>
+    <string name="insight_cat_beauty">Làm Đẹp &amp; Da</string>
+    <string name="insight_cat_selfcare">Chăm Sóc Bản Thân</string>
+    <string name="insight_cat_health">Lối Sống Lành Mạnh</string>
+    <string name="insight_cat_cardio">Sức Khỏe Tim Mạch</string>
 </resources>
