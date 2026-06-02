@@ -91,4 +91,25 @@
     <string name="alert"> Uống nước ngay sau khi thức dậy sẽ giúp bạn tăng cường năng lượng vào buổi sáng!</string>
     <string name="qu7"> Chúng tôi sẽ nhắc bạn nên uống nước một giờ trước và sau bữa ăn để tiêu hóa tối ưu và giảm cân hiệu quả.e</string>
     <string name="goals">  Mục tiêu: 2000 ml / day</string>
+    <string name="Reminders">  Nhắc nhở </string>
+    <string name="DailyGoal">  Mục tiêu hàng ngày </string>
+    <string name="SoundsVibration">  Âm thanh &amp; Rung </string>
+    <string name="VolumeUnit">  Đơn vị thể tích </string>
+    <string name="GenderWeight">  Giới tính &amp; Cân nặng </string>
+    <string name="Language">  Ngôn ngữ </string>
+    <string name="FirstDayofWeek">  Ngày đầu tuần </string>
+    <string name="DayStartsAt">  Ngày bắt đầu lúc </string>
+    <string name="TimeFormat">  Định dạng giờ </string>
+    <string name="RemoveAds">  Xóa quảng cáo </string>
+    <string name="Feedback">  Phản hồi </string>
+    <string name="RateUs">  Đánh giá ứng dụng </string>
+    <string name="PrivacyPolicy">  Chính sách bảo mật </string>
+    <string name="notset"> Chưa đặt</string>
+    <string name="English">  Tiếng Anh </string>
+    <string name="Monday">  Thứ Hai </string>
+    <string name="Systemdefault">  Mặc định hệ thống </string>
+    <string name="go">  bắt đầu </string>
+    <string name="settings"> Cài đặt </string>
+    <string name="totaldrinking"> Tổng lượng uống </string>
+    <string name="totalachieved">  Thành tựu </string>
 </resources>

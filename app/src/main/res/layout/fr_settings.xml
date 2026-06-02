@@ -28,14 +28,13 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Settings"
+            android:text="@string/setting"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="#1A1A2E" />
 
     </LinearLayout>
 
-    <!-- Scrollable body -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -146,7 +145,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Total drank"
+                                android:text="@string/totaldrinking"
                                 android:textSize="11sp"
                                 android:textColor="#8C929C" />
 
@@ -175,7 +174,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Goal achieved days"
+                                android:text="@string/totalachieved"
                                 android:textSize="11sp"
                                 android:textColor="#8C929C" />
 
@@ -251,7 +250,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Daily Goal"
+                            android:text="@string/DailyGoal"
                             android:textSize="15sp"
                             android:textColor="#1A1A2E" />
 
@@ -294,7 +293,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Sounds &amp; Vibration"
+                            android:text="@string/SoundsVibration"
                             android:textSize="15sp"
                             android:textColor="#1A1A2E" />
 
@@ -327,7 +326,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Volume Unit"
+                            android:text="@string/VolumeUnit"
                             android:textSize="15sp"
                             android:textColor="#1A1A2E" />
 
@@ -335,7 +334,7 @@
                             android:id="@+id/tvVolumeUnitValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="ml"
+                            android:text="@string/ml"
                             android:textSize="14sp"
                             android:textColor="#8C929C" />
 
@@ -383,7 +382,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Gender &amp; Weight"
+                            android:text="@string/GenderWeight"
                             android:textSize="15sp"
                             android:textColor="#1A1A2E" />
 
@@ -391,7 +390,7 @@
                             android:id="@+id/tvGenderWeightValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Not set"
+                            android:text="@string/notset"
                             android:textSize="13sp"
                             android:textColor="#8C929C" />
 
@@ -425,7 +424,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Language"
+                            android:text="@string/Language"
                             android:textSize="15sp"
                             android:textColor="#1A1A2E" />
 
@@ -433,7 +432,7 @@
                             android:id="@+id/tvLanguageValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="English"
+                            android:text="@string/English"
                             android:textSize="14sp"
                             android:textColor="#8C929C" />
 
@@ -442,7 +441,7 @@
                             android:layout_height="18dp"
                             android:layout_marginStart="4dp"
                             android:src="@drawable/ic_chevron_right"
-                            android:contentDescription="go" />
+                            android:contentDescription="@string/go" />
 
                     </LinearLayout>
 
@@ -467,7 +466,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="First Day of Week"
+                            android:text="@string/FirstDayofWeek"
                             android:textSize="15sp"
                             android:textColor="#1A1A2E" />
 
@@ -475,7 +474,7 @@
                             android:id="@+id/tvFirstDayValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Monday"
+                            android:text="@string/Monday"
                             android:textSize="14sp"
                             android:textColor="#8C929C" />
 
@@ -484,7 +483,7 @@
                             android:layout_height="18dp"
                             android:layout_marginStart="4dp"
                             android:src="@drawable/ic_chevron_right"
-                            android:contentDescription="go" />
+                            android:contentDescription="@string/go" />
 
                     </LinearLayout>
 
@@ -509,7 +508,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Day Starts At"
+                            android:text="@string/DayStartsAt"
                             android:textSize="15sp"
                             android:textColor="#1A1A2E" />
 
@@ -526,7 +525,7 @@
                             android:layout_height="18dp"
                             android:layout_marginStart="4dp"
                             android:src="@drawable/ic_chevron_right"
-                            android:contentDescription="go" />
+                            android:contentDescription="@string/go" />
 
                     </LinearLayout>
 
@@ -551,7 +550,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Time Format"
+                            android:text="@string/TimeFormat"
                             android:textSize="15sp"
                             android:textColor="#1A1A2E" />
 
@@ -559,7 +558,7 @@
                             android:id="@+id/tvTimeFormatValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="System default"
+                            android:text="@string/Systemdefault"
                             android:textSize="14sp"
                             android:textColor="#8C929C" />
 
@@ -568,7 +567,7 @@
                             android:layout_height="18dp"
                             android:layout_marginStart="4dp"
                             android:src="@drawable/ic_chevron_right"
-                            android:contentDescription="go" />
+                            android:contentDescription="@string/go" />
 
                     </LinearLayout>
 
@@ -607,7 +606,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Remove Ads"
+                            android:text="@string/RemoveAds"
                             android:textSize="15sp"
                             android:textColor="#1A1A2E" />
 
@@ -615,7 +614,7 @@
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:src="@drawable/ic_chevron_right"
-                            android:contentDescription="go" />
+                            android:contentDescription="@string/go" />
 
                     </LinearLayout>
 
@@ -640,7 +639,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Feedback"
+                            android:text="@string/Feedback"
                             android:textSize="15sp"
                             android:textColor="#1A1A2E" />
 
@@ -648,7 +647,7 @@
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:src="@drawable/ic_chevron_right"
-                            android:contentDescription="go" />
+                            android:contentDescription="@string/go" />
 
                     </LinearLayout>
 
@@ -673,7 +672,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Rate Us"
+                            android:text="@string/RateUs"
                             android:textSize="15sp"
                             android:textColor="#1A1A2E" />
 
@@ -681,7 +680,7 @@
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:src="@drawable/ic_chevron_right"
-                            android:contentDescription="go" />
+                            android:contentDescription="@string/go" />
 
                     </LinearLayout>
 
@@ -706,7 +705,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Privacy Policy"
+                            android:text="@string/PrivacyPolicy"
                             android:textSize="15sp"
                             android:textColor="#1A1A2E" />
 
@@ -714,7 +713,7 @@
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:src="@drawable/ic_chevron_right"
-                            android:contentDescription="go" />
+                            android:contentDescription="@string/go" />
 
                     </LinearLayout>
 

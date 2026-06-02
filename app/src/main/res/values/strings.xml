@@ -83,8 +83,25 @@
     <string name="qu7"> Well remind you to drink an hour before and after meals for optimal digestion and weight loss</string>
     <string name="goals">  Goal: 2000 ml / day</string>
     <string name="Reminders">  Reminders </string>
-    <string name="Daily Goal">  Daily Goal </string>
-    <string name="Sounds & Vibration">  Sounds & Vibration </string>
-    <string name="Volume Unit">  Volume Unit </string>
-
+    <string name="DailyGoal">  Daily Goal </string>
+    <string name="SoundsVibration">  Sounds &amp; Vibration </string>
+    <string name="VolumeUnit">  Volume Unit </string>
+    <string name="GenderWeight">  Gender &amp; Weight </string>
+    <string name="Language">  Language </string>
+    <string name="FirstDayofWeek">  First Day of Week </string>
+    <string name="DayStartsAt">  Day Starts At </string>
+    <string name="TimeFormat">  Time Format </string>
+    <string name="RemoveAds">  Remove Ads </string>
+    <string name="Feedback">  Feedback </string>
+    <string name="RateUs">  Rate Us </string>
+    <string name="PrivacyPolicy">  Privacy Policy </string>
+    <string name="notset"> Not set</string>
+    <string name="English">  English </string>
+    <string name="Monday">  Monday </string>
+    <string name="Systemdefault">  System default </string>
+    <string name="go">  go </string>
+    <string name="settings"> Settings </string>
+    <string name="totaldrinking">  Total Drinking </string>
+    <string name="days">  Days </string>
+    <string name="totalachieved">  Total Achieved </string>
 </resources>
