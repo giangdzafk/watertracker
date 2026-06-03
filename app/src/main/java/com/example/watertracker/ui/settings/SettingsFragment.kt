@@ -421,17 +421,34 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         refreshSelection()
 
         sb.btnSave.setOnClickListener {
+            val soundEnabled  = sb.switchSound.isChecked
+            val vibEnabled    = sb.switchVibration.isChecked
+            val volume        = sb.volumeSlider.progress
+
+            // 1. Persist to Room DB (for Settings display)
             vm.setSoundVibration(
-                vibrationEnabled = sb.switchVibration.isChecked,
-                soundEnabled = sb.switchSound.isChecked,
-                soundName = selectedSound,
-                soundVolume = sb.volumeSlider.progress
+                vibrationEnabled = vibEnabled,
+                soundEnabled     = soundEnabled,
+                soundName        = selectedSound,
+                soundVolume      = volume
             )
-            // Recreate the reminder channel so the new sound/vibration takes effect.
+            // 2. Persist to SharedPreferences so ReminderAlarmReceiver /
+            //    SoundPlayer can read the settings without Hilt/Room.
+            requireContext().getSharedPreferences(
+                com.example.watertracker.service.WaterSoundGenerator.PREFS_NAME,
+                android.content.Context.MODE_PRIVATE
+            ).edit()
+                .putBoolean(com.example.watertracker.service.WaterSoundGenerator.KEY_ENABLED, soundEnabled)
+                .putBoolean(com.example.watertracker.service.WaterSoundGenerator.KEY_VIBRATE, vibEnabled)
+                .putString(com.example.watertracker.service.WaterSoundGenerator.KEY_NAME, selectedSound)
+                .putInt(com.example.watertracker.service.WaterSoundGenerator.KEY_VOLUME, volume)
+                .apply()
+            // 3. Recreate the notification channel (now always silent — sound is
+            //    played by SoundPlayer directly from ReminderAlarmReceiver).
             NotificationHelper.applyReminderChannel(
                 requireContext(),
-                soundEnabled = sb.switchSound.isChecked,
-                vibrationEnabled = sb.switchVibration.isChecked
+                soundEnabled = soundEnabled,
+                vibrationEnabled = vibEnabled
             )
             dialog.dismiss()
         }

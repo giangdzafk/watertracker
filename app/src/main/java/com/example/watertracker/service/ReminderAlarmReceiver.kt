@@ -13,6 +13,9 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val label = intent.getStringExtra(EXTRA_LABEL) ?: "Time to drink water! 💧"
         NotificationHelper.showReminder(context, label)
+        // Play the custom water sound and/or vibrate according to user prefs.
+        // SoundPlayer reads from SharedPreferences so no Hilt/Room dependency.
+        SoundPlayer.playReminder(context)
 
         val isInterval   = intent.getBooleanExtra(EXTRA_IS_INTERVAL, false)
         val requestCode  = intent.getIntExtra(EXTRA_REQUEST_CODE, -1)

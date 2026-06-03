@@ -40,39 +40,45 @@ object NotificationHelper {
     }
 
     /**
-     * Recreates the reminder channel so it reflects the user's Sounds & Vibration
-     * preferences. On Android O+ a channel's sound/vibration are immutable after
-     * creation, so the channel must be deleted and rebuilt to apply changes.
+     * Recreates the reminder channel as a **silent / no-vibration** channel.
      *
-     * @param soundEnabled     play the default notification sound on each reminder
-     * @param vibrationEnabled vibrate on each reminder
+     * Sound and vibration are now handled entirely by [SoundPlayer] which fires
+     * from [ReminderAlarmReceiver]. Keeping the channel silent prevents the OS
+     * from playing a duplicate sound on top of the custom water sound.
+     *
+     * The [soundEnabled] / [vibrationEnabled] parameters are kept for API
+     * compatibility but are no longer applied to the channel; they are written
+     * to SharedPreferences so [SoundPlayer] can read them directly.
      */
-    fun applyReminderChannel(context: Context, soundEnabled: Boolean, vibrationEnabled: Boolean) {
+    fun applyReminderChannel(
+        context: Context,
+        soundEnabled: Boolean,
+        vibrationEnabled: Boolean
+    ) {
+        // Persist settings for SoundPlayer (readable from BroadcastReceiver without Hilt)
+        context.getSharedPreferences(
+            com.example.watertracker.service.WaterSoundGenerator.PREFS_NAME,
+            android.content.Context.MODE_PRIVATE
+        ).edit()
+            .putBoolean(com.example.watertracker.service.WaterSoundGenerator.KEY_ENABLED, soundEnabled)
+            .putBoolean(com.example.watertracker.service.WaterSoundGenerator.KEY_VIBRATE, vibrationEnabled)
+            .apply()
+
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        // Delete the old channel so the new sound/vibration config takes effect.
+        // Delete and recreate the channel as silent so the OS doesn't play a
+        // duplicate sound when the notification is posted.
         nm.deleteNotificationChannel(CHANNEL_ID)
-
         val channel = NotificationChannel(
             CHANNEL_ID,
             "Water Reminders",
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
             description = "Reminders to drink water throughout the day"
-            enableVibration(vibrationEnabled)
+            enableVibration(false)
+            setSound(null, null)
             setShowBadge(true)
-            if (soundEnabled) {
-                val uri = android.media.RingtoneManager
-                    .getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION)
-                val attrs = android.media.AudioAttributes.Builder()
-                    .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
-                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build()
-                setSound(uri, attrs)
-            } else {
-                setSound(null, null)
-            }
         }
         nm.createNotificationChannel(channel)
     }
