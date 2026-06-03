@@ -8,7 +8,6 @@ object WaterSoundGenerator {
 
     private const val SAMPLE_RATE = 22050   // Hz
 
-    /** Stable key stored in SharedPreferences / AppSetting. */
     const val PREFS_NAME  = "sound_prefs"
     const val KEY_ENABLED = "sound_enabled"
     const val KEY_NAME    = "sound_name"
@@ -25,8 +24,6 @@ object WaterSoundGenerator {
         }
         return file
     }
-
-    // ── Audio generation ──────────────────────────────────────────────
 
     private fun generateWav(soundName: String): ByteArray {
         val pcm: ShortArray = when (soundName) {
@@ -61,7 +58,7 @@ object WaterSoundGenerator {
     ): ShortArray {
         val n    = SAMPLE_RATE * durationMs / 1000
         val dur  = durationMs / 1000.0
-        val base = 280.0   // fundamental frequency (Hz)
+        val base = 280.0
         val fadeTime = 0.4 // seconds to fade in/out
 
         return ShortArray(n) { i ->
@@ -70,7 +67,6 @@ object WaterSoundGenerator {
             val fadeOut = ((dur - t) / fadeTime).coerceAtMost(1.0)
             val env     = fadeIn * fadeOut
 
-            // Sum N harmonics; slight vibrato per harmonic for naturalness
             var s = 0.0
             for (k in 1..harmonics) {
                 val vibrato = 1.0 + 0.02 * sin(2 * PI * (1.5 * k) * t)
@@ -90,16 +86,14 @@ object WaterSoundGenerator {
         buf.writeAscii(0, "RIFF")
         buf.writeInt32LE(4, 36 + dataBytes)
         buf.writeAscii(8, "WAVE")
-        // fmt sub-chunk
         buf.writeAscii(12, "fmt ")
-        buf.writeInt32LE(16, 16)          // subchunk size
-        buf.writeInt16LE(20, 1)           // PCM
-        buf.writeInt16LE(22, 1)           // mono
+        buf.writeInt32LE(16, 16)
+        buf.writeInt16LE(20, 1)
+        buf.writeInt16LE(22, 1)
         buf.writeInt32LE(24, SAMPLE_RATE)
-        buf.writeInt32LE(28, SAMPLE_RATE * 2)  // byte rate
-        buf.writeInt16LE(32, 2)           // block align
-        buf.writeInt16LE(34, 16)          // bits per sample
-        // data sub-chunk
+        buf.writeInt32LE(28, SAMPLE_RATE * 2)
+        buf.writeInt16LE(32, 2)
+        buf.writeInt16LE(34, 16)
         buf.writeAscii(36, "data")
         buf.writeInt32LE(40, dataBytes)
         // PCM samples (little-endian)

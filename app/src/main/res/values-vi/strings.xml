@@ -236,4 +236,5 @@
     <string name="time_before_dinner">Trước bữa tối</string>
     <string name="time_after_dinner">Sau bữa tối</string>
     <string name="time_before_sleep">Trước khi ngủ</string>
+    <string name="reminder_duplicate_time">Giờ này đã tồn tại</string>
 </resources>

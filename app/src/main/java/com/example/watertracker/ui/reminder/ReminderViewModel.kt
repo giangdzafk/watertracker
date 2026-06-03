@@ -157,19 +157,25 @@ class ReminderViewModel @Inject constructor(
         applyCustomTimes(updated)
     }
 
-    fun editCustomTime(id: String, hour: Int, minute: Int) {
+    /** Returns false if another slot already has the same hour:minute. */
+    fun editCustomTime(id: String, hour: Int, minute: Int): Boolean {
+        if (_customTimes.value.any { it.id != id && it.hour == hour && it.minute == minute }) return false
         val updated = _customTimes.value
             .map { if (it.id == id) it.copy(hour = hour, minute = minute) else it }
             .sortedBy { it.hour * 60 + it.minute }
         applyCustomTimes(updated)
+        return true
     }
 
-    fun addCustomTime(hour: Int, minute: Int) {
-        if (_customTimes.value.size >= 30) return
+    /** Returns false if the list is full (≥ 30) or the time already exists. */
+    fun addCustomTime(hour: Int, minute: Int): Boolean {
+        if (_customTimes.value.size >= 30) return false
+        if (_customTimes.value.any { it.hour == hour && it.minute == minute }) return false
         val id = "ct_${System.currentTimeMillis()}"
         val new = StandardTime(id, "", hour, minute, isEnabled = true)
         val updated = (_customTimes.value + new).sortedBy { it.hour * 60 + it.minute }
         applyCustomTimes(updated)
+        return true
     }
 
     fun removeCustomTime(id: String) {
@@ -278,12 +284,9 @@ class ReminderViewModel @Inject constructor(
     }
 }
 
-/** State emitted by [ReminderViewModel.subtitle]; Fragment resolves to a localized string. */
 sealed class ReminderSubtitle {
     object Off               : ReminderSubtitle()
     object PermissionNeeded  : ReminderSubtitle()
     object On                : ReminderSubtitle()
-    /** @param timeStr  locale-independent time string ("08:00 AM") */
-    /** @param diffMin  minutes until next reminder (for Fragment to format) */
     data class Next(val timeStr: String, val diffMin: Int) : ReminderSubtitle()
 }

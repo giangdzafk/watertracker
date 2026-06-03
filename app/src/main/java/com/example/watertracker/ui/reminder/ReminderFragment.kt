@@ -296,7 +296,13 @@ class ReminderFragment : Fragment(R.layout.fr_reminder) {
     private fun showAddCustomTimePicker() {
         if (vm.customTimes.value.size >= 30) return
         TimePickerDialog(requireContext(), { _, hour, minute ->
-            vm.addCustomTime(hour, minute)
+            if (!vm.addCustomTime(hour, minute)) {
+                android.widget.Toast.makeText(
+                    requireContext(),
+                    getString(R.string.reminder_duplicate_time),
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
+            }
         }, 8, 0, false).show()
     }
 
@@ -306,7 +312,13 @@ class ReminderFragment : Fragment(R.layout.fr_reminder) {
             .setItems(arrayOf(getString(R.string.reminder_edit_time), getString(R.string.reminder_remove))) { _, which ->
                 when (which) {
                     0 -> TimePickerDialog(requireContext(), { _, h, m ->
-                        vm.editCustomTime(time.id, h, m)
+                        if (!vm.editCustomTime(time.id, h, m)) {
+                            android.widget.Toast.makeText(
+                                requireContext(),
+                                getString(R.string.reminder_duplicate_time),
+                                android.widget.Toast.LENGTH_SHORT
+                            ).show()
+                        }
                     }, time.hour, time.minute, false).show()
                     1 -> vm.removeCustomTime(time.id)
                 }

@@ -22,13 +22,10 @@ class WaterApp : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
-        // The UI is designed for a light background; force light mode so the
-        // screens render correctly even when the device has Dark Mode enabled.
+
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         NotificationHelper.createChannel(this)
         NotificationHelper.createProgressChannel(this)
-        // Seed SharedPreferences with default sound settings on first run so
-        // SoundPlayer has valid values before the user opens Settings.
         getSharedPreferences(WaterSoundGenerator.PREFS_NAME, MODE_PRIVATE).apply {
             if (!contains(WaterSoundGenerator.KEY_NAME)) {
                 edit()
@@ -40,7 +37,6 @@ class WaterApp : Application(), Configuration.Provider {
             }
         }
     }
-
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder()
             .setWorkerFactory(workerFactory)

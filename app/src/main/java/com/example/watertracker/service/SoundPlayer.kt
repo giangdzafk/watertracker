@@ -9,24 +9,9 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 
-/**
- * Plays a water reminder sound and optionally vibrates.
- *
- * Reads preferences from [WaterSoundGenerator.PREFS_NAME] SharedPreferences so
- * this can be called safely from a BroadcastReceiver without Hilt / Room.
- *
- * All disk I/O and MediaPlayer setup is performed on a background thread via
- * [BroadcastReceiver.goAsync] so the receiver's main-thread deadline is never
- * exceeded and StrictMode is not violated.
- */
+
 object SoundPlayer {
 
-    /**
-     * Read settings, generate/load the WAV file, and start playback — all on a
-     * background thread.  Pass the [PendingResult] returned by
-     * [BroadcastReceiver.goAsync] so the receiver's process stays alive until
-     * the MediaPlayer is ready.
-     */
     fun playReminder(context: Context, pending: BroadcastReceiver.PendingResult) {
         val prefs       = context.getSharedPreferences(
             WaterSoundGenerator.PREFS_NAME, Context.MODE_PRIVATE
