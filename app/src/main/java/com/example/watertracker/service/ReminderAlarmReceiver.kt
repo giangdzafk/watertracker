@@ -12,10 +12,12 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val label = intent.getStringExtra(EXTRA_LABEL) ?: "Time to drink water! 💧"
+        // Show the notification immediately (main thread, instant).
         NotificationHelper.showReminder(context, label)
-        // Play the custom water sound and/or vibrate according to user prefs.
-        // SoundPlayer reads from SharedPreferences so no Hilt/Room dependency.
-        SoundPlayer.playReminder(context)
+        // goAsync() extends the receiver's process lifetime so SoundPlayer can
+        // generate the WAV and set up MediaPlayer on a background thread without
+        // risking a StrictMode violation or premature process termination.
+        SoundPlayer.playReminder(context, goAsync())
 
         val isInterval   = intent.getBooleanExtra(EXTRA_IS_INTERVAL, false)
         val requestCode  = intent.getIntExtra(EXTRA_REQUEST_CODE, -1)

@@ -4,17 +4,6 @@ import android.content.Context
 import java.io.File
 import kotlin.math.*
 
-/**
- * Generates water-themed audio files programmatically and caches them to
- * internal storage. No binary assets are needed; each sound is computed from
- * a simple wave model and written as a valid 16-bit mono WAV file.
- *
- * Sounds
- * ──────
- * • Water drop 1/2 – exponentially-decaying sine burst, like a drip.
- * • Water flowing 1/2/3 – multi-harmonic sine blend with fade-in/out,
- *   simulating the hiss of running water.
- */
 object WaterSoundGenerator {
 
     private const val SAMPLE_RATE = 22050   // Hz
@@ -26,11 +15,7 @@ object WaterSoundGenerator {
     const val KEY_VOLUME  = "sound_volume"
     const val KEY_VIBRATE = "vibration_enabled"
 
-    /**
-     * Returns a playable WAV file for [soundName].
-     * Generates and caches it on first call; subsequent calls return the
-     * cached file immediately.
-     */
+
     fun getCachedSound(context: Context, soundName: String): File {
         val fileName = soundName.replace(" ", "_").lowercase() + ".wav"
         val file = File(context.filesDir, "sounds/$fileName")
@@ -55,10 +40,6 @@ object WaterSoundGenerator {
         return pcmToWav(pcm)
     }
 
-    /**
-     * A brief sine-wave "plunk" with pitch-bend and exponential decay —
-     * reminiscent of a water drop hitting a surface.
-     */
     private fun generateDrop(
         frequency: Double,
         durationMs: Int,
@@ -74,10 +55,6 @@ object WaterSoundGenerator {
         }
     }
 
-    /**
-     * A multi-harmonic, amplitude-modulated tone with soft fade-in and
-     * fade-out — simulating the continuous hiss of flowing water.
-     */
     private fun generateFlow(
         durationMs: Int,
         harmonics: Int

@@ -5,6 +5,9 @@
     <!-- Notification -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Vibration for reminders -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <!-- Boot → reschedule alarms -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
