@@ -217,4 +217,14 @@
     <string name="interva"> Remind at a fixed interval </string>
     <string name="custom">Custome</string>
     <string name="cus">Set your own reminder times</string>
+
+    <!-- Standard reminder time labels -->
+    <string name="time_after_wake_up">After Wake-up</string>
+    <string name="time_before_breakfast">Before Breakfast</string>
+    <string name="time_after_breakfast">After Breakfast</string>
+    <string name="time_before_lunch">Before Lunch</string>
+    <string name="time_after_lunch">After Lunch</string>
+    <string name="time_before_dinner">Before Dinner</string>
+    <string name="time_after_dinner">After Dinner</string>
+    <string name="time_before_sleep">Before Sleep</string>
 </resources>

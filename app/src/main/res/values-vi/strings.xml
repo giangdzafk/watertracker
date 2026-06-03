@@ -222,9 +222,18 @@
     <string name="mode">Chế độ nhắc nhở</string>
     <string name="standard"> Tiêu chuẩn </string>
     <string name="standar"> Nhắc nhở vào giờ ăn và giờ hoạt động. </string>
-    <string name="interval"> Khoảng cách giữa 2 lần nhắc nhở </string>
+    <string name="interval"> Chế độ ngắt quãng</string>
     <string name="interva"> Nhắc nhở theo khoảng thời gian cố định </string>
     <string name="custom"> Tự tạo </string>
     <string name="cus"> Bạn có thể tự đặt thời gian nhắc nhở của riêng mình. </string>
 
+    <!-- Standard reminder time labels -->
+    <string name="time_after_wake_up">Sau khi thức dậy</string>
+    <string name="time_before_breakfast">Trước bữa sáng</string>
+    <string name="time_after_breakfast">Sau bữa sáng</string>
+    <string name="time_before_lunch">Trước bữa trưa</string>
+    <string name="time_after_lunch">Sau bữa trưa</string>
+    <string name="time_before_dinner">Trước bữa tối</string>
+    <string name="time_after_dinner">Sau bữa tối</string>
+    <string name="time_before_sleep">Trước khi ngủ</string>
 </resources>

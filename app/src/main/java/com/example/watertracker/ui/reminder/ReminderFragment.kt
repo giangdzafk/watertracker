@@ -209,11 +209,6 @@ class ReminderFragment : Fragment(R.layout.fr_reminder) {
 
     // ── Chip grid builder ─────────────────────────────────────────────
 
-    /**
-     * Clears [container] and rebuilds a 3-column grid of time chips.
-     * Items: one chip per [times] entry + one "+" add button at the end.
-     * When [editable] is true, chips respond to tap (toggle) and long-press (edit/remove).
-     */
     private fun rebuildChipGrid(
         container: LinearLayout,
         times: List<StandardTime>,

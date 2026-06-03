@@ -1,5 +1,6 @@
 package com.example.watertracker.ui.reminder
 
+import android.content.Context
 import androidx.annotation.StringRes
 import com.example.watertracker.R
 import org.json.JSONArray
@@ -21,6 +22,24 @@ data class StandardTime(
             else       -> hour
         }
         return "%02d:%02d %s".format(h, minute, amPm)
+    }
+
+    /**
+     * Returns the time's display label in the current app locale.
+     * Standard times (identified by their stable [id]) are looked up via string
+     * resources so they translate when the user changes language.
+     * Custom times have an empty label; fall back to the stored [label] field.
+     */
+    fun localizedLabel(context: Context): String = when (id) {
+        "after_wake_up"    -> context.getString(R.string.time_after_wake_up)
+        "before_breakfast" -> context.getString(R.string.time_before_breakfast)
+        "after_breakfast"  -> context.getString(R.string.time_after_breakfast)
+        "before_lunch"     -> context.getString(R.string.time_before_lunch)
+        "after_lunch"      -> context.getString(R.string.time_after_lunch)
+        "before_dinner"    -> context.getString(R.string.time_before_dinner)
+        "after_dinner"     -> context.getString(R.string.time_after_dinner)
+        "before_sleep"     -> context.getString(R.string.time_before_sleep)
+        else               -> label
     }
 
     fun toJson(): JSONObject = JSONObject().apply {

@@ -14,7 +14,7 @@ class ReminderTimeAdapter(
 
     inner class VH(private val b: ItemReminderTimeBinding) : RecyclerView.ViewHolder(b.root) {
         fun bind(item: StandardTime) {
-            b.tvLabel.text = item.label
+            b.tvLabel.text = item.localizedLabel(b.root.context)
             b.tvTime.text  = item.toDisplayString()
 
             // Suppress listener before setting checked to avoid loop
