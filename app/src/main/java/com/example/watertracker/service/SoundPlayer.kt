@@ -50,10 +50,9 @@ object SoundPlayer {
             mp.setDataSource(file.absolutePath)
             mp.setVolume(volume, volume)
             mp.setOnCompletionListener { it.release() }
-            mp.prepare()   // synchronous; safe on background thread
+            mp.prepare()
             mp.start()
         } catch (e: Exception) {
-            // Silent fallback — the notification has already been shown
         }
     }
 

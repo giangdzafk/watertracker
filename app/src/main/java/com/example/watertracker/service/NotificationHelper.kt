@@ -39,23 +39,11 @@ object NotificationHelper {
         }
     }
 
-    /**
-     * Recreates the reminder channel as a **silent / no-vibration** channel.
-     *
-     * Sound and vibration are now handled entirely by [SoundPlayer] which fires
-     * from [ReminderAlarmReceiver]. Keeping the channel silent prevents the OS
-     * from playing a duplicate sound on top of the custom water sound.
-     *
-     * The [soundEnabled] / [vibrationEnabled] parameters are kept for API
-     * compatibility but are no longer applied to the channel; they are written
-     * to SharedPreferences so [SoundPlayer] can read them directly.
-     */
     fun applyReminderChannel(
         context: Context,
         soundEnabled: Boolean,
         vibrationEnabled: Boolean
     ) {
-        // Persist settings for SoundPlayer (readable from BroadcastReceiver without Hilt)
         context.getSharedPreferences(
             com.example.watertracker.service.WaterSoundGenerator.PREFS_NAME,
             android.content.Context.MODE_PRIVATE
@@ -67,8 +55,6 @@ object NotificationHelper {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        // Delete and recreate the channel as silent so the OS doesn't play a
-        // duplicate sound when the notification is posted.
         nm.deleteNotificationChannel(CHANNEL_ID)
         val channel = NotificationChannel(
             CHANNEL_ID,
@@ -83,10 +69,6 @@ object NotificationHelper {
         nm.createNotificationChannel(channel)
     }
 
-    /**
-     * Silent, low-importance channel for the persistent progress notification.
-     * No sound, no vibration, no badge — just a quiet status bar entry.
-     */
     fun createProgressChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(

@@ -4,19 +4,11 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 
-/**
- * Fires when an AlarmManager alarm triggers a reminder.
- * Shows the notification, then reschedules the next occurrence.
- */
 class ReminderAlarmReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val label = intent.getStringExtra(EXTRA_LABEL) ?: "Time to drink water! 💧"
-        // Show the notification immediately (main thread, instant).
         NotificationHelper.showReminder(context, label)
-        // goAsync() extends the receiver's process lifetime so SoundPlayer can
-        // generate the WAV and set up MediaPlayer on a background thread without
-        // risking a StrictMode violation or premature process termination.
         SoundPlayer.playReminder(context, goAsync())
 
         val isInterval   = intent.getBooleanExtra(EXTRA_IS_INTERVAL, false)

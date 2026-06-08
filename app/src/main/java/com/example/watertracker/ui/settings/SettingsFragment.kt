@@ -301,12 +301,14 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         sb.npVolume.minValue = 0
         sb.npVolume.maxValue = volumeLabels.size - 1
         sb.npVolume.displayedValues = volumeLabels
-        sb.npVolume.value = volumeLabels.indexOf(setting.volumeUnit).coerceAtLeast(2)
+        // Use the saved index directly; fall back to "ml" (index 2) only when
+        // the stored value is not found in the list (indexOf returns -1).
+        sb.npVolume.value = volumeLabels.indexOf(setting.volumeUnit).let { if (it >= 0) it else 2 }
 
         sb.npWeightUnit.minValue = 0
         sb.npWeightUnit.maxValue = weightLabels.size - 1
         sb.npWeightUnit.displayedValues = weightLabels
-        sb.npWeightUnit.value = weightLabels.indexOf(setting.weightUnit).coerceAtLeast(0)
+        sb.npWeightUnit.value = weightLabels.indexOf(setting.weightUnit).let { if (it >= 0) it else 0 }
 
         sb.btnCancel.setOnClickListener { dialog.dismiss() }
         sb.btnSave.setOnClickListener {

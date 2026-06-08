@@ -210,7 +210,6 @@ class ReminderViewModel @Inject constructor(
         }
     }
 
-    /** Format intervalMinutes as "2h", "30min", "1h 30min" etc. */
     fun intervalLabel(minutes: Int): String {
         val h = minutes / 60
         val m = minutes % 60
@@ -221,14 +220,12 @@ class ReminderViewModel @Inject constructor(
         }
     }
 
-    /** "07:00" → "07:00 AM" */
     fun toDisplay12h(hhmm: String): String {
         val h = hhmm.substringBefore(":").toIntOrNull() ?: 0
         val m = hhmm.substringAfter(":").toIntOrNull()  ?: 0
         return toDisplay12h(h, m)
     }
 
-    /** Compute preview times for interval mode. */
     fun intervalPreviewTimes(startHhmm: String, endHhmm: String, intervalMin: Int): List<String> {
         if (intervalMin <= 0) return emptyList()
         val startH = startHhmm.substringBefore(":").toIntOrNull() ?: 7

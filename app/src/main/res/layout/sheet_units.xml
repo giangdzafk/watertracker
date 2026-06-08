@@ -37,7 +37,7 @@
             app:np_selectedTextSize="26sp"
             app:np_textSize="20sp"
             app:np_typeface="sans-serif-medium"
-            app:np_wheelItemCount="5" />
+            app:np_wheelItemCount="3" />
 
         <!-- Weight unit -->
         <com.shawnlin.numberpicker.NumberPicker
@@ -51,7 +51,7 @@
             app:np_selectedTextSize="26sp"
             app:np_textSize="20sp"
             app:np_typeface="sans-serif-medium"
-            app:np_wheelItemCount="5" />
+            app:np_wheelItemCount="3" />
 
     </LinearLayout>
 
