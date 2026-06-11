@@ -27,7 +27,6 @@ object SoundPlayer {
                 if (vibEnabled)   vibrate(context)
                 if (soundEnabled) playSound(context, soundName, volume)
             } finally {
-                // Signal Android that the receiver has finished its async work.
                 pending.finish()
             }
         }.start()

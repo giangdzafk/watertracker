@@ -42,6 +42,15 @@ class TodayViewModel @Inject constructor(
         .map { it?.calculatedGoalMl ?: 2000 }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 2000)
 
+    val volumeUnit: StateFlow<String> = userRepository.appSetting
+        .filterNotNull()
+        .map { it.volumeUnit }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "ml")
+
+    val displayAmount: StateFlow<Pair<String, String>> = combine(totalMl, volumeUnit) { ml, unit ->
+        convertMl(ml, unit)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), Pair("0", "ml"))
+
     val percentage: StateFlow<Float> = combine(totalMl, goalMl) { total, goal ->
         if (goal > 0) total.toFloat() / goal.toFloat() * 100f else 0f
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0f)
@@ -161,6 +170,13 @@ class TodayViewModel @Inject constructor(
                 timeStr to timeLeftLabel(if (diff < 0) diff + 24 * 60 else diff)
             }
         }
+    }
+
+    private fun convertMl(ml: Int, unit: String): Pair<String, String> = when (unit) {
+        "L"     -> Pair("%.1f".format(ml / 1000f), "L")
+        "US Oz" -> Pair("%.1f".format(ml / 29.5735f), "oz")
+        "UK Oz" -> Pair("%.1f".format(ml / 28.4131f), "oz")
+        else    -> Pair(ml.toString(), "ml")
     }
 
     private fun toDisplay12h(h: Int, m: Int): String {

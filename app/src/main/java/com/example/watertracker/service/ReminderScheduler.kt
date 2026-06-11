@@ -11,11 +11,6 @@ import com.example.watertracker.ui.reminder.StandardTime
 import java.util.Calendar
 
 object ReminderScheduler {
-
-    // ── Request code registry ─────────────────────────────────────────
-    // Standard preset slots use codes 100-107; interval uses 200.
-    // Custom-added times use codes 300..399 (abs(id.hashCode) % 100 + 300).
-
     private val PRESET_CODES = mapOf(
         "after_wake_up"    to 100,
         "before_breakfast" to 101,
@@ -28,12 +23,6 @@ object ReminderScheduler {
     )
     private const val INTERVAL_CODE = 200
 
-    // ── Public API ────────────────────────────────────────────────────
-
-    /**
-     * Cancel all pending reminder alarms, then reschedule based on [reminder].
-     * [standardTimes] is only used in STANDARD / CUSTOM mode.
-     */
     fun schedule(context: Context, reminder: Reminder, standardTimes: List<StandardTime>) {
         cancelAll(context)
         if (!reminder.isEnabled) return
@@ -52,14 +41,12 @@ object ReminderScheduler {
         }
     }
 
-    /** Called from [ReminderAlarmReceiver] to reschedule a standard slot for tomorrow. */
     fun rescheduleStandard(context: Context, hour: Int, minute: Int, requestCode: Int) {
-        val next = nextOccurrenceMs(hour, minute)  // always ≥1 day ahead since we just fired
+        val next = nextOccurrenceMs(hour, minute)
         setAlarm(context, next, requestCode,
             buildStandardIntent(context, hour, minute, requestCode))
     }
 
-    /** Called from [ReminderAlarmReceiver] to fire the next interval tick. */
     fun rescheduleInterval(
         context: Context,
         intervalMinutes: Int,
@@ -73,19 +60,16 @@ object ReminderScheduler {
 
     fun cancelAll(context: Context) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        // Cancel standard slots
+
         PRESET_CODES.values.forEach { code ->
             alarmManager.cancel(makePendingIntent(context, code))
         }
-        // Cancel interval
-        alarmManager.cancel(makePendingIntent(context, INTERVAL_CODE))
-        // Cancel any custom slots (300-399)
+            alarmManager.cancel(makePendingIntent(context, INTERVAL_CODE))
+
         for (code in 300..399) {
             alarmManager.cancel(makePendingIntent(context, code))
         }
     }
-
-    // ── Private helpers ───────────────────────────────────────────────
 
     private fun scheduleIntervalFromReminder(context: Context, reminder: Reminder) {
         val nextMs = computeNextIntervalMs(
@@ -172,6 +156,7 @@ object ReminderScheduler {
         putExtra(ReminderAlarmReceiver.EXTRA_INTERVAL_MINUTES, intervalMinutes)
         putExtra(ReminderAlarmReceiver.EXTRA_START_TIME,       startTime)
         putExtra(ReminderAlarmReceiver.EXTRA_END_TIME,         endTime)
+
     }
 
     private fun makePendingIntent(

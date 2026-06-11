@@ -79,10 +79,11 @@ class TodayFragment : Fragment(R.layout.fr_today) {
     // ── Observe ───────────────────────────────────────────────────────
 
     private fun observeState() {
-        // 1. Tổng ml + Wave level
+        // 1. Tổng lượng nước hiển thị theo đơn vị đã chọn
         viewLifecycleOwner.lifecycleScope.launch {
-            viewModel.totalMl.collectLatest { ml ->
-                binding.number.text = ml.toString()
+            viewModel.displayAmount.collectLatest { (value, unit) ->
+                binding.number.text = value
+                binding.tvUnit.text = unit
             }
         }
 

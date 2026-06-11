@@ -73,8 +73,7 @@ class WaterForegroundService : Service() {
         }
     }
 
-    // ── Notification builder ───────────────────────────────────────────
-
+    // ── Notification builder ─────────────────────────────────────────────────────────
     private fun buildNotification(totalMl: Int, goalMl: Int): Notification {
         val percent   = if (goalMl > 0) (totalMl * 100 / goalMl).coerceIn(0, 100) else 0
         val remaining = (goalMl - totalMl).coerceAtLeast(0)
@@ -93,17 +92,15 @@ class WaterForegroundService : Service() {
             .setComponentName(MainActivity::class.java)
             .createPendingIntent()
 
-        // ── [💧 Drink] action → DrinkFragment (back stack: Today → Drink) ──
         val drinkPi = NavDeepLinkBuilder(this)
             .setGraph(R.navigation.main_nav_graph)
             .setDestination(R.id.drinkFragment)
             .setComponentName(MainActivity::class.java)
             .createPendingIntent()
 
-        // Expanded text shown when the notification is pulled down
         val bigText = buildString {
-            append("💧 Consumed : $totalMl ml\n")
-            append("🎯 Goal      : $goalMl ml  •  $percent%")
+            append("💧 Consumed  : $totalMl ml\n")
+            append("🎯 Goal      : $goalMl  ml  •  $percent%")
             if (percent < 100) append("\n⏳ Remaining : $remaining ml")
         }
 
@@ -130,8 +127,6 @@ class WaterForegroundService : Service() {
             .setContentIntent(todayPi)
             .build()
     }
-
-    /** Calls the correct startForeground overload for the running API level. */
     private fun startForegroundCompat(notification: Notification) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(
@@ -142,8 +137,6 @@ class WaterForegroundService : Service() {
             startForeground(NOTIF_ID, notification)
         }
     }
-
-    // ── Companion ──────────────────────────────────────────────────────
 
     companion object {
         const val NOTIF_ID   = 2001

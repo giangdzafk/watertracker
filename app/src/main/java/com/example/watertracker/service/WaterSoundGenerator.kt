@@ -6,7 +6,7 @@ import kotlin.math.*
 
 object WaterSoundGenerator {
 
-    private const val SAMPLE_RATE = 22050   // Hz
+    private const val SAMPLE_RATE = 22050
 
     const val PREFS_NAME  = "sound_prefs"
     const val KEY_ENABLED = "sound_enabled"
@@ -36,7 +36,6 @@ object WaterSoundGenerator {
         }
         return pcmToWav(pcm)
     }
-
     private fun generateDrop(
         frequency: Double,
         durationMs: Int,
@@ -83,10 +82,10 @@ object WaterSoundGenerator {
         val buf       = ByteArray(44 + dataBytes)
 
         // RIFF header
-        buf.writeAscii(0, "RIFF")
-        buf.writeInt32LE(4, 36 + dataBytes)
-        buf.writeAscii(8, "WAVE")
-        buf.writeAscii(12, "fmt ")
+        buf.writeAscii  (0,  "RIFF")
+        buf.writeInt32LE(4,  36 + dataBytes)
+        buf.writeAscii  (8,  "WAVE")
+        buf.writeAscii  (12, "fmt ")
         buf.writeInt32LE(16, 16)
         buf.writeInt16LE(20, 1)
         buf.writeInt16LE(22, 1)
@@ -94,7 +93,7 @@ object WaterSoundGenerator {
         buf.writeInt32LE(28, SAMPLE_RATE * 2)
         buf.writeInt16LE(32, 2)
         buf.writeInt16LE(34, 16)
-        buf.writeAscii(36, "data")
+        buf.writeAscii  (36, "data")
         buf.writeInt32LE(40, dataBytes)
         // PCM samples (little-endian)
         for (i in pcm.indices) {

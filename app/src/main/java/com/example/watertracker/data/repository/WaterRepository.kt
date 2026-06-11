@@ -21,24 +21,14 @@ class WaterRepository @Inject constructor(
 
     // ── TODAY SCREEN ──────────────────────────────────────
 
-    fun getTodayTotalMl(): Flow<Int> {
-        val (start, end) = getTodayRange()
-        return waterLogDao.getTotalMlBetween(start, end)
-    }
 
-    fun getTodayLogs(): Flow<List<WaterLog>> {
-        val (start, end) = getTodayRange()
-        return waterLogDao.getLogsBetween(start, end)
-    }
-    // 1. DailySummary theo date string → ViewModel lấy totalMl
     fun getDailySummaryFlow(date: String): Flow<DailySummary?> {
         return dailySummaryDao.getSummaryByDate(date)
-        // dailySummaryDao.getSummaryByDate() đã có sẵn trong DAO ✅
     }
 
     // 2. Logs theo date string → ViewModel đếm badge
     fun getTodayLogsFlow(date: String): Flow<List<WaterLog>> {
-        val (start, end) = getDateRange(date)  // hàm này đã có sẵn ✅
+        val (start, end) = getDateRange(date)
         return waterLogDao.getLogsBetween(start, end)
     }
     // ── HISTORY ───────────────────────────────────────────
@@ -58,19 +48,11 @@ class WaterRepository @Inject constructor(
         waterLogDao.insert(log)
         syncDailySummary(getTodayDateString())
     }
-
-    suspend fun updateLog(waterLog: WaterLog) {
-        waterLogDao.update(waterLog)
-        val date = timestampToDateString(waterLog.timestamp)
-        syncDailySummary(date)
-    }
-
     suspend fun deleteLog(waterLog: WaterLog) {
         waterLogDao.delete(waterLog)
         val date = timestampToDateString(waterLog.timestamp)
         syncDailySummary(date)
     }
-
     suspend fun deleteLastLogToday(date: String) {
         val (start, end) = getDateRange(date)
         val logs = waterLogDao.getLogsBetween(start, end).first()
@@ -103,11 +85,6 @@ class WaterRepository @Inject constructor(
     }
 
     // ── DATE HELPERS ──────────────────────────────────────
-
-    private fun getTodayRange(): Pair<Long, Long> {
-        return getDayRange(System.currentTimeMillis())
-    }
-
     private fun getDayRange(timestampMs: Long): Pair<Long, Long> {
         val cal = Calendar.getInstance().apply { timeInMillis = timestampMs }
         cal.set(Calendar.HOUR_OF_DAY, 0); cal.set(Calendar.MINUTE, 0)

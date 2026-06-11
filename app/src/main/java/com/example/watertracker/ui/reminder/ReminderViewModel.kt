@@ -29,7 +29,7 @@ class ReminderViewModel @Inject constructor(
     private val _mode = MutableStateFlow(ReminderMode.STANDARD)
     val mode: StateFlow<ReminderMode> = _mode.asStateFlow()
 
-    // ── Standard preset times ─────────────────────────────────────────
+    // ── Standard  ─────────────────────────────────────────
     private val _standardTimes = MutableStateFlow(StandardTime.DEFAULTS)
     val standardTimes: StateFlow<List<StandardTime>> = _standardTimes.asStateFlow()
 
@@ -157,7 +157,6 @@ class ReminderViewModel @Inject constructor(
         applyCustomTimes(updated)
     }
 
-    /** Returns false if another slot already has the same hour:minute. */
     fun editCustomTime(id: String, hour: Int, minute: Int): Boolean {
         if (_customTimes.value.any { it.id != id && it.hour == hour && it.minute == minute }) return false
         val updated = _customTimes.value
@@ -167,7 +166,6 @@ class ReminderViewModel @Inject constructor(
         return true
     }
 
-    /** Returns false if the list is full (≥ 30) or the time already exists. */
     fun addCustomTime(hour: Int, minute: Int): Boolean {
         if (_customTimes.value.size >= 30) return false
         if (_customTimes.value.any { it.hour == hour && it.minute == minute }) return false

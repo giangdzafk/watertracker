@@ -101,7 +101,7 @@
                 android:id="@+id/ic_notifica"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:background="@drawable/ic_notification" />
+                android:background="@drawable/ic_notificatio" />
 
             <TextView
                 android:id="@+id/title"

@@ -19,10 +19,8 @@ class WaterApp : Application(), Configuration.Provider {
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(LocaleHelper.wrap(base))
     }
-
     override fun onCreate() {
         super.onCreate()
-
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         NotificationHelper.createChannel(this)
         NotificationHelper.createProgressChannel(this)

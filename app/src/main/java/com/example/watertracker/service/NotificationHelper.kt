@@ -46,8 +46,7 @@ object NotificationHelper {
     ) {
         context.getSharedPreferences(
             com.example.watertracker.service.WaterSoundGenerator.PREFS_NAME,
-            android.content.Context.MODE_PRIVATE
-        ).edit()
+            android.content.Context.MODE_PRIVATE).edit()
             .putBoolean(com.example.watertracker.service.WaterSoundGenerator.KEY_ENABLED, soundEnabled)
             .putBoolean(com.example.watertracker.service.WaterSoundGenerator.KEY_VIBRATE, vibrationEnabled)
             .apply()
@@ -86,8 +85,6 @@ object NotificationHelper {
         }
     }
 
-    // ── Show notification ─────────────────────────────────────────────
-
     fun showReminder(context: Context, body: String = "Time to drink water! 💧") {
         if (!areNotificationsEnabled(context)) return
 
@@ -100,7 +97,7 @@ object NotificationHelper {
         )
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(R.drawable.ic_notificatio)
             .setContentTitle(context.getString(R.string.app_name))
             .setContentText(body)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -114,7 +111,6 @@ object NotificationHelper {
 
     // ── Permission checks ─────────────────────────────────────────────
 
-    /** True if POST_NOTIFICATIONS is granted (or device is < API 33). */
     fun areNotificationsEnabled(context: Context): Boolean =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             ContextCompat.checkSelfPermission(
@@ -124,7 +120,6 @@ object NotificationHelper {
             NotificationManagerCompat.from(context).areNotificationsEnabled()
         }
 
-    /** True if the app is already exempt from battery optimisation. */
     fun isBatteryOptimizationExempt(context: Context): Boolean {
         val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
         return pm.isIgnoringBatteryOptimizations(context.packageName)
