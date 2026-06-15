@@ -102,9 +102,14 @@
         android:layout_marginTop="20dp">
 
         <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
+            android:id="@+id/btnVolumeMinus"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:padding="7dp"
             android:src="@drawable/ic_volume_minus"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="quieter" />
 
         <SeekBar
@@ -120,9 +125,14 @@
             android:thumbTint="#00B9CA" />
 
         <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
+            android:id="@+id/btnVolumePlus"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:padding="7dp"
             android:src="@drawable/ic_volume_plus"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="louder" />
 
     </LinearLayout>

@@ -21,6 +21,7 @@ import com.example.watertracker.databinding.SheetGenderWeightBinding
 import com.example.watertracker.databinding.SheetSoundsBinding
 import com.example.watertracker.databinding.SheetUnitsBinding
 import com.example.watertracker.service.NotificationHelper
+import com.example.watertracker.service.SoundPlayer
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
@@ -421,6 +422,20 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
             }
         }
         refreshSelection()
+
+        fun previewVolume() {
+            SoundPlayer.preview(requireContext(), selectedSound, sb.volumeSlider.progress / 100f)
+        }
+
+        sb.btnVolumeMinus.setOnClickListener {
+            sb.volumeSlider.progress = (sb.volumeSlider.progress - 10).coerceAtLeast(0)
+            previewVolume()
+        }
+
+        sb.btnVolumePlus.setOnClickListener {
+            sb.volumeSlider.progress = (sb.volumeSlider.progress + 10).coerceAtMost(100)
+            previewVolume()
+        }
 
         sb.btnSave.setOnClickListener {
             val soundEnabled  = sb.switchSound.isChecked

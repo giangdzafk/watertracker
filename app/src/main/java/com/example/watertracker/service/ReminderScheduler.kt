@@ -156,7 +156,6 @@ object ReminderScheduler {
         putExtra(ReminderAlarmReceiver.EXTRA_INTERVAL_MINUTES, intervalMinutes)
         putExtra(ReminderAlarmReceiver.EXTRA_START_TIME,       startTime)
         putExtra(ReminderAlarmReceiver.EXTRA_END_TIME,         endTime)
-
     }
 
     private fun makePendingIntent(
