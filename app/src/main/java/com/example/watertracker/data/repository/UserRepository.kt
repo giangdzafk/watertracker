@@ -5,7 +5,6 @@ import com.example.watertracker.data.local.dao.UserProfileDao
 import com.example.watertracker.data.local.entity.AppSetting
 import com.example.watertracker.data.local.entity.UserProfile
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
 class UserRepository @Inject constructor(
@@ -24,14 +23,6 @@ class UserRepository @Inject constructor(
         userProfileDao.updateCustomGoalMl(goalMl)
     }
 
-    // Trả về goal đang active: custom nếu có, không thì dùng calculated
-    suspend fun getActiveGoalMl(): Int {
-        var goal = 2000
-        userProfile.first()?.let {
-            goal = it.customGoalMl ?: it.calculatedGoalMl
-        }
-        return goal
-    }
 
     // ── AppSetting ────────────────────────────────────────
 

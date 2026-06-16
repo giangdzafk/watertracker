@@ -83,7 +83,6 @@ object SoundPlayer {
                 }
             }
         } catch (e: Exception) {
-            // Vibration is best-effort
         }
     }
 }

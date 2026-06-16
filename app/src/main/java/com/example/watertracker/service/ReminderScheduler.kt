@@ -89,7 +89,6 @@ object ReminderScheduler {
         val sm = startTime.substringAfter(":").toIntOrNull()  ?: 0
         val eh = endTime.substringBefore(":").toIntOrNull()   ?: 23
         val em = endTime.substringAfter(":").toIntOrNull()    ?: 0
-
         val now = System.currentTimeMillis()
         val startMs = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, sh); set(Calendar.MINUTE, sm)
@@ -100,11 +99,10 @@ object ReminderScheduler {
             set(Calendar.SECOND, 0);       set(Calendar.MILLISECOND, 0)
         }.timeInMillis
 
-        if (now > endMs) return null  // past today's window
+        if (now > endMs) return null
         val next = maxOf(now + intervalMinutes * 60_000L, startMs)
         return if (next <= endMs) next else null
     }
-
     private fun nextOccurrenceMs(hour: Int, minute: Int): Long {
         val cal = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, hour)
@@ -117,7 +115,6 @@ object ReminderScheduler {
         }
         return cal.timeInMillis
     }
-
     @Suppress("DEPRECATION")
     private fun setAlarm(context: Context, triggerMs: Long, code: Int, intent: Intent) {
         val pi = makePendingIntent(context, code, intent)
@@ -133,7 +130,6 @@ object ReminderScheduler {
             else -> am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerMs, pi)
         }
     }
-
     private fun buildStandardIntent(
         context: Context, hour: Int, minute: Int, code: Int
     ) = Intent(context, ReminderAlarmReceiver::class.java).apply {

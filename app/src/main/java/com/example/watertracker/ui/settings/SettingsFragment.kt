@@ -398,6 +398,10 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
             }
         }
 
+        fun previewSound(soundName: String) {
+            SoundPlayer.preview(requireContext(), soundName, sb.volumeSlider.progress / 100f)
+        }
+
         sounds.forEachIndexed { i, (key, nameRes, duration) ->
             val row = ItemSoundBinding.inflate(layoutInflater, sb.soundListContainer, false)
             row.tvName.text = getString(nameRes)
@@ -405,6 +409,7 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
             row.root.setOnClickListener {
                 selectedSound = key
                 refreshSelection()
+                previewSound(key)
             }
             sb.soundListContainer.addView(row.root)
             rows.add(row)
@@ -424,7 +429,7 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         refreshSelection()
 
         fun previewVolume() {
-            SoundPlayer.preview(requireContext(), selectedSound, sb.volumeSlider.progress / 100f)
+            previewSound(selectedSound)
         }
 
         sb.btnVolumeMinus.setOnClickListener {

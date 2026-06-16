@@ -61,7 +61,6 @@ class ReminderViewModel @Inject constructor(
     }
 
     // ── Load ──────────────────────────────────────────────────────────
-
     private fun loadAll() {
         viewModelScope.launch {
             // Load saved data for each type
@@ -111,7 +110,7 @@ class ReminderViewModel @Inject constructor(
                     stopOnGoal       = _reminder.value.stopOnGoal,
                     isWeekendMode    = _reminder.value.isWeekendMode,
                     isSmartSkip      = _reminder.value.isSmartSkip,
-                    smartSkipMinutes = _reminder.value.smartSkipMinutes
+                    smartSkipMinutes = _reminder.value.smartSkipMinutes,
                 )
 
             _reminder.value = targetReminder
@@ -140,7 +139,7 @@ class ReminderViewModel @Inject constructor(
     fun setStartTime(hhmm: String)            = updateAndSave { it.copy(startTime = hhmm) }
     fun setEndTime(hhmm: String)              = updateAndSave { it.copy(endTime = hhmm) }
 
-    // ── Standard time editing ─────────────────────────────────────────
+    // ── Standard time editing
 
     fun updateStandardTime(updated: StandardTime) {
         val newList = _standardTimes.value.map { if (it.id == updated.id) updated else it }
@@ -148,7 +147,7 @@ class ReminderViewModel @Inject constructor(
         updateAndSave { it.copy(timesJson = StandardTime.listToJson(newList)) }
     }
 
-    // ── Custom time operations ────────────────────────────────────────
+    // ── Custom time operations
 
     fun toggleCustomTime(id: String) {
         val updated = _customTimes.value.map {
@@ -156,6 +155,7 @@ class ReminderViewModel @Inject constructor(
         }
         applyCustomTimes(updated)
     }
+
 
     fun editCustomTime(id: String, hour: Int, minute: Int): Boolean {
         if (_customTimes.value.any { it.id != id && it.hour == hour && it.minute == minute }) return false
