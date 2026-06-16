@@ -41,7 +41,6 @@ class WaterRepository @Inject constructor(
     fun getSummariesBetween(startDate: String, endDate: String) =
         dailySummaryDao.getSummariesBetween(startDate, endDate)
 
-    // ── INSERT / UPDATE / DELETE ──────────────────────────
 
     suspend fun insertLog(amountMl: Int, note: String? = null) {
         val log = WaterLog(amountMl = amountMl, note = note)
@@ -60,7 +59,6 @@ class WaterRepository @Inject constructor(
         waterLogDao.delete(lastLog)
         syncDailySummary(date)
     }
-    // ── SYNC DAILY SUMMARY (logic cốt lõi) ───────────────
 
     private suspend fun syncDailySummary(date: String) {
         val (startMs, endMs) = getDateRange(date)

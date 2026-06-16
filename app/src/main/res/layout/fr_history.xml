@@ -66,7 +66,7 @@
 
     </LinearLayout>
 
-    <!-- Date navigation -->
+<!-- Date navigation -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="44dp"

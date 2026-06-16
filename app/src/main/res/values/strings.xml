@@ -228,4 +228,5 @@
     <string name="time_after_dinner">After Dinner</string>
     <string name="time_before_sleep">Before Sleep</string>
     <string name="reminder_duplicate_time">This time already exists</string>
+    <string name="drink">+ DRINK</string>
 </resources>
