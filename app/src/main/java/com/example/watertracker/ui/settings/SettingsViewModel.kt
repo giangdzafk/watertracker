@@ -16,6 +16,10 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
@@ -40,6 +44,14 @@ class SettingsViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     val totalDaysAchieved: StateFlow<Int> = summaryDao.getTotalAchievedDays()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+
+    val achievedDates: StateFlow<Set<String>> = summaryDao.getAllAchievedDates()
+        .map { it.toSet() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
+    val currentStreak: StateFlow<Int> = achievedDates
+        .map { computeStreak(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     // ── Active goal (custom overrides calculated) ─────────────────────
@@ -113,6 +125,25 @@ class SettingsViewModel @Inject constructor(
                 soundVolume = soundVolume
             )
         )
+    }
+
+    // ── Streak helper ─────────────────────────────────────────────────
+
+    private fun computeStreak(dates: Set<String>): Int {
+        if (dates.isEmpty()) return 0
+        val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        val cal = Calendar.getInstance()
+        val today = fmt.format(cal.time)
+        if (today !in dates) {
+            cal.add(Calendar.DAY_OF_YEAR, -1)
+            if (fmt.format(cal.time) !in dates) return 0
+        }
+        var streak = 0
+        while (fmt.format(cal.time) in dates) {
+            streak++
+            cal.add(Calendar.DAY_OF_YEAR, -1)
+        }
+        return streak
     }
 
     // ── Display helpers ───────────────────────────────────────────────

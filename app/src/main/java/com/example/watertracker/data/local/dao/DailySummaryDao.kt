@@ -31,4 +31,8 @@ interface DailySummaryDao {
     // Setting Stats: tổng ml đã uống toàn bộ lịch sử
     @Query("SELECT COALESCE(SUM(total_ml), 0) FROM daily_summary")
     fun getTotalMlAllTime(): Flow<Int>
+
+    // Achievement calendar: all dates where goal was achieved
+    @Query("SELECT date FROM daily_summary WHERE is_goal_achieved = 1")
+    fun getAllAchievedDates(): Flow<List<String>>
 }

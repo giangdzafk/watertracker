@@ -238,4 +238,7 @@
     <string name="time_before_sleep">Trước khi ngủ</string>
     <string name="reminder_duplicate_time">Giờ này đã tồn tại</string>
     <string name="drink">+ DRINK</string>
+    <string name="st_close">Đóng</string>
+    <string name="st_streak_days">%d ngày liên tiếp</string>
+    <string name="st"> Uống 200–300 ml nước mỗi lần để giữ cho cơ thể đủ nước. </string>
 </resources>

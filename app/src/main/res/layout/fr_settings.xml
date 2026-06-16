@@ -123,6 +123,7 @@
                         android:layout_marginTop="12dp">
 
                         <LinearLayout
+                            android:id="@+id/cardStatsTotalDrinking"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -130,7 +131,10 @@
                             android:gravity="center"
                             android:padding="12dp"
                             android:background="@drawable/bg_stats_card"
-                            android:layout_marginEnd="6dp">
+                            android:layout_marginEnd="6dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground">
 
                             <TextView
                                 android:id="@+id/tvStatsTotalMl"
@@ -152,6 +156,7 @@
                         </LinearLayout>
 
                         <LinearLayout
+                            android:id="@+id/cardStatsTotalAchieved"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -159,16 +164,34 @@
                             android:gravity="center"
                             android:padding="12dp"
                             android:background="@drawable/bg_stats_card"
-                            android:layout_marginStart="6dp">
+                            android:layout_marginStart="6dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground">
 
-                            <TextView
-                                android:id="@+id/tvStatsDays"
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="0"
-                                android:textSize="18sp"
-                                android:textStyle="bold"
-                                android:textColor="#00B9CA" />
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:id="@+id/tvStatsDays"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#00B9CA" />
+
+                                <ImageView
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="4dp"
+                                    android:src="@drawable/ic_flame"
+                                    android:contentDescription="@null" />
+
+                            </LinearLayout>
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -177,6 +200,30 @@
                                 android:text="@string/totalachieved"
                                 android:textSize="11sp"
                                 android:textColor="#8C929C" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:layout_marginTop="4dp">
+
+                                <ImageView
+                                    android:layout_width="12dp"
+                                    android:layout_height="12dp"
+                                    android:src="@drawable/ic_flame"
+                                    android:contentDescription="@null" />
+
+                                <TextView
+                                    android:id="@+id/tvCurrentStreak"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="2dp"
+                                    android:text="0 days"
+                                    android:textSize="10sp"
+                                    android:textColor="#FF6B00" />
+
+                            </LinearLayout>
 
                         </LinearLayout>
 

@@ -229,4 +229,8 @@
     <string name="time_before_sleep">Before Sleep</string>
     <string name="reminder_duplicate_time">This time already exists</string>
     <string name="drink">+ DRINK</string>
+    <string name="st_close">Close</string>
+    <string name="st_streak_days">%d day streak</string>
+    <string name="st"> Drink 200–300 ml of water per time to stay hydrated.</string>
+
 </resources>

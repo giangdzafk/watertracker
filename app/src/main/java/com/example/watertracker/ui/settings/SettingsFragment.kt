@@ -1,19 +1,27 @@
 package com.example.watertracker.ui.settings
 
+import android.app.Dialog
 import android.app.TimePickerDialog
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
 import android.widget.EditText
+import android.widget.GridLayout
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.watertracker.R
+import com.example.watertracker.databinding.DialogAchievementCalendarBinding
 import com.example.watertracker.databinding.FrSettingsBinding
 import com.example.watertracker.databinding.ItemSoundBinding
 import com.example.watertracker.databinding.SheetFirstDayBinding
@@ -26,6 +34,9 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 @AndroidEntryPoint
 class SettingsFragment : Fragment(R.layout.fr_settings) {
@@ -51,6 +62,14 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         // Personalize
         b.rowReminders.setOnClickListener {
             findNavController().navigate(R.id.to_reminder_from_settings)
+        }
+
+        b.cardStatsTotalDrinking.setOnClickListener {
+            findNavController().navigate(R.id.to_history_from_settings)
+        }
+
+        b.cardStatsTotalAchieved.setOnClickListener {
+            showAchievementCalendar()
         }
 
         b.rowDailyGoal.setOnClickListener { showDailyGoalDialog() }
@@ -124,6 +143,12 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         viewLifecycleOwner.lifecycleScope.launch {
             vm.totalDaysAchieved.collectLatest { days ->
                 b.tvStatsDays.text = days.toString()
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            vm.currentStreak.collectLatest { streak ->
+                b.tvCurrentStreak.text = getString(R.string.st_streak_days, streak)
             }
         }
 
@@ -485,6 +510,113 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         TimePickerDialog(requireContext(), { _, hour, minute ->
             vm.setDayStartsAt("%02d:%02d".format(hour, minute))
         }, h, m, true).show()
+    }
+
+    private fun showAchievementCalendar() {
+        val dialog = Dialog(requireContext())
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        val db = DialogAchievementCalendarBinding.inflate(layoutInflater)
+        dialog.setContentView(db.root)
+
+        val achievedDates = vm.achievedDates.value
+        val streak = vm.currentStreak.value
+        db.tvStreakLabel.text = getString(R.string.st_streak_days, streak)
+
+        val cal = Calendar.getInstance()
+        val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        val monthFmt = SimpleDateFormat("MMMM yyyy", Locale.getDefault())
+
+        fun buildMonth() {
+            db.tvMonthYear.text = monthFmt.format(cal.time)
+            db.calendarGrid.removeAllViews()
+
+            val dayHeaders = listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")
+            db.rowDayHeaders.removeAllViews()
+            dayHeaders.forEach { d ->
+                val tv = TextView(requireContext()).apply {
+                    text = d
+                    gravity = Gravity.CENTER
+                    textSize = 11f
+                    setTextColor(Color.parseColor("#8C929C"))
+                    layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                }
+                db.rowDayHeaders.addView(tv)
+            }
+
+            val firstOfMonth = cal.clone() as Calendar
+            firstOfMonth.set(Calendar.DAY_OF_MONTH, 1)
+            val startDow = firstOfMonth.get(Calendar.DAY_OF_WEEK) - 1 // 0=Sun
+            val daysInMonth = cal.getActualMaximum(Calendar.DAY_OF_MONTH)
+            val today = fmt.format(Calendar.getInstance().time)
+
+            val density = resources.displayMetrics.density
+            val cellSize = (40 * density).toInt()
+            val yearMonth = SimpleDateFormat("yyyy-MM", Locale.getDefault()).format(cal.time)
+
+            repeat(startDow) {
+                val spec = GridLayout.spec(GridLayout.UNDEFINED)
+                val lp = GridLayout.LayoutParams(spec, spec).apply {
+                    width = cellSize; height = cellSize
+                }
+                db.calendarGrid.addView(View(requireContext()), lp)
+            }
+
+            for (day in 1..daysInMonth) {
+                val dateStr = "$yearMonth-%02d".format(day)
+                val isAchieved = achievedDates.contains(dateStr)
+                val isToday = dateStr == today
+
+                val tv = TextView(requireContext()).apply {
+                    text = day.toString()
+                    gravity = Gravity.CENTER
+                    textSize = 13f
+                    setTextColor(when {
+                        isAchieved -> Color.WHITE
+                        isToday    -> Color.parseColor("#00B9CA")
+                        else       -> Color.parseColor("#1A1A2E")
+                    })
+                    if (isAchieved) {
+                        background = GradientDrawable().apply {
+                            shape = GradientDrawable.OVAL
+                            setColor(Color.parseColor("#00B9CA"))
+                        }
+                    } else if (isToday) {
+                        background = GradientDrawable().apply {
+                            shape = GradientDrawable.OVAL
+                            setColor(Color.TRANSPARENT)
+                            setStroke((1.5f * density).toInt(), Color.parseColor("#00B9CA"))
+                        }
+                    }
+                }
+
+                val spec = GridLayout.spec(GridLayout.UNDEFINED)
+                val lp = GridLayout.LayoutParams(spec, spec).apply {
+                    width = cellSize; height = cellSize
+                    setMargins(2, 2, 2, 2)
+                }
+                db.calendarGrid.addView(tv, lp)
+            }
+        }
+
+        buildMonth()
+
+        db.btnPrevMonth.setOnClickListener {
+            cal.add(Calendar.MONTH, -1)
+            buildMonth()
+        }
+        db.btnNextMonth.setOnClickListener {
+            cal.add(Calendar.MONTH, 1)
+            buildMonth()
+        }
+        db.btnCloseCalendar.setOnClickListener { dialog.dismiss() }
+
+        dialog.show()
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.92).toInt(),
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
     }
 
     // ── Helpers ───────────────────────────────────────────────────────

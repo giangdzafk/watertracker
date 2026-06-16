@@ -32,7 +32,6 @@ object SoundPlayer {
         }.start()
     }
 
-    /** Plays [soundName] once at [volume] (0f-1f), e.g. for a settings preview. */
     fun preview(context: Context, soundName: String, volume: Float) {
         Thread { playSound(context, soundName, volume) }.start()
     }
