@@ -1,9 +1,11 @@
 package com.example.watertracker.ui.settings
 
 import android.accounts.AccountManager
+import android.app.Activity
 import android.app.Dialog
 import android.app.TimePickerDialog
 import android.content.Intent
+import androidx.activity.result.contract.ActivityResultContracts
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
@@ -57,6 +59,22 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
 
     private val accountPrefs by lazy {
         requireContext().getSharedPreferences(PREFS_ACCOUNT, android.content.Context.MODE_PRIVATE)
+    }
+
+    private val accountPickerLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val email = result.data
+                ?.getStringExtra(AccountManager.KEY_ACCOUNT_NAME) ?: return@registerForActivityResult
+            val displayName = email.substringBefore("@").replaceFirstChar { it.uppercaseChar() }
+            accountPrefs.edit()
+                .putString(PREF_EMAIL, email)
+                .putString(PREF_NAME, displayName)
+                .remove(PREF_LAST_SYNC)
+                .apply()
+            updateAccountUi()
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -662,31 +680,11 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
     }
 
     private fun launchAccountPicker() {
-        val am = AccountManager.get(requireContext())
-        val accounts = am.getAccountsByType("com.google")
-        if (accounts.isEmpty()) {
-            android.widget.Toast.makeText(
-                requireContext(), getString(R.string.sync_choose_account),
-                android.widget.Toast.LENGTH_SHORT
-            ).show()
-            return
-        }
-        val names = accounts.map { it.name }.toTypedArray()
-        androidx.appcompat.app.AlertDialog.Builder(requireContext())
-            .setTitle(getString(R.string.sync_choose_account))
-            .setItems(names) { _, which ->
-                val email = accounts[which].name
-                val displayName = email.substringBefore("@")
-                    .replaceFirstChar { it.uppercaseChar() }
-                accountPrefs.edit()
-                    .putString(PREF_EMAIL, email)
-                    .putString(PREF_NAME, displayName)
-                    .remove(PREF_LAST_SYNC)
-                    .apply()
-                updateAccountUi()
-            }
-            .setNegativeButton(getString(R.string.st_cancel), null)
-            .show()
+        val intent = AccountManager.newChooseAccountIntent(
+            null, null, arrayOf("com.google"),
+            null, null, null, null
+        )
+        accountPickerLauncher.launch(intent)
     }
 
     private fun showAccountPopup() {
