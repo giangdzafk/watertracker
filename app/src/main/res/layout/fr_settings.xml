@@ -67,39 +67,40 @@
                         android:id="@+id/rowSyncLoggedOut"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingTop="4dp"
-                        android:paddingBottom="4dp"
+                        android:background="?attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
-                        android:background="?attr/selectableItemBackground">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp">
 
                         <FrameLayout
                             android:layout_width="44dp"
                             android:layout_height="44dp">
+
                             <ImageView
                                 android:layout_width="44dp"
                                 android:layout_height="44dp"
-                                android:src="@drawable/ic_person"
+                                android:contentDescription="@null"
                                 android:scaleType="centerInside"
-                                android:contentDescription="@null" />
+                                android:src="@drawable/ic_person" />
                         </FrameLayout>
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
                             android:layout_marginStart="12dp"
+                            android:layout_weight="1"
                             android:text="@string/sync_data_label"
-                            android:textSize="15sp"
-                            android:textColor="#1A1A2E" />
+                            android:textColor="#1A1A2E"
+                            android:textSize="15sp" />
 
                         <ImageView
                             android:layout_width="18dp"
                             android:layout_height="18dp"
-                            android:src="@drawable/ic_chevron_right"
-                            android:contentDescription="@null" />
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_chevron_right" />
 
                     </LinearLayout>
 
@@ -287,7 +288,7 @@
                                 <ImageView
                                     android:layout_width="16dp"
                                     android:layout_height="16dp"
-                                    android:layout_marginStart="4dp"
+                                    android:layout_marginStart="2dp"
                                     android:src="@drawable/ic_flame"
                                     android:contentDescription="@null" />
 

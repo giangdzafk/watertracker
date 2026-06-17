@@ -29,7 +29,7 @@ class ReminderViewModel @Inject constructor(
     private val _mode = MutableStateFlow(ReminderMode.STANDARD)
     val mode: StateFlow<ReminderMode> = _mode.asStateFlow()
 
-    // ── Standard  ─────────────────────────────────────────
+    // ── Standard  ─────────────────────────────────────────────────────
     private val _standardTimes = MutableStateFlow(StandardTime.DEFAULTS)
     val standardTimes: StateFlow<List<StandardTime>> = _standardTimes.asStateFlow()
 
@@ -41,7 +41,7 @@ class ReminderViewModel @Inject constructor(
     private val _notifGranted = MutableStateFlow(false)
     val notifGranted: StateFlow<Boolean> = _notifGranted.asStateFlow()
 
-    // ── Subtitle state (Fragment resolves to localized string) ───────────
+    // ── Subtitle state (Fragment resolves to localized string) ────────
     val subtitle: StateFlow<ReminderSubtitle> = combine(
         _notifGranted, _reminder, _mode, _standardTimes, _customTimes
     ) { granted, reminder, mode, stdTimes, customTimes ->
@@ -113,8 +113,8 @@ class ReminderViewModel @Inject constructor(
                     smartSkipMinutes = _reminder.value.smartSkipMinutes,
                 )
 
-            _reminder.value = targetReminder
 
+            _reminder.value = targetReminder
             // Sync mode-specific time lists
             when (mode) {
                 ReminderMode.STANDARD ->
@@ -129,7 +129,7 @@ class ReminderViewModel @Inject constructor(
             ReminderScheduler.schedule(context, saved, getCurrentTimes())
         }
     }
-    // ── General settings ─────────────────────────────────────────────
+    // ── General settings ──────────────────────────────────────────────
 
     fun setWeekendMode(on: Boolean)           = updateAndSave { it.copy(isWeekendMode = on) }
     fun setStopOnGoal(on: Boolean)            = updateAndSave { it.copy(stopOnGoal = on) }
@@ -139,7 +139,7 @@ class ReminderViewModel @Inject constructor(
     fun setStartTime(hhmm: String)            = updateAndSave { it.copy(startTime = hhmm) }
     fun setEndTime(hhmm: String)              = updateAndSave { it.copy(endTime = hhmm) }
 
-    // ── Standard time editing
+    // ── Standard time editing ─────────────────────────────────────────
 
     fun updateStandardTime(updated: StandardTime) {
         val newList = _standardTimes.value.map { if (it.id == updated.id) updated else it }
