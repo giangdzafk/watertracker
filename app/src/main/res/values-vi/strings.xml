@@ -241,4 +241,11 @@
     <string name="st_close">Đóng</string>
     <string name="st_streak_days">%d ngày liên tiếp</string>
     <string name="st"> Uống 200–300 ml nước mỗi lần để giữ cho cơ thể đủ nước. </string>
+    <string name="sync_data_label">Đồng bộ dữ liệu</string>
+    <string name="sync_data_btn">Đồng bộ</string>
+    <string name="sync_never">Lần cuối: Chưa đồng bộ</string>
+    <string name="sync_last">Lần cuối: %s</string>
+    <string name="sync_log_out">Đăng xuất</string>
+    <string name="sync_choose_account">Chọn tài khoản</string>
+    <string name="sync_add_account">Thêm tài khoản khác</string>
 </resources>

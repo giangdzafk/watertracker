@@ -21,6 +21,7 @@ object ReminderScheduler {
         "after_dinner"     to 106,
         "before_sleep"     to 107
     )
+
     private const val INTERVAL_CODE = 200
 
     fun schedule(context: Context, reminder: Reminder, standardTimes: List<StandardTime>) {

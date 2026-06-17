@@ -23,7 +23,6 @@ class UserRepository @Inject constructor(
         userProfileDao.updateCustomGoalMl(goalMl)
     }
 
-
     // ── AppSetting ────────────────────────────────────────
 
     val appSetting: Flow<AppSetting?> = appSettingDao.getAppSetting()

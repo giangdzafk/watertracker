@@ -2,7 +2,6 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F5F5">
@@ -54,7 +53,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
-                android:text=""
+                android:text="@string/st"
                 android:textSize="13sp"
                 android:textColor="#333333" />
 
@@ -196,7 +195,7 @@
             android:backgroundTint="#00B9CA"
             android:text="@string/drink"
             android:textColor="#FFFFFF"
-            android:textSize="16sp"
+            android:textSize="1sp"
             android:textStyle="bold"
             app:cornerRadius="26dp" />
 

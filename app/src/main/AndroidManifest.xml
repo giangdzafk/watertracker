@@ -14,6 +14,9 @@
     <!-- Battery optimisation exemption dialog -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
+    <!-- Read Google accounts for Synchronize Data login -->
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+
     <!-- Exact alarms (API 31+ needs user grant via Settings; lower APIs use it freely) -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"
         tools:ignore="ExactAlarm" />

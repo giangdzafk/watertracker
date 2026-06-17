@@ -1,5 +1,6 @@
 package com.example.watertracker.ui.settings
 
+import android.accounts.AccountManager
 import android.app.Dialog
 import android.app.TimePickerDialog
 import android.content.Intent
@@ -15,6 +16,7 @@ import android.view.Window
 import android.widget.EditText
 import android.widget.GridLayout
 import android.widget.LinearLayout
+import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -36,14 +38,26 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
 import java.util.Locale
 
 @AndroidEntryPoint
 class SettingsFragment : Fragment(R.layout.fr_settings) {
 
+    private companion object {
+        const val PREFS_ACCOUNT = "account_prefs"
+        const val PREF_EMAIL    = "email"
+        const val PREF_NAME     = "name"
+        const val PREF_LAST_SYNC = "last_sync"
+    }
+
     private val vm: SettingsViewModel by viewModels()
     private var _b: FrSettingsBinding? = null
     private val b get() = _b!!
+
+    private val accountPrefs by lazy {
+        requireContext().getSharedPreferences(PREFS_ACCOUNT, android.content.Context.MODE_PRIVATE)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -52,12 +66,18 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
         setupClicks()
         observe()
         setVersion()
+        updateAccountUi()
     }
 
     // ── Clicks ────────────────────────────────────────────────────────
 
     private fun setupClicks() {
         b.btnBack.setOnClickListener { findNavController().popBackStack() }
+
+        // Sync / account
+        b.rowSyncLoggedOut.setOnClickListener { launchAccountPicker() }
+        b.rowProfileName.setOnClickListener { showAccountPopup() }
+        b.btnSyncData.setOnClickListener { performSync() }
 
         // Personalize
         b.rowReminders.setOnClickListener {
@@ -617,6 +637,83 @@ class SettingsFragment : Fragment(R.layout.fr_settings) {
             (resources.displayMetrics.widthPixels * 0.92).toInt(),
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
+    }
+
+    // ── Account / Sync ────────────────────────────────────────────────
+
+    private fun updateAccountUi() {
+        val email = accountPrefs.getString(PREF_EMAIL, null)
+        if (email != null) {
+            b.rowSyncLoggedOut.visibility = View.GONE
+            b.rowSyncLoggedIn.visibility = View.VISIBLE
+            val name = accountPrefs.getString(PREF_NAME, email.substringBefore("@"))
+                ?: email.substringBefore("@")
+            b.tvProfileName.text = name
+            b.tvAvatarInitial.text = name.firstOrNull()?.uppercaseChar()?.toString() ?: "?"
+            val lastSync = accountPrefs.getString(PREF_LAST_SYNC, null)
+            b.tvLastSync.text = if (lastSync != null)
+                getString(R.string.sync_last, lastSync)
+            else
+                getString(R.string.sync_never)
+        } else {
+            b.rowSyncLoggedOut.visibility = View.VISIBLE
+            b.rowSyncLoggedIn.visibility = View.GONE
+        }
+    }
+
+    private fun launchAccountPicker() {
+        val am = AccountManager.get(requireContext())
+        val accounts = am.getAccountsByType("com.google")
+        if (accounts.isEmpty()) {
+            android.widget.Toast.makeText(
+                requireContext(), getString(R.string.sync_choose_account),
+                android.widget.Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+        val names = accounts.map { it.name }.toTypedArray()
+        androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setTitle(getString(R.string.sync_choose_account))
+            .setItems(names) { _, which ->
+                val email = accounts[which].name
+                val displayName = email.substringBefore("@")
+                    .replaceFirstChar { it.uppercaseChar() }
+                accountPrefs.edit()
+                    .putString(PREF_EMAIL, email)
+                    .putString(PREF_NAME, displayName)
+                    .remove(PREF_LAST_SYNC)
+                    .apply()
+                updateAccountUi()
+            }
+            .setNegativeButton(getString(R.string.st_cancel), null)
+            .show()
+    }
+
+    private fun showAccountPopup() {
+        val email = accountPrefs.getString(PREF_EMAIL, null) ?: return
+        val popup = PopupMenu(requireContext(), b.rowProfileName)
+        popup.menu.add(0, 0, 0, email).isEnabled = false
+        popup.menu.add(0, 1, 1, getString(R.string.sync_log_out))
+        popup.setOnMenuItemClickListener { item ->
+            if (item.itemId == 1) logOut()
+            true
+        }
+        popup.show()
+    }
+
+    private fun performSync() {
+        val time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
+        accountPrefs.edit().putString(PREF_LAST_SYNC, time).apply()
+        b.tvLastSync.text = getString(R.string.sync_last, time)
+    }
+
+    private fun logOut() {
+        accountPrefs.edit()
+            .remove(PREF_EMAIL)
+            .remove(PREF_NAME)
+            .remove(PREF_LAST_SYNC)
+            .apply()
+        updateAccountUi()
     }
 
     // ── Helpers ───────────────────────────────────────────────────────

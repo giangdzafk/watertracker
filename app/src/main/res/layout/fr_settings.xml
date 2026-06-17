@@ -62,58 +62,158 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <!-- Avatar + name -->
+                    <!-- ── LOGGED OUT: Synchronize Data row ── -->
                     <LinearLayout
+                        android:id="@+id/rowSyncLoggedOut"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:gravity="center_vertical">
+                        android:gravity="center_vertical"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:background="?attr/selectableItemBackground">
 
                         <FrameLayout
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
-                            android:background="@drawable/bg_avatar_circle">
-
-                            <TextView
-                                android:id="@+id/tvAvatarInitial"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:text="W"
-                                android:textSize="22sp"
-                                android:textStyle="bold"
-                                android:textColor="#00B9CA" />
-
+                            android:layout_width="44dp"
+                            android:layout_height="44dp">
+                            <ImageView
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:src="@drawable/ic_person"
+                                android:scaleType="centerInside"
+                                android:contentDescription="@null" />
                         </FrameLayout>
 
-                        <LinearLayout
+                        <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:paddingStart="12dp">
+                            android:layout_marginStart="12dp"
+                            android:text="@string/sync_data_label"
+                            android:textSize="15sp"
+                            android:textColor="#1A1A2E" />
 
-                            <TextView
-                                android:id="@+id/tvProfileName"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Water Tracker User"
-                                android:textSize="16sp"
-                                android:textStyle="bold"
-                                android:textColor="#1A1A2E" />
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_chevron_right"
+                            android:contentDescription="@null" />
 
-                            <TextView
-                                android:id="@+id/tvProfileGoal"
-                                android:layout_width="wrap_content"
+                    </LinearLayout>
+
+                    <!-- ── LOGGED IN: Avatar + name + sync button ── -->
+                    <LinearLayout
+                        android:id="@+id/rowSyncLoggedIn"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <!-- Name row (tappable for dropdown) -->
+                        <LinearLayout
+                            android:id="@+id/rowProfileName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="4dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:background="?attr/selectableItemBackground">
+
+                            <FrameLayout
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:background="@drawable/bg_avatar_circle">
+
+                                <ImageView
+                                    android:id="@+id/ivProfilePhoto"
+                                    android:layout_width="44dp"
+                                    android:layout_height="44dp"
+                                    android:scaleType="centerCrop"
+                                    android:visibility="gone"
+                                    android:contentDescription="@null" />
+
+                                <TextView
+                                    android:id="@+id/tvAvatarInitial"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:text=""
+                                    android:textSize="18sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#00B9CA" />
+
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="@string/goals"
-                                android:textSize="12sp"
-                                android:textColor="#8C929C" />
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:paddingStart="12dp">
+
+                                <TextView
+                                    android:id="@+id/tvProfileName"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:textSize="15sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#1A1A2E" />
+
+                                <TextView
+                                    android:id="@+id/tvLastSync"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="@string/sync_never"
+                                    android:textSize="12sp"
+                                    android:textColor="#8C929C" />
+
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:src="@drawable/ic_chevron_down"
+                                android:contentDescription="@null" />
 
                         </LinearLayout>
 
+                        <!-- Sync Data button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSyncData"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="4dp"
+                            android:text="@string/sync_data_btn"
+                            android:textColor="#FFFFFF"
+                            app:backgroundTint="#00B9CA"
+                            style="@style/Widget.MaterialComponents.Button" />
+
                     </LinearLayout>
+
+                    <!-- Divider below sync section -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="8dp"
+                        android:background="#F0F0F0" />
+
+                    <!-- Goal display (always visible) -->
+                    <TextView
+                        android:id="@+id/tvProfileGoal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/goals"
+                        android:textSize="12sp"
+                        android:textColor="#8C929C" />
 
                     <!-- Stats row -->
                     <LinearLayout
@@ -125,7 +225,7 @@
                         <LinearLayout
                             android:id="@+id/cardStatsTotalDrinking"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="match_parent"
                             android:layout_weight="1"
                             android:orientation="vertical"
                             android:gravity="center"
@@ -158,7 +258,7 @@
                         <LinearLayout
                             android:id="@+id/cardStatsTotalAchieved"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="match_parent"
                             android:layout_weight="1"
                             android:orientation="vertical"
                             android:gravity="center"
@@ -776,7 +876,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="32dp"
                 android:gravity="center"
-                android:text="1.0.0"
+                android:text="0.0.1"
                 android:textSize="12sp"
                 android:textColor="#8C929C" />
 

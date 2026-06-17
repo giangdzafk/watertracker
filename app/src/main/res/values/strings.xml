@@ -232,5 +232,11 @@
     <string name="st_close">Close</string>
     <string name="st_streak_days">%d day streak</string>
     <string name="st"> Drink 200–300 ml of water per time to stay hydrated.</string>
-
+    <string name="sync_data_label">Synchronize Data</string>
+    <string name="sync_data_btn">Sync Data</string>
+    <string name="sync_never">Last Sync: Never</string>
+    <string name="sync_last">Last Sync: %s</string>
+    <string name="sync_log_out">Log out</string>
+    <string name="sync_choose_account">Choose an account</string>
+    <string name="sync_add_account">Add another account</string>
 </resources>

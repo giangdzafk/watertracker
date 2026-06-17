@@ -72,6 +72,7 @@ object SoundPlayer {
                         as? VibratorManager
                 mgr?.defaultVibrator?.vibrate(effect)
             } else {
+
                 @Suppress("DEPRECATION")
                 val vib = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
                 if (effect != null) {
