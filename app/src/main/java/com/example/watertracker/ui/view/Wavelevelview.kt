@@ -40,7 +40,6 @@ class WaterLevelView @JvmOverloads constructor(
     private var waveOffset2 = 0f
     private val amplitude = 24f
     private val waveLength = 1.4f
-
     private val waveAnimator1 = ValueAnimator.ofFloat(0f, 1f).apply {
         duration = 3500
         repeatCount = ValueAnimator.INFINITE
@@ -48,8 +47,10 @@ class WaterLevelView @JvmOverloads constructor(
         addUpdateListener {
             waveOffset1 = it.animatedFraction * width
             invalidate()
+
         }
     }
+
     private val waveAnimator2 = ValueAnimator.ofFloat(1f, 0f).apply {
         duration = 5000
         repeatCount = ValueAnimator.INFINITE
@@ -59,8 +60,6 @@ class WaterLevelView @JvmOverloads constructor(
 
     private var currentLevel = 0f
     private var levelAnimator: ValueAnimator? = null
-
-
 
     fun setWaterLevel(level: Float, animate: Boolean = true) {
         val target = level.coerceIn(0f, 1.05f)
@@ -105,6 +104,7 @@ class WaterLevelView @JvmOverloads constructor(
         drawWavePath(canvas, paintWave2, waveOffset2, waveY, Math.PI.toFloat())
         drawWavePath(canvas, paintWave1, waveOffset1, waveY, 0f)
     }
+
     private fun drawWavePath(
         canvas: Canvas,
         paint: Paint,

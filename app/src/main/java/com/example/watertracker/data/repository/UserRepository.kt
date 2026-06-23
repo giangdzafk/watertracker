@@ -11,8 +11,6 @@ class UserRepository @Inject constructor(
     private val userProfileDao: UserProfileDao,
     private val appSettingDao: AppSettingDao
 ) {
-
-
     val userProfile: Flow<UserProfile?> = userProfileDao.getUserProfile()
 
     suspend fun saveUserProfile(profile: UserProfile) {

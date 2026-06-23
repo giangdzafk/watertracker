@@ -34,7 +34,6 @@ class ReminderRepository @Inject constructor(
     suspend fun getEnabledReminders(): List<Reminder> =
         reminderDao.getEnabledReminders()
 
-    /** Live Flow of the currently enabled reminder (null if none). */
     fun getAnyEnabledReminderFlow(): Flow<Reminder?> =
         reminderDao.getAnyEnabledReminder()
 }
